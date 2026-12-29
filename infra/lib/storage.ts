@@ -19,7 +19,8 @@ export class StorageStack extends Stack {
     const isPrivate = { blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL, encryption: s3.BucketEncryption.S3_MANAGED, enforceSSL: true, minimumTLSVersion: 1.2, objectOwnership: s3.ObjectOwnership.BUCKET_OWNER_ENFORCED };
 
     // The archive. Every version is kept, nothing in it ever runs out, and it stays when the program is removed. The program
-    // has no right to delete here. There is no Object Lock: the owner of the account can still delete what they want.
+    // has no right to delete here. The owner of the account can, unless they chose the lock: the setup itself puts that on the
+    // bucket (steps.ts), also on one of an earlier setup, and CloudFormation knows nothing of it.
     if (options.archiveBucket) this.archive = s3.Bucket.fromBucketName(this, 'Archive', options.archiveBucket);
     else {
       const made = new s3.Bucket(this, 'Archive', {

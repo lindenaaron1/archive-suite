@@ -18,6 +18,8 @@ interface State {
   stacks: Record<string, Record<string, string>>;
   /** Buckets that are there, with the number of files put into them. */
   buckets: Record<string, number>;
+  /** For so many days each new file of these buckets is locked. */
+  locks?: Record<string, number>;
   parameters?: Record<string, string>;
   budgets?: Record<string, { dollars: number; emails: string[] }>;
   people?: Person[];
@@ -128,6 +130,13 @@ export class MadeUpAws {
         has(bucket);
         this.change((s) => void (s.buckets[bucket] = 0));
       },
+      lock: async (bucket) => (this.read().locks?.[bucket] ? { strict: true, days: this.read().locks![bucket] } : undefined),
+      setLock: async (bucket, days) => {
+        has(bucket);
+        this.change((s) => void ((s.locks ??= {})[bucket] = days));
+      },
+      lockOld: async (bucket) => (has(bucket), { locked: 0, over: 0, refused: 0 }),
+      lockedUntil: async () => undefined,
       read: async (bucket) => (has(bucket), undefined),
       versions: async (bucket) => (has(bucket), 2),
       dropVersions: async (bucket) => has(bucket),

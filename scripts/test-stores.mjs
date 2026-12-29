@@ -28,7 +28,7 @@ try {
     if (i > 60) throw new Error('The stand-in for S3 did not start.');
     await new Promise((r) => setTimeout(r, 1000));
   }
-  tests = spawn('npx vitest run core/store', { stdio: 'inherit', shell: true, env: { ...process.env, TEST_S3: 'http://127.0.0.1:19000', TEST_S3_CONDITIONS: 'http://127.0.0.1:19090', TEST_DYNAMODB: 'http://127.0.0.1:18000' } });
+  tests = spawn('npx vitest run core/store infra/test/lock.test.ts', { stdio: 'inherit', shell: true, env: { ...process.env, TEST_S3: 'http://127.0.0.1:19000', TEST_S3_CONDITIONS: 'http://127.0.0.1:19090', TEST_DYNAMODB: 'http://127.0.0.1:18000' } });
   process.exitCode = await new Promise((done, fail) => tests.on('error', fail).on('exit', (code) => done(code ?? 1)));
 } finally {
   takeAway();

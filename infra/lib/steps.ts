@@ -5,9 +5,9 @@ import type { PageConfig } from '../../core/client/types.js';
 import { stateOf } from '../../core/store/aws-notices.js';
 import { pictureTextKey } from '../../core/item.js';
 import { VERSION } from '../../core/version.js';
-import { MOST_COUNTED, type BucketLook, type Cloud, type Person } from './cloud.js';
+import { MOST_COUNTED, type BucketLook, type Cloud, type Lock, type Person, type Place } from './cloud.js';
 import type { Answers, Flags } from './flags.js';
-import { BUDGET, MAIL_REGIONS, names, PARTS, wrongOptions, type Options } from './options.js';
+import { BUDGET, daysOf, MAIL_REGIONS, names, PARTS, wrongOptions, type Options } from './options.js';
 
 export interface Desk {
   say(text: string): void;
@@ -23,6 +23,8 @@ export interface Setting {
   readonly web: string;
   /** Region of the shell, such as the one chosen in CloudShell. */
   readonly region?: string;
+  /** For tests: doesn't really wait. */
+  readonly wait?: (ms: number) => Promise<void>;
 }
 
 /** Something the person can put right. It is shown without a trace. */
@@ -49,6 +51,8 @@ In AWS CloudShell paste the line of AWS-GUIDE.md and put these choices at its en
                      "none" switches it off, or, with others beside it, takes away the users of before. AWS bills it by the
                      hour, also when nothing arrives: $0.30 an hour, about $219 a month, and $0.04 a GB
                      (US East, read on December 27, 2026: https://aws.amazon.com/aws-transfer-family/pricing/)
+  --lock-years       for example 7: nobody can delete a file of the archive for 7 years from the day it was stored, not even you.
+                     This can't be undone. "none" locks no new files any more; what is locked stays locked
   --new-sign-in      sends a new first password, for a lost authenticator app; changes nothing else
 
 Run it again at any time: it goes on where it stopped, and brings a newer version of the program. What you chose is kept in your
@@ -236,6 +240,119 @@ async function settleMail(cloud: Cloud, n: ReturnType<typeof names>, there: Ther
   };
 }
 
+/** A lock in words. A year that somebody chose in the S3 console has 365 days. */
+function lockWords(l: Lock, exact = false): string {
+  const years = Math.round(l.days / 365.25);
+  const inYears = years > 0 && (l.days === daysOf(years) || l.days === years * 365);
+  const days = `${l.days.toLocaleString('en-US')} ${l.days === 1 ? 'day' : 'days'}`;
+  const time = !inYears ? days : `${years} ${years === 1 ? 'year' : 'years'}${exact ? ` (${days})` : ''}`;
+  return l.strict ? time : `${time}, but so that an administrator can get around it (governance mode)`;
+}
+const files = (n: number): string => `${n >= MOST_COUNTED ? `${MOST_COUNTED.toLocaleString('en-US')} or more` : n.toLocaleString('en-US')} ${n === 1 ? 'file' : 'files'}`;
+
+/** What is known of the files from before the lock. Kept in the account, because locking many can break off. */
+interface OldFiles {
+  readonly days: number;
+  /** no: the owner didn't want it, or wasn't asked. begun: broke off, and goes on at `from`. */
+  readonly state: 'no' | 'begun' | 'done';
+  readonly from?: Place;
+}
+const OLD_WORDS = 'lock the old files';
+
+/**
+ * The lock for the files of the archive. Nothing can take it back, so it is never set without the owner's own words. What the
+ * bucket does now is asked there: somebody may have changed it in the S3 console, and that stays unless a flag says otherwise.
+ */
+async function settleLock(cloud: Cloud, flags: Flags, named: Partial<Options>, bucket: string | undefined, o: Options, wait: (ms: number) => Promise<void>) {
+  const note = names(o).lockOld;
+  const now = bucket ? await cloud.lock(bucket) : undefined;
+  const off = flags.drop.includes('lockYears');
+  // Chosen, but not on the bucket: an earlier setup broke off before.
+  const years = off ? undefined : (named.lockYears ?? (now ? undefined : o.lockYears));
+  const wants: Lock | undefined = years ? { strict: true, days: daysOf(years) } : undefined;
+  const isNew = wants !== undefined && !(now?.strict && now.days === wants.days);
+  if (isNew && flags.yes) throw new Stop("A lock can't be undone, so the setup asks before it sets one. Start it without --yes, or with --lock-years none.");
+  const known = bucket ? (JSON.parse((await cloud.parameter(note)) ?? 'null') as OldFiles | null) : null;
+  /** Only for the lock that is there: when another one is set, or one after a time without, everything is gone through once more. */
+  const before = wants && !isNew && known?.days === wants.days ? known : undefined;
+  const inThere = async (b: string) => (await cloud.count(b, '')) || Math.min(await cloud.versions(b, ''), MOST_COUNTED);
+  const old = wants && bucket && !flags.yes && before?.state !== 'done' ? await inThere(bucket) : 0;
+  const { lockYears: chosen, ...rest } = o;
+  const kept = off ? undefined : (years ?? chosen ?? (now?.strict ? Math.round(now.days / 365.25) || undefined : undefined));
+  const is = off ? undefined : (wants ?? now);
+  const same = isNew && now && lockWords(wants) === lockWords(now);
+  const weaker = !off && !wants && now && chosen && !(now.strict && now.days >= chosen * 365);
+  const changes = [
+    ...(off && now ? ["New files aren't locked any more. What is locked stays locked until its time ends."] : []),
+    ...(isNew && now ? [`New files are locked for ${lockWords(wants, same)} from now on. Before: ${lockWords(now, same)}. What is locked already keeps its time.`] : []),
+    ...(weaker ? [`Nothing about the lock. But you chose ${lockWords({ strict: true, days: daysOf(chosen) })}, and the bucket now locks new files for ${lockWords(now)}. Somebody changed that there. To set it back: --lock-years ${chosen}`] : []),
+  ];
+  let too = false;
+  const saveNote = (n: OldFiles) => cloud.saveParameter(note, JSON.stringify(n));
+  return {
+    options: { ...rest, ...(kept && kept <= 30 ? { lockYears: kept } : {}) } as Options,
+    is,
+    changes,
+    /** Asks, before anything is made. */
+    async ask(desk: Desk): Promise<void> {
+      if (isNew || old) {
+        const time = lockWords(wants!);
+        desk.say(`
+THE LOCK CAN'T BE UNDONE. ${isNew ? `From now on every file that comes into the archive is locked for ${time} from the day it is stored.` : `Each new file is locked for ${time} already, and this is about the files from before.`}
+Until its time is over nobody can delete a locked file or make the time shorter: not you, not the root user, not AWS. That
+holds for something wrong or private that got in, too, and "delete-item" can't delete it. AWS charges for its storage all that
+time. Only closing the whole AWS account would end it earlier. If you aren't sure yet, use the archive without the lock first:
+you can lock it at any later time, with everything that is in it by then.`);
+      }
+      if (isNew && (await desk.ask(`Type lock for ${lockWords(wants)}: `)).trim().toLowerCase() !== `lock for ${lockWords(wants)}`) throw new Stop('Nothing was made. To set the archive up without a lock: --lock-years none');
+      if (old) {
+        too = (await desk.ask(`\nThe archive holds ${files(old)} already${before?.state === 'begun' ? ', and locking them broke off the last time' : ''}. To lock them too, each until ${lockWords(wants!)} after the day it was stored,\ntype ${OLD_WORDS}. To leave them as they are, press Enter: `)).trim().toLowerCase() === OLD_WORDS;
+        if (!too) desk.say('The old files stay as they are.');
+      }
+    },
+    /** Locks what comes in from now on. Only when the new program is in its place: the one before couldn't store a large file in a bucket with a lock. */
+    async lockNew(archive: string): Promise<void> {
+      if (off && now) return await cloud.setLock(archive, 0);
+      if (!isNew) return;
+      await cloud.setLock(archive, wants.days);
+      for (let tries = 0; ; tries++) {
+        const has = await cloud.lock(archive);
+        if (has?.strict && has.days === wants.days) break;
+        if (tries >= 10) throw new Stop(`AWS doesn't say that the bucket ${archive} locks its files now. Start the same command again.`);
+        await wait(3000);
+      }
+      // Something may have come in since it was counted.
+      await saveNote({ days: wants.days, state: old || (await inThere(archive)) ? 'no' : 'done' });
+    },
+    /** The files from before, last of all: it can take long, and all the rest works by then. Gives what is to be said. */
+    async lockOld(archive: string, desk: Desk): Promise<string> {
+      if (!is) return off && now ? 'New files are not locked any more. What is locked stays locked until its time ends.' : '';
+      const says = `Every file that comes into the archive is locked for ${lockWords(is)} from the day it is stored.`;
+      const how = `put --lock-years ${kept ?? 'and the number of years'} at the end of the line, and type the words it asks for.`;
+      if (!too) {
+        const left = (JSON.parse((await cloud.parameter(note)) ?? 'null') as OldFiles | null)?.state;
+        return left === 'done' ? says : `${says}\n${left ? `Files from before are not${left === 'begun' ? ' all' : ''} locked by it` : 'Files from before may not be locked'}. To lock them, too: ${how}`;
+      }
+      desk.say('\nYour archive works by now. Last, the files that were there already are locked. That can take an hour for a million files. Press\nEnter now and then, or CloudShell ends. If it breaks off, start the same command again: it goes on where it stopped ...');
+      const days = wants!.days;
+      let next = 10_000;
+      try {
+        const r = await cloud.lockOld(archive, days, before?.from, async (n, from) => {
+          if (from) await saveNote({ days, state: 'begun', from });
+          if (n < next) return;
+          desk.say(`  ${n.toLocaleString('en-US')} files`);
+          next = n + 10_000;
+        });
+        await saveNote({ days, state: r.refused ? 'begun' : 'done' });
+        const count = (n: number) => n.toLocaleString('en-US');
+        return `${says}\nOf the files that were there already, ${count(r.locked)} are locked now, earlier versions counted too${r.over ? `; for ${count(r.over)} older ones the time is over already` : ''}.${r.refused ? `\n${count(r.refused)} COULD NOT BE LOCKED, for example ${r.example}\nTo try them again: ${how}` : ''}`;
+      } catch (err) {
+        return `${says}\nLOCKING THE FILES FROM BEFORE BROKE OFF (${String((err as { name?: unknown }).name ?? 'no reason given')}). To go on where it stopped: ${how}`;
+      }
+    },
+  };
+}
+
 /** Exactly one person can sign in: the owner. The API compares every request with their number. */
 async function onlyOwner(cloud: Cloud, pool: string, email: string): Promise<Person> {
   const mine = email.toLowerCase();
@@ -284,6 +401,7 @@ export async function setup(flags: Flags, s: Setting): Promise<void> {
   const there = await lookThere(cloud, n);
   const old = there.choices;
 
+  if (flags.newSignIn && (named.lockYears || flags.drop.includes('lockYears'))) throw new Stop('--new-sign-in changes nothing but the sign-in. Set the lock in a setup of its own, without --new-sign-in.');
   if (flags.newSignIn) {
     const pool = there.stacks.get('Core')?.UserPoolId;
     if (!pool) throw new Stop(`There is no archive "${chosen.name}" in ${chosen.region} yet.`);
@@ -304,10 +422,13 @@ export async function setup(flags: Flags, s: Setting): Promise<void> {
   if (wrong.length) throw new Stop(wrong.join('\n'));
   if (settled.archiveBucket) checkBucket(settled.archiveBucket, await cloud.bucket(settled.archiveBucket, me.account), me.account, settled.region);
   const mail = await settleMail(cloud, n, there, settled);
-  const options: Options = { budget: BUDGET, ...mail.options };
+  // Also a lock that was chosen here for an archive that is there, in a setup that broke off before the account knew of it.
+  const lockYears = mail.options.lockYears ?? chosen.lockYears;
+  const lock = await settleLock(cloud, flags, named, there.stacks.get('Storage')?.ArchiveBucket ?? settled.archiveBucket, { ...mail.options, ...(lockYears ? { lockYears } : {}) }, s.wait ?? ((ms) => new Promise((ok) => setTimeout(ok, ms))));
+  const options: Options = { budget: BUDGET, ...lock.options };
   const pool = there.stacks.get('Core')?.UserPoolId;
   const people = pool ? await cloud.people(pool) : [];
-  const changes = changesTo(there, people, options);
+  const changes = [...changesTo(there, people, options), ...lock.changes];
   const few = await fewFunctions(cloud);
   // Before anything changes: afterwards nobody can tell who was asked long ago and who just now.
   const asked = await askedBefore(cloud, there, options);
@@ -316,7 +437,8 @@ export async function setup(flags: Flags, s: Setting): Promise<void> {
 ${there.stacks.has('Storage') ? `The archive "${options.name}" is there already. It is brought up to date, and everything in it stays.` : `There is no archive "${options.name}" in this region yet. A new one is made.`}
 This is made in the AWS account ${me.account}, region ${options.region}:
 
-  Storage   the archive bucket ${options.archiveBucket ? `(${options.archiveBucket}, used again)` : '(private, encrypted, keeps every version)'}, a bucket for files that arrive,
+  Storage   the archive bucket ${options.archiveBucket ? `(${options.archiveBucket}, used again)` : '(private, encrypted, keeps every version)'}, a bucket for files that arrive,${lock.is ? `
+            and a LOCK on every new file of the archive bucket for ${lockWords(lock.is)},` : ''}
             a bucket for the search, a table
   Core      your sign-in with an authenticator app, and notices to ${options.email}
   Capture   small programs that copy your services and keep the search
@@ -327,6 +449,7 @@ No server runs all day. What it costs a month stands in README.md. CDK, the tool
 in the account ("CDKToolkit").
 ${options.budget ? `An e-mail goes to ${options.email} when the whole AWS account costs, or is about to cost, more than ${options.budget} dollars in a month.\n` : ''}${changes.length ? `\nThis changes:\n${changes.map((c) => `  ${c}\n`).join('')}` : ''}${few ? `\n${few}\n` : ''}`);
   if (!flags.yes && (await desk.ask('Make this now? Type yes: ')).trim().toLowerCase() !== 'yes') throw new Stop('Nothing was made.');
+  await lock.ask(desk);
   s.answers.save(options);
 
   const env = { ARCHIVE_SUITE_OPTIONS: JSON.stringify(options), AWS_REGION: options.region, AWS_DEFAULT_REGION: options.region, CDK_DISABLE_CLI_TELEMETRY: 'true' };
@@ -340,9 +463,11 @@ ${options.budget ? `An e-mail goes to ${options.email} when the whole AWS accoun
   await mail.before();
   await step('3 of 4  Making everything in AWS. The first time this takes about 10 to 15 minutes. CloudShell closes after 20 minutes without a key: press Enter now and then ...', 'cdk', ['deploy', '--all', '--require-approval', 'never', '--progress', 'events']);
 
-  desk.say('\n4 of 4  Putting the page in its place ...');
   const out: Record<string, string> = {};
   for (const p of PARTS) Object.assign(out, await cloud.outputs(n.stack(p)));
+  await lock.lockNew(out.ArchiveBucket);
+
+  desk.say('\n4 of 4  Putting the page in its place ...');
   if (existsSync(path.join(s.web, 'index.html'))) await putPage(cloud, out.PagesBucket, s.web, { mode: 'aws', version: VERSION, region: options.region, userPoolId: out.UserPoolId, clientId: out.ClientId });
   else throw new Stop('The page isn\'t built: dist/web/index.html is missing.');
   await cloud.saveOwner(out.TableName, options.email);
@@ -362,6 +487,8 @@ ${!owner.waits ? `Sign in as before, as ${options.email}.\n` : `1. AWS sent two 
    The other holds your first password. Sign in with it, choose your own, and set up your authenticator app.
 ${people.some((p) => p.id === owner.id) ? '   If it came more than seven days ago, start this command again with --new-sign-in, and a new one is sent.\n' : ''}${people.some((p) => !p.waits) ? '' : '2. Add your first service under Connections.\n'}`}${notices ? `\n${notices}\n` : ''}${costs ? `\n${costs}\n` : ''}${options.mailDomain ? `\nFor journal e-mail add these records where ${options.mailDomain} is managed:\n\n${(out.MailRecords ?? '').split('\n').map((l) => `  ${l}`).join('\n')}\n\nAWS takes an e-mail of up to 40 MB, with its attachments. A larger one doesn't reach the archive, and the archive can't know of it.\n` : ''}${out.SftpAddress ? `\nSFTP address: ${out.SftpAddress}\n` : ''}${options.archiveBucket ? '\nYou used an earlier archive bucket again: press "Make the search new" in the settings, so that the page finds what is in it.\n' : ''}
 The archive bucket is ${out.ArchiveBucket}. To bring a newer version later, run the setup again.`);
+  const locked = await lock.lockOld(out.ArchiveBucket, desk);
+  if (locked) desk.say(`\n${locked}`);
 }
 
 /** Budgets belong to the whole account, so the region is in the name. */
@@ -468,6 +595,7 @@ export async function remove(flags: Flags, s: Setting): Promise<void> {
   const ownRules = MAIL_REGIONS.includes(region) && have.get('Intake')?.MailRuleSet === n.mailRules;
   const others = ownRules ? await mailOfOthers(cloud, n) : [];
   if (others.length) throw othersIn(n, others, 'Removing it');
+  const lock = storage?.ArchiveBucket ? await cloud.lock(storage.ArchiveBucket) : undefined;
   const waiting: string[] = [];
   if (storage?.IntakeBucket) {
     for (const [prefix, one, many] of WAITING) {
@@ -482,7 +610,7 @@ From the AWS account ${me.account}, region ${region}, the archive "${name}" is r
   gone for good   the page, your sign-in, the connections and their keys, the search, the catalogue.
                   (AWS itself keeps a last copy of the catalogue for 35 days, then deletes it too.)
   stays           the archive bucket${storage ? ` ${storage.ArchiveBucket}` : ''} with every message and file.
-                  AWS goes on charging for its storage.
+                  AWS goes on charging for its storage.${lock ? `\n                  Files stored since the lock was set are locked, each for ${lockWords(lock)} from its day.` : ''}
 ${waiting.length ? `\nNot in the archive yet, and lost with this removal:\n${waiting.map((w) => `  ${w}\n`).join('')}Leave the archive running until the connections have read what waits, or save it from the bucket ${storage!.IntakeBucket} first.\n` : ''}`);
   if (waiting.length && flags.yes && !flags.loseWaiting) throw new Stop('Nothing was removed, because something waits that is nowhere else. To lose it, give --lose-waiting too.');
   if (!flags.yes && (await desk.ask(`Type the name of the archive to remove it (${name}): `)).trim() !== name) throw new Stop('Nothing was removed.');
@@ -498,6 +626,7 @@ ${waiting.length ? `\nNot in the archive yet, and lost with this removal:\n${wai
   const dropRest = async () => {
     secrets += await cloud.removeSecrets(n.secrets);
     await cloud.dropParameter(n.owner);
+    await cloud.dropParameter(n.lockOld);
     costs = await cloud.setBudget(me.account, budgetName({ name, region }), 0, '').then(() => '', () => `The notice about costs "${budgetName({ name, region })}" may still be there: AWS console, Billing and Cost Management, Budgets.\n`);
   };
   // From the outside to the inside: when the buckets are emptied nothing runs any more that could fill them.
@@ -518,7 +647,7 @@ ${waiting.length ? `\nNot in the archive yet, and lost with this removal:\n${wai
   s.answers.forget(name);
   desk.say(`
 Removed${secrets ? `, with ${secrets} stored key${secrets === 1 ? '' : 's'}` : ''}.
-${storage ? `Your archive bucket ${storage.ArchiveBucket} is still there. To use it again later, paste this line:${paste(`--region ${region} --archive-bucket ${storage.ArchiveBucket}`)}\nTo delete it too, empty and delete it in the S3 console.\n` : ''}${costs}The stack "CDKToolkit" stays as well; other programs in your account may use it. It costs next to nothing.
+${storage ? `Your archive bucket ${storage.ArchiveBucket} is still there. To use it again later, paste this line:${paste(`--region ${region} --archive-bucket ${storage.ArchiveBucket}`)}\nTo delete it too, empty and delete it in the S3 console. If files are locked there, AWS deletes them only when their time is over.\n` : ''}${costs}The stack "CDKToolkit" stays as well; other programs in your account may use it. It costs next to nothing.
 In the services themselves, take back the keys you had made for the archive.`);
 }
 
@@ -563,6 +692,8 @@ export async function deleteItem(flags: Flags, s: Setting): Promise<void> {
     // The words that the computer read in the item's pictures lie in another bucket. They may be left from a first try.
     const words = await cloud.versions(storage.IndexBucket, i.words);
     if (!n && !words) throw new Stop(`There is nothing in the folder ${i.folder}. Nothing was deleted.`);
+    const until = await cloud.lockedUntil(storage.ArchiveBucket, i.folder);
+    if (until) throw new Stop(`The folder ${i.folder} is locked until ${until.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}. Nobody can delete it before. Nothing was deleted.`);
     const report = reportOf(await cloud.read(storage.ArchiveBucket, `${i.folder}item.json`));
     // Named only: what is deleted is what the person typed.
     const also = report && !items.some((x) => x.folder === report) ? `  This e-mail was opened out of a journal report. The report is an item of its own, with the same words:\n  ${report}\n  It stays. To delete it too, type no here, start again, and enter both folders.\n` : '';

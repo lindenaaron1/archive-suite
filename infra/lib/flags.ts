@@ -14,7 +14,7 @@ export interface Flags {
   readonly help: boolean;
 }
 
-const VALUE: Readonly<Record<string, keyof Options>> = { '--name': 'name', '--region': 'region', '--email': 'email', '--archive-bucket': 'archiveBucket', '--mail-domain': 'mailDomain', '--sftp': 'sftp', '--budget': 'budget' };
+const VALUE: Readonly<Record<string, keyof Options>> = { '--name': 'name', '--region': 'region', '--email': 'email', '--archive-bucket': 'archiveBucket', '--mail-domain': 'mailDomain', '--sftp': 'sftp', '--budget': 'budget', '--lock-years': 'lockYears' };
 
 export function readFlags(args: readonly string[]): Flags {
   const given: Record<string, unknown> = {};
@@ -31,8 +31,9 @@ export function readFlags(args: readonly string[]): Flags {
     if (!key) throw new Error(`"${flag}" is not known. --help shows what there is.`);
     const value = inline ?? args[++i];
     if (!value || value.startsWith('--')) throw new Error(`${flag} needs a value.`);
-    if (value === 'none' && (key === 'mailDomain' || key === 'sftp')) drop.push(key);
+    if (value === 'none' && (key === 'mailDomain' || key === 'sftp' || key === 'lockYears')) drop.push(key);
     else if (key === 'budget') given.budget = value === 'none' ? 0 : Number(value.replace(/^\$/, ''));
+    else if (key === 'lockYears') given.lockYears = Number(value);
     else if (key === 'sftp') {
       const m = /^([^:]+):([^:]+):(.+)$/.exec(value);
       if (!m) throw new Error('--sftp is written user:connection:path of the public key file');
@@ -41,6 +42,7 @@ export function readFlags(args: readonly string[]): Flags {
     } else given[key] = key === 'archiveBucket' ? value : value.toLowerCase();
   }
   if (sftp.length) given.sftp = sftp;
+  if (given.lockYears !== undefined && drop.includes('lockYears')) throw new Error('--lock-years is there twice: with a number and with "none".');
   return { given, drop, yes: on.has('--yes'), newSignIn: on.has('--new-sign-in'), loseWaiting: on.has('--lose-waiting'), help: on.has('--help') };
 }
 

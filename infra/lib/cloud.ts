@@ -6,7 +6,8 @@ import { DescribeTableCommand, DynamoDBClient, UpdateItemCommand, UpdateTableCom
 import { GetAccountSettingsCommand, LambdaClient } from '@aws-sdk/client-lambda';
 import {
   AbortMultipartUploadCommand, DeleteObjectsCommand, GetBucketCorsCommand, GetBucketEncryptionCommand, GetBucketLifecycleConfigurationCommand, GetBucketPolicyCommand,
-  GetBucketVersioningCommand, GetObjectCommand, GetPublicAccessBlockCommand, HeadBucketCommand, ListMultipartUploadsCommand, ListObjectsV2Command, ListObjectVersionsCommand, PutObjectCommand, S3Client,
+  GetBucketVersioningCommand, GetObjectCommand, GetObjectLockConfigurationCommand, GetPublicAccessBlockCommand, HeadBucketCommand, HeadObjectCommand, ListMultipartUploadsCommand, ListObjectsV2Command, ListObjectVersionsCommand,
+  PutObjectCommand, PutObjectLockConfigurationCommand, PutObjectRetentionCommand, S3Client,
   type ListMultipartUploadsCommandOutput, type ListObjectVersionsCommandOutput,
 } from '@aws-sdk/client-s3';
 import { DeleteSecretCommand, ListSecretsCommand, SecretsManagerClient } from '@aws-sdk/client-secrets-manager';
@@ -31,6 +32,27 @@ export interface BucketLook {
   readonly ownKey: boolean;
   /** Refuses requests without TLS. */
   readonly tlsOnly: boolean;
+}
+
+/** What a bucket does with every file that comes in: nobody can delete it for so many days. */
+export interface Lock {
+  /** Compliance mode: nobody at all. False: governance mode, which an administrator can get around. */
+  readonly strict: boolean;
+  readonly days: number;
+}
+
+/** A place in the list of all versions of all files. */
+export interface Place {
+  readonly key: string;
+  readonly version?: string;
+}
+export interface LockedOld {
+  readonly locked: number;
+  /** Their time is over already. */
+  readonly over: number;
+  readonly refused: number;
+  /** One of the refused, with the reason. */
+  readonly example?: string;
 }
 
 /** Somebody who can sign in. */
@@ -79,6 +101,18 @@ export interface Cloud {
   count(bucket: string, prefix: string): Promise<number>;
   /** A bucket that is gone is empty, as a table that is gone is unprotected: a removal may have broken off there. */
   empty(bucket: string): Promise<void>;
+  /** The lock that a bucket puts on what comes in; undefined: none. */
+  lock(bucket: string): Promise<Lock | undefined>;
+  /** From now on the bucket locks every new file for so many days, in compliance mode. 0: no new file any more. What is locked stays locked. */
+  setLock(bucket: string, days: number): Promise<void>;
+  /**
+   * Locks every version that is in the bucket already, until so many days after it was stored. It begins after `from`, and
+   * `soFar` hears after each thousand how many were looked at and where the next ones begin. A file that AWS refuses to lock
+   * holds up no other.
+   */
+  lockOld(bucket: string, days: number, from: Place | undefined, soFar: (n: number, next?: Place) => Promise<void>): Promise<LockedOld>;
+  /** Until when a file of this folder is locked, the longest of them; undefined: none is, or not any more. */
+  lockedUntil(bucket: string, folder: string): Promise<Date | undefined>;
   /** The words of a small file; undefined if it isn't there. */
   read(bucket: string, key: string): Promise<string | undefined>;
   /** How many files lie in a folder, each earlier version and each mark of a deletion counted too. */
@@ -296,13 +330,64 @@ export class AwsCloud implements Cloud {
       from = r.IsTruncated ? { KeyMarker: r.NextKeyMarker, UploadIdMarker: r.NextUploadIdMarker } : undefined;
     }
   }
-  private async *versionsOf(Bucket: string, Prefix: string): AsyncGenerator<Array<{ Key: string; VersionId?: string }>> {
-    let from: { KeyMarker?: string; VersionIdMarker?: string } | undefined = {};
+  private async *pagesOf(Bucket: string, Prefix: string, after?: Place): AsyncGenerator<ListObjectVersionsCommandOutput> {
+    let from: { KeyMarker?: string; VersionIdMarker?: string } | undefined = after ? { KeyMarker: after.key, VersionIdMarker: after.version } : {};
     while (from) {
       const r: ListObjectVersionsCommandOutput = await this.s3.send(new ListObjectVersionsCommand({ Bucket, Prefix, ...from }));
-      yield [...(r.Versions ?? []), ...(r.DeleteMarkers ?? [])].map((v) => ({ Key: v.Key!, VersionId: v.VersionId }));
+      yield r;
       from = r.IsTruncated ? { KeyMarker: r.NextKeyMarker, VersionIdMarker: r.NextVersionIdMarker } : undefined;
     }
+  }
+  private async *versionsOf(bucket: string, folder: string): AsyncGenerator<Array<{ Key: string; VersionId?: string }>> {
+    for await (const r of this.pagesOf(bucket, folder)) yield [...(r.Versions ?? []), ...(r.DeleteMarkers ?? [])].map((v) => ({ Key: v.Key!, VersionId: v.VersionId }));
+  }
+  async lock(Bucket: string) {
+    const r = await unless('NoSuchBucket', unless('ObjectLockConfigurationNotFoundError', this.s3.send(new GetObjectLockConfigurationCommand({ Bucket }))));
+    const rule = r?.ObjectLockConfiguration?.Rule?.DefaultRetention;
+    const days = rule?.Days ?? (rule?.Years ?? 0) * 365;
+    return days ? { strict: rule!.Mode === 'COMPLIANCE', days } : undefined;
+  }
+  async setLock(Bucket: string, Days: number) {
+    await this.s3.send(new PutObjectLockConfigurationCommand({ Bucket, ObjectLockConfiguration: { ObjectLockEnabled: 'Enabled', ...(Days ? { Rule: { DefaultRetention: { Mode: 'COMPLIANCE', Days } } } : {}) } }));
+  }
+  async lockOld(Bucket: string, days: number, from: Place | undefined, soFar: (n: number, next?: Place) => Promise<void>) {
+    // Many files: AWS may say "slower" now and then.
+    const s3 = new S3Client({ region: this.region, maxAttempts: 8 });
+    let [locked, over, refused] = [0, 0, 0];
+    let example: string | undefined;
+    const one = async (v: { Key?: string; VersionId?: string; LastModified?: Date }) => {
+      const at = { Bucket, Key: v.Key!, VersionId: v.VersionId };
+      const until = new Date(v.LastModified!.getTime() + days * 86_400_000);
+      if (until.getTime() <= Date.now()) return void over++;
+      const lockTo = (RetainUntilDate: Date, BypassGovernanceRetention?: true) => s3.send(new PutObjectRetentionCommand({ ...at, Retention: { Mode: 'COMPLIANCE', RetainUntilDate }, BypassGovernanceRetention }));
+      try {
+        await lockTo(until);
+      } catch (err) {
+        const has = await s3.send(new HeadObjectCommand(at)).catch(() => undefined);
+        const to = has?.ObjectLockRetainUntilDate?.getTime() ?? 0;
+        // One that is locked for longer already can't be made shorter, and needn't be. A weaker lock is made a real one, never a shorter one.
+        const done = has?.ObjectLockMode === 'COMPLIANCE' ? to >= until.getTime() : has?.ObjectLockMode === 'GOVERNANCE' && (await lockTo(new Date(Math.max(to, until.getTime())), true).then(() => true, () => false));
+        if (!done) {
+          refused++;
+          example ??= `${at.Key}: ${named(err) || 'no reason given'}`;
+          return;
+        }
+      }
+      locked++;
+    };
+    // A mark of a deletion can't be locked: the files below it are.
+    for await (const { Versions = [], IsTruncated, NextKeyMarker, NextVersionIdMarker } of this.pagesOf(Bucket, '', from)) {
+      for (let i = 0; i < Versions.length; i += 50) await Promise.all(Versions.slice(i, i + 50).map(one));
+      await soFar(locked + over + refused, IsTruncated && NextKeyMarker ? { key: NextKeyMarker, version: NextVersionIdMarker } : undefined);
+    }
+    return { locked, over, refused, example };
+  }
+  async lockedUntil(Bucket: string, folder: string) {
+    let last = 0;
+    for await (const { Versions = [] } of this.pagesOf(Bucket, folder)) {
+      for (const v of Versions) last = Math.max(last, (await this.s3.send(new HeadObjectCommand({ Bucket, Key: v.Key!, VersionId: v.VersionId }))).ObjectLockRetainUntilDate?.getTime() ?? 0);
+    }
+    return last > Date.now() ? new Date(last) : undefined;
   }
   async read(Bucket: string, Key: string) {
     try {

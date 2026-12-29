@@ -16,7 +16,8 @@ Only the newest release gets fixes.
   function is cut off from the internet. A fault in one of them could send what is in your archive somewhere else.
 - No function can delete a file in the archive bucket, or an older version of one. But five of them could write a new version
   over a stored file, and the page and the search would then show the new one: the four with the keys, and the one that reads
-  uploaded files. The program itself writes a file only where none is yet. AWS isn't told to refuse anything else: that rule
+  uploaded files. The bucket keeps the older versions, and with [the lock](README.md#lock-the-records) nobody can delete them.
+  The program itself writes a file only where none is yet. AWS isn't told to refuse anything else: that rule
   couldn't be tried without a real account, and a mistake in it would stop the archive from saving.
 - The function that takes pictures of web pages holds no key. It can read and change the table with your connections, settings and
   catalogue, though, and a page that broke out of its browser could do harm there. It can't make another connection send its key

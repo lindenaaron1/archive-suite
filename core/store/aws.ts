@@ -35,6 +35,8 @@ export class S3Files implements Files {
     let upload: string | undefined;
     const done: Array<{ ETag?: string; PartNumber: number }> = [];
     const at = { Bucket: this.bucket, Key: key };
+    // S3 compares each part with its MD5, and takes none without it in a bucket that locks what comes in.
+    const send = async (UploadId: string, PartNumber: number, Body: Buffer) => done.push({ PartNumber, ETag: (await this.s3.send(new UploadPartCommand({ ...at, UploadId, PartNumber, Body, ContentMD5: createHash('md5').update(Body).digest('base64') }))).ETag });
     try {
       for await (const part of inParts(data, PART)) {
         h.update(part);
@@ -46,10 +48,9 @@ export class S3Files implements Files {
         }
         if (!upload) {
           upload = (await this.s3.send(new CreateMultipartUploadCommand({ ...at, ContentType: o.type }))).UploadId!;
-          done.push({ PartNumber: 1, ETag: (await this.s3.send(new UploadPartCommand({ ...at, UploadId: upload, PartNumber: 1, Body: first }))).ETag });
+          await send(upload, 1, first);
         }
-        const PartNumber = done.length + 1;
-        done.push({ PartNumber, ETag: (await this.s3.send(new UploadPartCommand({ ...at, UploadId: upload, PartNumber, Body: part }))).ETag });
+        await send(upload, done.length + 1, part);
       }
       if (!upload) return await this.putWhole(key, first ?? new Uint8Array(), o);
       await this.s3.send(new CompleteMultipartUploadCommand({ ...at, UploadId: upload, MultipartUpload: { Parts: done }, ...(o.onlyNew ? { IfNoneMatch: '*' } : {}) }));

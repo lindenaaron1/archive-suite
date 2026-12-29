@@ -21,7 +21,7 @@
 
 ## What it doesn't do
 
-- **By itself it doesn't make a firm meet SEC, FINRA or state recordkeeping rules.** It saves copies, and it can miss some: [CONNECTORS.md](CONNECTORS.md) says which. It sets no retention period and doesn't lock records: whoever has administrator rights in your AWS account can delete them. If a rule tells your firm to keep messages, don't give up your present archive before the person responsible for your records agrees.
+- **By itself it doesn't make a firm meet SEC, FINRA or state recordkeeping rules.** It saves copies, and it can miss some: [CONNECTORS.md](CONNECTORS.md) says which. Unless you choose [the lock](#lock-the-records), whoever has administrator rights in your AWS account can delete records. If a rule tells your firm to keep messages, don't give up your present archive before the person responsible for your records agrees.
 - It never sends, changes or deletes anything in your services or on your phone.
 - It has no button that deletes a copy. One line in CloudShell [deletes a single item](#update-back-up-remove).
 - It has one user. There is no review, no approval and no second sign-in.
@@ -71,7 +71,22 @@ Everything is in your own AWS account, in a private, encrypted bucket that keeps
 - **Update** and **remove:** one line each, in the [AWS guide](AWS-GUIDE.md). Removing keeps the archive bucket.
 - **Back up:** the archive bucket is the archive. The search can be made again from it at any time (**Settings**, **Make the search new**). For a second copy, S3 can [replicate the bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html) to another account. That copies only what comes in from then on; for what is there already, run an S3 Batch Replication job too.
 - **Restore:** set the archive up again with the same bucket. The [AWS guide](AWS-GUIDE.md) says how.
-- **Delete a single item:** paste the line of the AWS guide with ` delete-item` at its end. It asks for the folder that the item's page shows under **Where it lies**, and deletes it with every version of its files. Then choose **Settings**, **Make the search new**. Until the new search is complete, which can take hours in a large archive, the old one still finds the words. What stays: old search files for about an hour after that, ZIP files you made for up to 14 days, and a line in the catalogue with the service and the times, but no words and no names of others. Some laws give people a right to have their data deleted, and some rules tell a firm to keep records.
+- **Delete a single item:** paste the line of the AWS guide with ` delete-item` at its end. It asks for the folder that the item's page shows under **Where it lies**, and deletes it with every version of its files. Then choose **Settings**, **Make the search new**. A file that is [locked](#lock-the-records) can't be deleted before its time is over. Until the new search is complete, which can take hours in a large archive, the old one still finds the words. What stays: old search files for about an hour after that, ZIP files you made for up to 14 days, and a line in the catalogue with the service and the times, but no words and no names of others. Some laws give people a right to have their data deleted, and some rules tell a firm to keep records.
+
+## Lock the records
+
+In AWS the archive can lock what it keeps, so that nobody can delete it for a number of years (WORM: write once, read many). It is off unless you choose it: put ` --lock-years 7` at the end of the line of the [AWS guide](AWS-GUIDE.md), at the first setup or later. 1 to 30 years are possible. The setup explains the lock and sets it only after you type `lock for 7 years`.
+
+- **What it uses:** S3 Object Lock in [compliance mode](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html). Until the time is over nobody can delete a locked file or make its time shorter: not you, not the root user, not AWS. Only when the whole AWS account is closed do the files go earlier, so keep paying its bills. S3 also has a weaker lock, governance mode, which an administrator with a special right can get around; the setup doesn't offer it.
+- **It can't be undone.** Something private or wrong that got in stays too, ` delete-item` refuses it, and AWS charges for its storage until the end. If people can ask you to delete their data, find out first what the law says.
+- **From when:** each file has its own 7 years, from the day it was stored in the archive, not from the date of the message.
+- **What is there already:** the setup asks whether to lock it too, each file until 7 years after the day it was stored. AWS charges about $5 for each million files. It is the last step, and with many files it can take an hour or more: press Enter now and then, or CloudShell ends. If it breaks off, or you said no at first, paste the same line again: it goes on where it stopped. As long as older files aren't locked, every setup says so at its end.
+- **What is locked:** every file in the archive bucket: messages, attachments, recordings, and the notes about deletions. Not locked are the search, the catalogue, ZIP files you make, and what still waits to be read in. The search and the catalogue can be made again from the locked files (**Settings**, **Make the search new**).
+- **What still works:** search, download, updates, and taking the program away. An administrator can still put a newer version or a mark of deletion over a file. The locked one stays below it, but the page and a new search don't show it any more: in the S3 console, **Show versions** shows it, and deleting the mark brings it back.
+- **If you replicate the bucket** for a second copy: the second bucket needs Object Lock too, and the replication two more rights ([AWS says which](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html)). Otherwise new files are no longer copied. Settle that before you set the lock.
+- **To end it:** ` --lock-years none` locks no new files any more. What is locked stays locked.
+
+The lock alone doesn't make a firm meet a recordkeeping rule. Such rules also ask for other things, for example that nothing is missing and how records are handed over. Ask the person responsible for your records which time and which way is right for you. The lock was tried with a stand-in for S3 on a computer, not yet in a real AWS account: after you set it, look at one file in the S3 console. Under **Properties**, **Object Lock retention** says **Compliance** and the date.
 
 ## Try it on your own computer
 

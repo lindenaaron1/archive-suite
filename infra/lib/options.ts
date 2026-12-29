@@ -23,12 +23,19 @@ export interface Options {
   readonly mailDomainThere?: boolean;
   /** A notice when the AWS account costs more dollars than this in a month. 0: none. */
   readonly budget?: number;
+  /** Every file that comes into the archive is locked for so many years: S3 Object Lock in compliance mode. */
+  readonly lockYears?: number;
   /** An SFTP server of its own. AWS bills it by the hour. */
   readonly sftp?: readonly SftpUser[];
 }
 
 /** The notice about costs, if the person names no other amount. */
 export const BUDGET = 25;
+
+/** Nobody can end a lock before its time, so a slip of the finger must not make it a hundred years. */
+const MOST_YEARS = 30;
+/** At least so many years by the calendar, with the leap days they can have. */
+export const daysOf = (years: number): number => Math.ceil(years * 365.25);
 
 const NAME = /^[a-z][a-z0-9-]{0,18}[a-z0-9]$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,6 +68,7 @@ export function wrongOptions(o: Options): string[] {
   if (o.mailDomain !== undefined && !DOMAIN.test(o.mailDomain)) wrong.push('The mail domain is written like archive.example.com.');
   if (o.mailDomain !== undefined && region && !MAIL_REGIONS.includes(o.region)) wrong.push(`AWS can't receive e-mail in ${o.region}. Leave --mail-domain out, or set the archive up in one of these regions: ${MAIL_REGIONS.join(', ')}.`);
   if (o.budget !== undefined && !(Number.isFinite(o.budget) && (o.budget === 0 || (o.budget >= 1 && o.budget <= 1_000_000)))) wrong.push('--budget is a number of dollars a month, 1 or more, or "none".');
+  if (o.lockYears !== undefined && !(Number.isInteger(o.lockYears) && o.lockYears >= 1 && o.lockYears <= MOST_YEARS)) wrong.push(`--lock-years is a whole number of years from 1 to ${MOST_YEARS}, or "none".`);
   for (const u of o.sftp ?? []) {
     if (!/^[a-zA-Z0-9_][a-zA-Z0-9_@.-]{2,99}$/.test(u.name)) wrong.push(`"${u.name}" can't be the name of an SFTP user.`);
     if (!/^[a-z0-9]{10}$/.test(u.connection)) wrong.push(`"${u.connection}" is not the id of a connection. The page shows it with the connection's S3 folder.`);
@@ -84,6 +92,8 @@ export const names = (o: Pick<Options, 'name'>) => ({
   site: `/archive-suite/${o.name}/site`,
   /** The choices of the last setup, kept in the account itself: the home folder of CloudShell doesn't last. */
   choices: `/archive-suite/${o.name}/choices`,
+  /** Whether the files from before the lock are locked too, and how far that went. */
+  lockOld: `/archive-suite/${o.name}/lock-old`,
   /** Who may sign in to the page: the number of the one user, written by the setup. */
   owner: `/archive-suite/${o.name}/owner`,
   /** The set of mail rules of its own, and the one rule in it. */

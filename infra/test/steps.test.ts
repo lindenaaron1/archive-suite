@@ -5,9 +5,9 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { readPictureTexts } from '../../core/search/pictures.js';
 import type { Subscriber } from '../../core/store/aws-notices.js';
-import { refusesPlain, type BucketLook, type Cloud, type Person } from '../lib/cloud.js';
+import { refusesPlain, type BucketLook, type Cloud, type Lock, type Person } from '../lib/cloud.js';
 import { Answers, readFlags } from '../lib/flags.js';
-import { MAIL_REGIONS, wrongOptions, type Options } from '../lib/options.js';
+import { daysOf, MAIL_REGIONS, wrongOptions, type Options } from '../lib/options.js';
 import { deleteItem, remove, setup, Stop, tlsRule, type Setting } from '../lib/steps.js';
 import { withoutAws } from '../lib/without-aws.js';
 
@@ -107,6 +107,25 @@ class Account implements Cloud {
   empty = async (b: string) => void this.did.push(`empty ${b}`);
   /** Files with several versions, by bucket and name. */
   stored: Record<string, number> = {};
+  /** The locks of buckets, and until when single folders are locked. */
+  readonly locks = new Map<string, Lock>();
+  readonly until = new Map<string, Date>();
+  lock = async (b: string) => this.locks.get(b);
+  setLock = async (b: string, days: number) => {
+    this.did.push(`lock ${b} ${days}`);
+    if (days) this.locks.set(b, { strict: true, days });
+    else this.locks.delete(b);
+  };
+  breaksOff = false;
+  refused = 0;
+  lockOld: Cloud['lockOld'] = async (b, days, from, soFar) => {
+    this.did.push(`lock what is in ${b} ${days} from ${from ? `${from.key} ${from.version}` : 'the beginning'}`);
+    await soFar(9_000, { key: 'items/m', version: 'v1' });
+    if (this.breaksOff) throw Object.assign(new Error('Please reduce your request rate.'), { name: 'SlowDown' });
+    for (const n of [10_000, 10_500, 21_000]) await soFar(n);
+    return { locked: 20_999, over: 1, refused: this.refused, ...(this.refused ? { example: 'items/x: AccessDenied' } : {}) };
+  };
+  lockedUntil = async (b: string, folder: string) => this.until.get(`${b}/${folder}`);
   /** What stands in small files, by bucket and name. */
   texts: Record<string, string> = {};
   read = async (b: string, key: string) => this.texts[`${b}/${key}`];
@@ -887,6 +906,212 @@ describe('npm run delete-item', () => {
     await expect(deleteItem(readFlags(['--yes']), person(a).s)).rejects.toThrow('always asks');
     await expect(deleteItem(readFlags(['--name', 'other', '--region', 'us-east-1']), person(a).s)).rejects.toThrow('There is no archive "other"');
     expect(a.did).toEqual([]);
+  });
+});
+
+describe('the lock for the files of the archive', () => {
+  const mine = ['--name', 'mine', '--region', 'us-east-1', '--email', 'me@example.com'];
+  const made = async (a = new Account()) => {
+    // Another person at another computer.
+    rmSync(path.join(folder, 'home'), { recursive: true, force: true });
+    await setup(readFlags(['--yes', ...mine]), person(a).s);
+    a.did.length = 0;
+    return a;
+  };
+  const locks = (a: Account) => a.did.filter((d) => d.startsWith('lock'));
+
+  it('is off unless it is chosen, and nothing speaks of it', async () => {
+    const a = new Account();
+    const p = person(a);
+    await setup(readFlags(['--yes', ...mine]), p.s);
+    expect([locks(a), a.locks.size, /lock/i.test(p.text())]).toEqual([[], 0, false]);
+  });
+  it('is set only after the person typed it, says before that nothing takes it back, and comes after the new version of the program', async () => {
+    for (const no of ['yes', 'lock', 'lock for 70 years', '']) {
+      const a = new Account();
+      const p = person(a, ['yes', no]);
+      await expect(setup(readFlags([...mine, '--lock-years', '7']), p.s)).rejects.toThrow('Nothing was made.');
+      expect([p.ran, locks(a)]).toEqual([[], []]);
+    }
+    const a = new Account();
+    const p = person(a, ['yes', 'Lock for 7 years ']);
+    const run = p.s.desk.run;
+    p.s.desk.run = async (...x) => (expect(locks(a)).toEqual([]), run(...x));
+    await setup(readFlags([...mine, '--lock-years', '7']), p.s);
+    expect(p.text()).toMatch(/THE LOCK CAN'T BE UNDONE[\s\S]*not you, not the root user, not AWS[\s\S]*Only closing the whole AWS account/);
+    // 7 years by the calendar can hold two leap days.
+    expect(locks(a)).toEqual(['lock the-archive 2557']);
+    expect(p.said.at(-1)).toContain('Every file that comes into the archive is locked for 7 years from the day it is stored.');
+    expect(JSON.parse(a.parameters.get('/archive-suite/mine/choices')!)).toMatchObject({ lockYears: 7 });
+  });
+  it('is never set without a question', async () => {
+    const a = new Account();
+    await expect(setup(readFlags(['--yes', ...mine, '--lock-years', '7']), person(a).s)).rejects.toThrow('Start it without --yes');
+    expect([a.stacks.size, locks(a)]).toEqual([0, []]);
+  });
+  it('stays through every later setup, which asks nothing about it', async () => {
+    const a = new Account();
+    await setup(readFlags([...mine, '--lock-years', '7']), person(a, ['yes', 'lock for 7 years']).s);
+    a.did.length = 0;
+    const p = person(a);
+    await setup(readFlags(['--yes', ...mine]), p.s);
+    expect(locks(a)).toEqual([]);
+    expect(p.text()).toContain('a LOCK on every new file of the archive bucket for 7 years');
+    expect(JSON.parse(a.parameters.get('/archive-suite/mine/choices')!)).toMatchObject({ lockYears: 7 });
+    // Somebody made it longer in the S3 console: nothing makes it shorter again by itself.
+    a.locks.set('the-archive', { strict: true, days: 3650 });
+    const q = person(a);
+    await setup(readFlags(['--yes', ...mine]), q.s);
+    expect(locks(a)).toEqual([]);
+    expect(q.text()).toContain('is locked for 10 years from the day it is stored.');
+  });
+  it('takes what is there already only after words of its own, last of all, and goes on where it broke off', async () => {
+    const a = await made();
+    a.waiting = { '': 21_000 };
+    const no = person(a, ['yes', 'lock for 7 years', 'yes']);
+    await setup(readFlags([...mine, '--lock-years', '7']), no.s);
+    expect(locks(a)).toEqual(['lock the-archive 2557']);
+    expect(no.text()).toContain('10,000 or more files already');
+    // Whoever left them as they are hears it after every setup, until it is done.
+    const later = person(a);
+    await setup(readFlags(['--yes', ...mine]), later.s);
+    for (const p of [no, later]) expect(p.said.at(-1)).toMatch(/Every file that comes into the archive is locked for 7 years.*\nFiles from before are not locked by it\. To lock them, too: put --lock-years 7/);
+
+    a.did.length = 0;
+    a.breaksOff = true;
+    const broke = person(a, ['yes', 'Lock the old files']);
+    await setup(readFlags([...mine, '--lock-years', '7']), broke.s);
+    expect(broke.text()).toContain("THE LOCK CAN'T BE UNDONE. Each new file is locked for 7 years already");
+    expect(broke.said.at(-1)).toContain('BROKE OFF (SlowDown)');
+    // The page and the sign-in are in their places by then.
+    expect(a.did.at(-1)).toBe('lock what is in the-archive 2557 from the beginning');
+    expect(broke.text().indexOf('https://made-up.example.net')).toBeGreaterThan(0);
+    const again = person(a);
+    await setup(readFlags(['--yes', ...mine]), again.s);
+    expect(again.said.at(-1)).toContain('Files from before are not all locked by it');
+
+    a.did.length = 0;
+    a.breaksOff = false;
+    const yes = person(a, ['yes', 'lock the old files']);
+    await setup(readFlags([...mine, '--lock-years', '7']), yes.s);
+    expect(yes.text()).toContain('and locking them broke off the last time');
+    expect(locks(a)).toEqual(['lock what is in the-archive 2557 from items/m v1']);
+    expect(yes.said.filter((x) => /^ {2}[\d,]+ files$/.test(x))).toEqual(['  10,000 files', '  21,000 files']);
+    expect(yes.said.at(-1)).toContain('20,999 are locked now, earlier versions counted too; for 1 older ones the time is over already.');
+    // Done: nothing is asked and nothing is said any more.
+    const done = person(a, ['yes']);
+    await setup(readFlags([...mine, '--lock-years', '7']), done.s);
+    expect(done.said.at(-1)).toBe('\nEvery file that comes into the archive is locked for 7 years from the day it is stored.');
+    // A longer lock is another one, and so is one after a time without: what came in between isn't locked.
+    await setup(readFlags([...mine, '--lock-years', '10']), person(a, ['yes', 'lock for 10 years', '']).s);
+    expect(locks(a).at(-1)).toBe('lock the-archive 3653');
+    await setup(readFlags(['--yes', ...mine, '--lock-years', 'none']), person(a).s);
+    const back = person(a, ['yes', 'lock for 10 years', '']);
+    await setup(readFlags([...mine, '--lock-years', '10']), back.s);
+    expect(back.said.at(-1)).toContain('Files from before are not locked by it');
+  });
+  it('names a file that AWS refuses to lock, and does all the rest', async () => {
+    const a = await made();
+    a.waiting = { '': 3 };
+    a.refused = 1;
+    const p = person(a, ['yes', 'lock for 7 years', 'lock the old files']);
+    await setup(readFlags([...mine, '--lock-years', '7']), p.s);
+    expect(p.said.at(-1)).toContain('1 COULD NOT BE LOCKED, for example items/x: AccessDenied');
+    const later = person(a);
+    await setup(readFlags(['--yes', ...mine]), later.s);
+    expect(later.said.at(-1)).toContain('Files from before are not all locked by it');
+  });
+  it('says so when files came in before the lock was set, and when a bucket was locked by somebody else', async () => {
+    const a = await made();
+    const p = person(a, ['yes', 'lock for 7 years']);
+    const run = p.s.desk.run;
+    p.s.desk.run = async (...x) => ((a.waiting = { '': 2 }), run(...x));
+    await setup(readFlags([...mine, '--lock-years', '7']), p.s);
+    expect(p.said.at(-1)).toContain('Files from before are not locked by it');
+    const b = await made();
+    b.locks.set('the-archive', { strict: true, days: 2555 });
+    const q = person(b);
+    await setup(readFlags(['--yes', ...mine]), q.s);
+    expect(q.said.at(-1)).toMatch(/locked for 7 years.*\nFiles from before may not be locked\./);
+  });
+  it('is asked for again when a setup broke off between the program and the lock', async () => {
+    const a = new Account();
+    const p = person(a, ['yes', 'lock for 7 years']);
+    p.fail('after Storage');
+    await expect(setup(readFlags([...mine, '--lock-years', '7']), p.s)).rejects.toThrow('didn\'t work');
+    expect(locks(a)).toEqual([]);
+    await expect(setup(readFlags(['--yes', ...mine]), person(a).s)).rejects.toThrow('Start it without --yes');
+    await setup(readFlags(mine), person(a, ['yes', 'lock for 7 years']).s);
+    expect(locks(a)).toEqual(['lock the-archive 2557']);
+    // The same for an archive that was there before, whose own notes know nothing of the lock yet.
+    const b = await made();
+    const q = person(b, ['yes', 'lock for 7 years']);
+    q.s.desk.run = async () => 1;
+    await expect(setup(readFlags([...mine, '--lock-years', '7']), q.s)).rejects.toThrow('didn\'t work');
+    await setup(readFlags(mine), person(b, ['yes', 'lock for 7 years']).s);
+    expect(locks(b)).toEqual(['lock the-archive 2557']);
+  });
+  it('believes only the bucket itself that it is locked', async () => {
+    const a = new Account();
+    a.setLock = async () => undefined;
+    let waited = 0;
+    await expect(setup(readFlags([...mine, '--lock-years', '7']), { ...person(a, ['yes', 'lock for 7 years']).s, wait: async (ms) => void (waited += ms) })).rejects.toThrow('doesn\'t say that the bucket the-archive locks');
+    // S3 can take a moment until it says so.
+    expect(waited).toBe(30_000);
+  });
+  it('tells when somebody made it shorter or weaker, keeps the choice, and changes nothing by itself', async () => {
+    const a = new Account();
+    await setup(readFlags([...mine, '--lock-years', '7']), person(a, ['yes', 'lock for 7 years']).s);
+    a.did.length = 0;
+    for (const [lock, words] of [[{ strict: true, days: 1 }, 'for 1 day. Somebody'], [{ strict: false, days: 2557 }, '(governance mode). Somebody']] as Array<[Lock, string]>) {
+      a.locks.set('the-archive', lock);
+      const p = person(a);
+      await setup(readFlags(['--yes', ...mine]), p.s);
+      expect(p.text()).toMatch(/you chose 7 years, and the bucket now locks new files for/);
+      expect(p.text()).toContain(words);
+      expect(locks(a)).toEqual([]);
+    }
+    const p = person(a, ['yes', 'lock for 7 years', '']);
+    await setup(readFlags([...mine, '--lock-years', '7']), p.s);
+    expect(a.locks.get('the-archive')).toEqual({ strict: true, days: 2557 });
+  });
+  it('is refused with two answers, or beside a new sign-in', async () => {
+    expect(() => readFlags(['--lock-years', '7', '--lock-years', 'none'])).toThrow('twice');
+    const a = await made();
+    await expect(setup(readFlags(['--new-sign-in', '--name', 'mine', '--lock-years', '7']), person(a).s)).rejects.toThrow('without --new-sign-in');
+    expect(a.did).toEqual([]);
+  });
+  it('ends for new files only, and a weaker lock of somebody else is named as what it is', async () => {
+    const a = await made();
+    a.locks.set('the-archive', { strict: false, days: 365 });
+    const p = person(a, ['yes', 'lock for 1 year']);
+    await setup(readFlags([...mine, '--lock-years', '1']), p.s);
+    expect(p.text()).toContain('Before: 1 year, but so that an administrator can get around it (governance mode)');
+    expect(locks(a)).toEqual(['lock the-archive 366']);
+    a.did.length = 0;
+    const off = person(a);
+    await setup(readFlags(['--yes', ...mine, '--lock-years', 'none']), off.s);
+    expect(locks(a)).toEqual(['lock the-archive 0']);
+    expect(off.text()).toContain('What is locked stays locked until its time ends.');
+    expect(JSON.parse(a.parameters.get('/archive-suite/mine/choices')!)).not.toHaveProperty('lockYears');
+  });
+  it('takes whole years from 1 to 30', () => {
+    for (const wrong of ['0', '31', '7.5', '-7', 'seven', '70']) expect(wrongOptions({ name: 'mine', region: 'us-east-1', email: 'me@example.com', ...readFlags([`--lock-years=${wrong}`]).given }), wrong).toHaveLength(1);
+    for (const right of ['1', '7', '30']) expect(wrongOptions({ name: 'mine', region: 'us-east-1', email: 'me@example.com', ...readFlags(['--lock-years', right]).given }), right).toEqual([]);
+    for (let years = 1; years <= 30; years++) for (let from = 2023; from < 2031; from++) expect(daysOf(years)).toBeGreaterThanOrEqual((Date.UTC(from + years, 1, 28) - Date.UTC(from, 1, 28)) / 86_400_000);
+  });
+  it('keeps an item from being deleted, and a removal says what stays locked', async () => {
+    const a = await made();
+    const folder = `items/gmail/2026/01/05/${'ab'.repeat(32)}/`;
+    a.stored = { [`the-archive/${folder}item.json`]: 1, [`the-index/text/${'ab'.repeat(32)}.json`]: 1 };
+    a.until.set(`the-archive/${folder}`, new Date('2033-12-30T01:00:00Z'));
+    await expect(deleteItem(readFlags([]), person(a, [folder, 'delete']).s)).rejects.toThrow('is locked until December 30, 2033. Nobody can delete it before. Nothing was deleted.');
+    expect(a.did).toEqual([]);
+    a.locks.set('the-archive', { strict: true, days: 2557 });
+    const p = person(a);
+    await remove(readFlags(['--yes', '--name', 'mine', '--region', 'us-east-1']), p.s);
+    expect(p.text()).toContain('Files stored since the lock was set are locked, each for 7 years from its day.');
+    expect(p.said.at(-1)).toContain('If files are locked there, AWS deletes them only when their time is over.');
   });
 });
 
