@@ -1,0 +1,20 @@
+{
+  "id": "gotoconnect",
+  "service": "GoTo Connect",
+  "group": "voice",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Texts with pictures of the numbers for which a person has the texting right, all calls with their recordings, transcripts and summaries, voicemail with its words, and faxes.",
+  "misses": "Texts of numbers that belong to a shared inbox, and WhatsApp, Facebook Messenger, Instagram, e-mail and web chat in GoTo's inbox: GoTo gives other programs no list of them. Chats between colleagues and meetings, texts that were deleted before the first copy, and the deletion of a voicemail, a recording or a fax.",
+  "needs": "GoTo Connect and a super administrator. Recordings, transcripts and stored faxes have to be switched on in GoTo Connect. Texts: only numbers of the US and Canada",
+  "official": [
+    { "label": "Interface of GoTo Connect", "url": "https://developer.goto.com/GoToConnect" },
+    { "label": "Sign-in", "url": "https://developer.goto.com/Authentication" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "GoTo keeps recordings in its own storage for up to 13 months and faxes for at most 90 days. What is older can't be copied any more. One connection has room for the texts of about 1,000 numbers; a second connection takes more. A text that is deleted more than a week after it was sent is no longer noticed as deleted; the copy stays anyway.",
+  "tested": "made-up data",
+  "search": ["gotoconnect", "jive", "goto", "logmein", "sms", "texts", "calls", "fax", "voicemail"]
+}

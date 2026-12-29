@@ -1,0 +1,23 @@
+{
+  "id": "zendesk",
+  "service": "Zendesk",
+  "group": "chat",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "All tickets with every reply and internal note, their files, and calls of Zendesk Talk that are in a ticket with their recording, and a note when a ticket is deleted.",
+  "misses": "Files and recordings on the server of another company that asks for a sign-in of its own, side conversations, the help center, chats that never became a ticket, what a reply said before it was blacked out between two looks, and tickets that were deleted before the first copy.",
+  "needs": "Zendesk Support or Suite and an administrator",
+  "official": [
+    { "label": "Changed tickets", "url": "https://developer.zendesk.com/api-reference/ticketing/ticket-management/incremental_exports/" },
+    { "label": "Comments", "url": "https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_comments/" },
+    { "label": "Files", "url": "https://developer.zendesk.com/api-reference/ticketing/tickets/ticket-attachments/" },
+    { "label": "Sign-in of an app", "url": "https://developer.zendesk.com/api-reference/ticketing/oauth/grant_type_tokens/" },
+    { "label": "Limits", "url": "https://developer.zendesk.com/api-reference/introduction/rate-limits/" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Zendesk shows changes after one minute and lets the list be asked for 10 times a minute, so the first copy of a large account takes a while.",
+  "tested": "made-up data",
+  "search": ["zendesk support", "zendesk talk", "tickets", "help desk", "zendesk chat"]
+}

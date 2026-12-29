@@ -1,0 +1,34 @@
+{
+  "id": "grasshopper",
+  "service": "Grasshopper",
+  "group": "voice",
+  "way": "Downloaded by hand",
+  "order": 1,
+  "mark": "by-hand",
+  "type": "recordings",
+  "doors": ["upload", "s3"],
+  "readers": ["recordings"],
+  "quietDays": 0,
+  "copies": "The recorded calls as audio, each with its caller, called number, start and length, when a CSV, JSON or XML file with the call details comes with them.",
+  "misses": "No reader made for the files of Grasshopper exists. You say once on this page which column is what. What wasn't recorded. Texts: Grasshopper can't export them and has no report of them.",
+  "needs": "An administrator of the Grasshopper account. Call recording has to be switched on there: Call management, Call recording, Enable call recording",
+  "limits": "Grasshopper deletes recordings and voicemails after 30 days. Download them at least every three weeks. A report covers at most 90 days, and calls older than two years are gone.",
+  "official": [
+    { "label": "Grasshopper: recordings", "url": "https://support.grasshopper.com/help/access-call-recordings-and-transcripts" },
+    { "label": "Grasshopper: reports", "url": "https://support.grasshopper.com/help/how-do-i-run-a-report" },
+    { "label": "Grasshopper: voicemail", "url": "https://support.grasshopper.com/help/what-happens-to-my-voicemails-stored-on-the-grasshopper-platform" },
+    { "label": "Grasshopper: texts", "url": "https://support.grasshopper.com/help/send-text-messages" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["grasshopper phone", "virtual phone", "goto", "call recording"],
+  "steps": [
+    { "text": "Sign in to the admin portal of Grasshopper. Open Account activity, Activity log, Call recordings. Press the three dots (More) beside a recording and download it. The voicemails are beside them under Voicemails. In the older portal both are under Messages & Calls.", "link": { "label": "Grasshopper: recordings", "url": "https://support.grasshopper.com/help/access-call-recordings-and-transcripts" } },
+    { "text": "Open Account activity, Reports, press Create a report and choose the Detail Report: it lists every call. Choose the dates, press Run report, and download it when its status is Complete. In the older portal: Reports, Run Now, Save & Run, then Download and the CSV file.", "link": { "label": "Grasshopper: reports", "url": "https://support.grasshopper.com/help/how-do-i-run-a-report" } },
+    { "text": "Pack the call report and the audio files into one ZIP and upload it here." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start, the length and the name of the audio file. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." },
+    { "text": "Look at two of the calls here: can they be played, and do they show the right numbers and time?" },
+    { "text": "Let the archive remind you of the next download: on the page of this connection, under Change it, choose 14 days at \"Tell me when nothing new comes\"." }
+  ]
+}

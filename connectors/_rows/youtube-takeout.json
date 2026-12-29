@@ -1,0 +1,22 @@
+{
+  "id": "youtube-takeout",
+  "service": "YouTube",
+  "group": "social",
+  "way": "Google Takeout",
+  "order": 2,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "quietDays": 0,
+  "copies": "The video files as you uploaded them, and the tables Google puts beside them. They are stored as they are.",
+  "misses": "Everything after the day you made the export.",
+  "needs": "A Google account with a channel",
+  "official": [{ "label": "How to download your Google data", "url": "https://support.google.com/accounts/answer/3024190" }],
+  "sure": "B",
+  "tested": "made-up data",
+  "search": ["takeout", "video file"],
+  "steps": [
+    { "text": "Open Google Takeout, press Deselect all, then tick only YouTube and YouTube Music. Choose what to include, at least Videos. If a video is missing, switch to the Brand Account that owns the channel.", "link": { "label": "Google Takeout", "url": "https://takeout.google.com" } },
+    { "text": "Google offers to export again every 2 months for a year. When the ZIP files are ready, download them within 7 days, each at most 5 times, and put them into the archive." }
+  ]
+}

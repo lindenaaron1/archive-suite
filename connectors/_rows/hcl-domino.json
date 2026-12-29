@@ -1,0 +1,33 @@
+{
+  "id": "hcl-domino",
+  "service": "HCL Notes and Domino",
+  "group": "email",
+  "way": "Mail journaling: copy by e-mail",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email"],
+  "readers": ["mail"],
+  "copies": "Every e-mail that a Domino server carries, inside the firm and to the outside, with attachments, at the moment it is sent.",
+  "misses": "E-mails from before the rule was switched on, and later deletions. Hidden recipients (Bcc) stand only in the header lines of the original e-mail, and only if you do step 5. E-mails that a person encrypted in Notes stay encrypted.",
+  "needs": "An administrator of Domino whose server can send to the internet, and a mail domain of your own for the archive's address",
+  "official": [
+    { "label": "HCL Domino: mail journaling", "url": "https://help.hcl-software.com/domino/14.5.0/admin/conf_mailjournaling_c.html" },
+    { "label": "HCL Domino: setting up journaling", "url": "https://help.hcl-software.com/domino/14.5.0/admin/conf_settingupthemailjournalingdatabase_t.html" },
+    { "label": "IBM: journal rule with an internet address", "url": "https://www.ibm.com/docs/api/v1/content/SSAE9L_4.0.1/com.ibm.content.collector.doc/connectors/t_afu_smtp_ld_journal.htm" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["lotus notes", "lotus domino", "ibm notes", "notes", "domino", "journaling", "hcl notes"],
+  "steps": [
+    { "text": "Set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "In the Domino Administrator open Configuration, Messaging, Configurations, and the configuration document of your mail server. Click Edit." },
+    { "text": "Open Router/SMTP, Restrictions and Controls, Rules. Make a rule for all messages with the action \"Journal this message\".", "link": { "label": "HCL Domino: mail journaling", "url": "https://help.hcl-software.com/domino/14.5.0/admin/conf_mailjournaling_c.html" } },
+    { "text": "Open Router/SMTP, Advanced, Journaling. Journaling: Enabled. Method: Send to mail-in database. In \"Mail Destination\" type the mail address below. Switch on \"Journal Recipients\". It works after the server's next configuration update, or at once if you reload the routing configuration.", "link": { "label": "IBM: journal rule with an internet address", "url": "https://www.ibm.com/docs/api/v1/content/SSAE9L_4.0.1/com.ibm.content.collector.doc/connectors/t_afu_smtp_ld_journal.htm" } },
+    { "text": "So that hidden recipients come along, open MIME, Advanced, Advanced Outbound Message Options. Under \"Always send the following Notes items in headers\" enter: $JournalRecipients, RecipientGroupsExpanded, OriginalBcc." },
+    { "text": "Don't switch on encryption for the journal. The archive couldn't read the e-mails then. It encrypts everything it keeps by itself." },
+    { "text": "If your server doesn't accept an internet address there, make a group in the Domino Directory with this address in it, and enter the name of the group." },
+    { "text": "Do the same for each mail server. Then send one e-mail inside the firm and one to the outside, and look here whether both arrive." }
+  ]
+}

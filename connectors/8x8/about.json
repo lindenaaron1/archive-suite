@@ -1,0 +1,24 @@
+{
+  "id": "8x8",
+  "service": "8x8",
+  "group": "voice",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Recordings of calls and meetings, screen recordings, voicemail, transcripts, summaries, and surveys after calls, of 8x8 Work and the Contact Center.",
+  "misses": "Texts and chats, because 8x8 offers no interface for them: a super administrator can export them by hand in the Admin Console, under Audit Management with Generate Archive. Also faxes, calls nobody recorded, recordings in cold storage until you restore them, and deletions.",
+  "needs": "8x8 Work or Contact Center with recording, and a super administrator",
+  "official": [
+    { "label": "Files of the Cloud Storage Service", "url": "https://developer.8x8.com/analytics/docs/cloud-storage-service-objects" },
+    { "label": "Regions", "url": "https://developer.8x8.com/analytics/docs/cloud-storage-service-regions" },
+    { "label": "Sign-in of an app", "url": "https://developer.8x8.com/analytics/docs/oauth-authentication-for-8x8-xcaas-apis" },
+    { "label": "How to get API keys", "url": "https://developer.8x8.com/analytics/docs/how-to-get-api-keys" },
+    { "label": "Export of chats and texts by hand", "url": "https://help.8x8.com/docs/audit-user-conversations-in-8x8-admin-console" },
+    { "label": "How long recordings are kept", "url": "https://help.8x8.com/documentation/docs/8x8-storage-policy-types" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "8x8 deletes recordings after the time in the storage policy of the Admin Console, 30 days or less unless more storage was bought. The first copy brings only what is still there, so don't pause this connection for longer than that. 8x8 doesn't describe the layout of its transcripts, so the original files are always kept too.",
+  "tested": "made-up data",
+  "search": ["8x8 work", "contact center", "call recording", "voicemail", "virtual office"]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "whatsapp-business",
+  "service": "WhatsApp Business",
+  "group": "text",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Every message people write to your number, with pictures, sound and files. If several programs answer on the number: also what the others get and send, once your firm allows it in Meta Business Suite. For a number a Meta partner connected with the app: also changes, deletions and what is written in the app.",
+  "misses": "Everything from before the connection. The words of messages that another program sends, unless your firm allows it (step 7). Files that such a program keeps at an address of its own: they are only named. For a number that isn't connected with the app, Meta doesn't pass on changes and deletions. For one that is: group chats, and some messages written with WhatsApp for Windows or on a watch.",
+  "needs": "A number in the WhatsApp Business Platform, a Meta business portfolio and a free app of your own",
+  "official": [
+    { "label": "Webhooks of WhatsApp", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview" },
+    { "label": "Proof of the address and signature", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint" },
+    { "label": "Messages written in the app", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/smb_message_echoes" },
+    { "label": "Several programs on one number", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/standby-partners" },
+    { "label": "Media", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/media" },
+    { "label": "Tokens", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "Meta sends a message again for up to 7 days when the archive can't be reached, and keeps files for 7 days: a file that can't be fetched at once is tried again for so long.",
+  "tested": "made-up data",
+  "search": ["whatsapp", "meta", "cloud api", "chat"]
+}

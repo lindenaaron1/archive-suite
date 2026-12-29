@@ -1,0 +1,132 @@
+{
+ "entries": [
+  {
+   "odata.type": "ShareFile.Api.Models.Folder",
+   "Id": "fohome",
+   "parent": "root",
+   "Name": "Personal Folders",
+   "FileCount": 0,
+   "ProgenyEditDate": "2026-01-05T09:00:00Z"
+  },
+  {
+   "odata.type": "ShareFile.Api.Models.Folder",
+   "Id": "fo1",
+   "parent": "allshared",
+   "Name": "Garden",
+   "FileCount": 0,
+   "ProgenyEditDate": "2026-02-20T09:00:00Z"
+  },
+  {
+   "odata.type": "ShareFile.Api.Models.Folder",
+   "Id": "fo2",
+   "parent": "fo1",
+   "Name": "Plans",
+   "FileCount": 0,
+   "ProgenyEditDate": "2026-02-20T09:00:00Z"
+  },
+  {
+   "odata.type": "ShareFile.Api.Models.Folder",
+   "Id": "fo3",
+   "parent": "allshared",
+   "Name": "Empty",
+   "FileCount": 0,
+   "ProgenyEditDate": "2025-02-20T09:00:00Z"
+  },
+  {
+   "odata.type": "ShareFile.Api.Models.SymbolicLink",
+   "Id": "li1",
+   "parent": "allshared",
+   "Name": "File server"
+  },
+  {
+   "odata.type": "ShareFile.Api.Models.File",
+   "Id": "fi1b",
+   "StreamID": "st1",
+   "parent": "fo1",
+   "Name": "offer.pdf",
+   "FileName": "offer.pdf",
+   "CreationDate": "2026-02-01T09:00:00Z",
+   "CreatorFirstName": "Pat",
+   "CreatorLastName": "Example",
+   "FileSizeBytes": 0,
+   "HasMultipleVersions": true,
+   "Description": "For Kim",
+   "SemanticPath": "/Shared Folders/Garden"
+  },
+  {
+   "odata.type": "ShareFile.Api.Models.File",
+   "Id": "fi2",
+   "StreamID": "st2",
+   "parent": "fo1",
+   "Name": "trees.xlsx",
+   "FileName": "trees.xlsx",
+   "CreationDate": "2025-12-01T09:00:00Z",
+   "CreatorFirstName": "Pat",
+   "CreatorLastName": "Example",
+   "FileSizeBytes": 0,
+   "HasMultipleVersions": false
+  },
+  {
+   "odata.type": "ShareFile.Api.Models.File",
+   "Id": "fi3",
+   "StreamID": "st3",
+   "parent": "fo2",
+   "Name": "drawing.png",
+   "FileName": "drawing.png",
+   "CreationDate": "2026-02-20T09:00:00Z",
+   "CreatorFirstName": "Kim",
+   "CreatorLastName": "Example",
+   "FileSizeBytes": 0,
+   "HasMultipleVersions": false
+  },
+  {
+   "odata.type": "ShareFile.Api.Models.File",
+   "Id": "fi4",
+   "StreamID": "st4",
+   "parent": "fohome",
+   "Name": "list.txt",
+   "FileName": "list.txt",
+   "CreationDate": "2026-01-05T09:00:00Z",
+   "CreatorFirstName": "Pat",
+   "CreatorLastName": "Example",
+   "FileSizeBytes": 0,
+   "HasMultipleVersions": false
+  },
+  {
+   "odata.type": "ShareFile.Api.Models.Note",
+   "Id": "no1",
+   "StreamID": "no1",
+   "parent": "fo1",
+   "Name": "Remember",
+   "Description": "Water the plants.",
+   "CreationDate": "2026-01-10T09:00:00Z",
+   "CreatorNameShort": "P. Example"
+  },
+  {
+   "odata.type": "ShareFile.Api.Models.Link",
+   "Id": "ln1",
+   "StreamID": "ln1",
+   "parent": "fo2",
+   "Name": "Our page",
+   "Uri": "https://www.example.com/",
+   "CreationDate": "2026-01-11T09:00:00Z",
+   "CreatorNameShort": "P. Example"
+  }
+ ],
+ "old": [
+  {
+   "odata.type": "ShareFile.Api.Models.File",
+   "Id": "fi1a",
+   "StreamID": "st1",
+   "parent": "fo1",
+   "Name": "offer.pdf",
+   "FileName": "offer.pdf",
+   "CreationDate": "2026-01-01T09:00:00Z",
+   "CreatorFirstName": "Pat",
+   "CreatorLastName": "Example",
+   "FileSizeBytes": 0,
+   "HasMultipleVersions": false
+  }
+ ],
+ "bin": []
+}

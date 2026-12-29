@@ -1,0 +1,30 @@
+{
+  "id": "groupwise",
+  "service": "GroupWise (OpenText, Micro Focus, Novell)",
+  "group": "email",
+  "way": "Copy by e-mail, or e-mail files",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email", "s3", "sftp", "upload"],
+  "readers": ["mail"],
+  "copies": "The e-mails that your mail gateway or a rule in GroupWise sends on to the archive, and e-mails that you export as .eml files.",
+  "misses": "GroupWise has no journal function of its own. So whatever goes around the gateway and the rules is missing: mostly e-mails inside the firm, appointments and tasks, and hidden recipients. A person can switch a rule of their own off.",
+  "needs": "An administrator of GroupWise and of the mail gateway in front of it, and a mail domain of your own for the archive's address",
+  "official": [
+    { "label": "GroupWise 18: administration guide", "url": "https://www.novell.com/documentation/groupwise18/pdfdoc/gw18_guide_admin/gw18_guide_admin.pdf" },
+    { "label": "GroupWise 25: rules", "url": "https://www.novell.com/documentation/groupwise25/gw_guide_userwin/data/rules_creating.html" },
+    { "label": "GroupWise: what a rule can do", "url": "https://www.novell.com/documentation/groupwise2012/gw2012_guide_userwin/data/aai3nb8.html" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["novell", "micro focus", "opentext", "group wise"],
+  "steps": [
+    { "text": "Set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how. Then choose \"Copies by e-mail\" here.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "Most firms have a gateway in front of GroupWise that keeps out spam. Let it send a copy of every e-mail, in and out, to the mail address below. Many gateways call this \"Bcc\", \"journal\" or \"archive copy\"." },
+    { "text": "For e-mails inside the firm make a rule in each mailbox: Tools, Rules, New. Event: New Item, with Received and Sent. Type: Mail. Action: \"Forward as Attachment\" to the mail address below. Then the archive keeps the e-mail whole, with its first sender.", "link": { "label": "GroupWise 25: rules", "url": "https://www.novell.com/documentation/groupwise25/gw_guide_userwin/data/rules_creating_basic.html" } },
+    { "text": "For older e-mails export them as .eml files, and upload them here or put them into the folder of a second connection." },
+    { "text": "Send one e-mail inside the firm and one to the outside, and look here whether both arrive." }
+  ]
+}

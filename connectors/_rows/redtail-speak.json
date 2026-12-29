@@ -1,0 +1,30 @@
+{
+  "id": "redtail-speak",
+  "service": "Redtail Speak",
+  "group": "text",
+  "way": "Its messages as e-mail files",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["s3", "sftp", "email", "upload"],
+  "readers": ["mail"],
+  "copies": "The texts and chats of Redtail Speak. Redtail delivers them as e-mail files (.eml), and each becomes an entry here.",
+  "misses": "Everything from before the delivery was switched on. Changes and deletions, if Redtail's files don't show them.",
+  "needs": "Redtail Speak with the delivery to an archive. Redtail's support sets it up.",
+  "limits": "Redtail names a rolling retention of 30 days for Speak. So ask for the delivery early, and ask whether older messages can still be delivered.",
+  "official": [
+    { "label": "Redtail Speak", "url": "https://redtailtechnology.com/speak" },
+    { "label": "How Redtail Speak delivers its messages (Arctera)", "url": "https://docs.arctera.com/us/en/arctera-capture/importers/redtail-speak.html" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["redtail", "speak", "texting", "sms", "text messages", "orion"],
+  "steps": [
+    { "text": "Ask Redtail's support to deliver the messages of Redtail Speak to your own archive, as .eml files.", "link": { "label": "How Redtail Speak delivers its messages", "url": "https://docs.arctera.com/us/en/arctera-capture/importers/redtail-speak.html" } },
+    { "text": "If Redtail can write into Amazon S3, choose \"Files in a folder of my AWS account\" here and give Redtail the folder below." },
+    { "text": "If Redtail puts the files on an SFTP server, choose \"Fetch from an SFTP server\" and enter its sign-in." },
+    { "text": "If Redtail offers a copy by e-mail instead, choose \"Copies by e-mail\". It needs the archive's own mail address: run the setup again with the option for a mail domain. The mail guide shows how.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "Send a text and answer it from another phone. Look here whether both arrive." }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "slack-export",
+  "service": "Slack",
+  "group": "chat",
+  "way": "Slack's export file",
+  "order": 2,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "readers": ["slack"],
+  "quietDays": 0,
+  "copies": "All messages in the export with people, times and threads. An export of all channels and conversations also holds private channels and direct messages.",
+  "misses": "The files and canvases themselves: the export holds only links to them, which are kept as text. On the free plan everything older than 90 days. Everything after the export.",
+  "needs": "An owner or administrator. For private channels and direct messages the Business+ or Enterprise plan, and Slack has to agree first (see the steps)",
+  "official": [
+    { "label": "Export your workspace data", "url": "https://slack.com/help/articles/201658943-Export-your-workspace-data" },
+    { "label": "How to read Slack data exports", "url": "https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["slack export", "zip"],
+  "steps": [
+    { "text": "In Slack on a computer open Admin in the sidebar, Workspace settings, Security, Import & export data, and the tab Export. Choose the time under Export date range and press Start Export. Slack sends an e-mail when the file is ready.", "link": { "label": "How Slack describes it", "url": "https://slack.com/help/articles/201658943-Export-your-workspace-data" } },
+    { "text": "This export holds the public channels. For private channels and direct messages an owner applies to Slack first: on the same tab press \"submit an application\". The primary owner of the workspace has to agree, and then Slack decides. With an Enterprise plan the exports are in the organization settings under Security, Exports." },
+    { "text": "Download the ZIP file and put it into the archive. Choose JSON if Slack asks for a format." }
+  ]
+}

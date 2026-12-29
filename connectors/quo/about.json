@@ -1,0 +1,22 @@
+{
+  "id": "quo",
+  "service": "Quo (formerly OpenPhone)",
+  "group": "text",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Texts with pictures, and all calls with their recordings, transcripts, summaries and voicemail, of all phone numbers of the workspace.",
+  "misses": "Deletions, reactions, comments of the team, and a recording or transcript that Quo finishes more than a day after the call.",
+  "needs": "Owner or administrator of the workspace. The plan decides what there is to copy: on Starter you record by hand, and only voicemail and calls taken by Sona get a transcript. Business and Scale can record every call, and transcribe them all",
+  "limits": "The first copy of many calls can take some hours: every call with a recording needs several requests.",
+  "official": [
+    { "label": "API key", "url": "https://www.quo.com/docs/2026-03-30/authentication" },
+    { "label": "Messages", "url": "https://www.quo.com/docs/2026-03-30/messages/list-messages" },
+    { "label": "Calls", "url": "https://www.quo.com/docs/2026-03-30/calls/list-calls" },
+    { "label": "Recordings of a call", "url": "https://www.quo.com/docs/2026-03-30/calls/list-recordings-for-a-call" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["openphone", "open phone", "sms", "mms", "voicemail"]
+}

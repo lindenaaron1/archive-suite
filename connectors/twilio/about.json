@@ -1,0 +1,25 @@
+{
+  "id": "twilio",
+  "service": "Twilio",
+  "group": "text",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Messages of the account by text, MMS, WhatsApp, RCS and Facebook Messenger with their files, all calls, and all recordings. The words of a recording come along if Twilio's older transcription made them: that is for voicemail-like recordings of up to two minutes.",
+  "misses": "Messages and calls older than 13 months, messages Twilio never sent, deletions, a text that is blanked later, transcripts of Conversational Intelligence and of Twilio's other newer services, recordings kept in a storage of your own, and sound that Twilio encrypted: it is copied as it is, still encrypted.",
+  "needs": "Your own Twilio account and an API key that may read messages and voice",
+  "limits": "Twilio gives out messages and calls of the last 13 months only. Older ones are only in its own Bulk Export (region United States), without pictures. An older recording is copied without the numbers of its call. Each region of Twilio needs a connection of its own: Ireland has calls and SMS, Australia calls only.",
+  "official": [
+    { "label": "Messages", "url": "https://www.twilio.com/docs/messaging/api/message-resource" },
+    { "label": "Media of messages", "url": "https://www.twilio.com/docs/messaging/api/media-resource" },
+    { "label": "Calls", "url": "https://www.twilio.com/docs/voice/api/call-resource" },
+    { "label": "Recordings", "url": "https://www.twilio.com/docs/voice/api/recording" },
+    { "label": "How long messages are given out", "url": "https://www.twilio.com/en-us/changelog/messaging-data-availability-updated-to-13-months" },
+    { "label": "What each region has", "url": "https://www.twilio.com/docs/global-infrastructure/regional-product-and-feature-availability" },
+    { "label": "Restricted API keys", "url": "https://www.twilio.com/docs/iam/api-keys/restricted-api-keys" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["sms", "mms", "whatsapp", "programmable messaging", "voice"]
+}

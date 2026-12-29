@@ -1,0 +1,31 @@
+{
+  "id": "microsoft365-mail-journal",
+  "service": "Microsoft 365 mail (Outlook, Exchange Online)",
+  "group": "email",
+  "way": "Journal rule: copy by e-mail",
+  "order": 2,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email"],
+  "readers": ["mail"],
+  "copies": "Every e-mail from the moment it is sent or received, with attachments and hidden recipients, also when somebody deletes it at once.",
+  "misses": "E-mails from before the rule was switched on, and later deletions and folders.",
+  "needs": "A Microsoft 365 administrator, and a mail domain of your own for the archive's address",
+  "official": [
+    { "label": "Journaling in Exchange Online", "url": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/journaling/journaling" },
+    { "label": "Configure journaling in Exchange Online", "url": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/journaling/configure-journaling" },
+    { "label": "Manage journaling in Exchange Online", "url": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/journaling/manage-journaling" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "It isn't known whether Microsoft 365 signs its journal reports. If it doesn't, they stay unopened, each with its e-mail as an attachment, until you choose to open them. Each e-mail then says that nothing proves its sender. This way was never tried with a real report. Microsoft tries for up to 24 hours when the archive can't be reached, and then sends the copy to the address for undeliverable reports. If the address stays unreachable, Microsoft writes to you, and switches the rule off if nothing has changed two days later. No copies come then until you switch it on again. If you also run Exchange servers of your own (hybrid), make the same rule there too, or some e-mails are missing.",
+  "tested": "made-up data",
+  "search": ["journaling", "exchange", "office 365", "outlook"],
+  "steps": [
+    { "text": "Set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "Choose a second address for copies that could not be delivered. It can't be a mailbox in Microsoft 365. An administrator sets it with Exchange Online PowerShell: Set-TransportConfig -JournalingReportNdrTo followed by that address." },
+    { "text": "In Microsoft Purview open Solutions, Data lifecycle management, Exchange (legacy), Journal rules, and select New rule. Send journal reports to the address below, for everyone and for all messages. Press Next, then Submit.", "link": { "label": "Microsoft Purview", "url": "https://purview.microsoft.com" } },
+    { "text": "Send yourself a test. This page then names who sent or signed the report. If that is your own Microsoft 365, enter it in the field that the page names and save. Anybody who knows the address could send a false report. So until then each report is kept unopened, with the e-mail as an attachment. After that the reports that are here already are opened too." },
+    { "text": "Microsoft 365 may send its reports without a signature. Then this page says that nothing proves who sent them, and they stay unopened. You can choose to open them with \"Open reports that nothing proves\" on this page. Read its warning first: whoever learns the address could then write false e-mails into your archive. The mail guide says which reports are opened then. This was never tried with a real report.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "tiktok",
+  "service": "TikTok",
+  "group": "social",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "The public videos of your own profile with title, words, preview picture and address, a new version when the words change, and a note when a video is deleted or no longer public.",
+  "misses": "The video files, comments, direct messages, private videos, and photo posts if TikTok doesn't list them. Direct messages, your own comments and the links to your files come with TikTok's export file.",
+  "needs": "Your own TikTok account, and an app of your own at TikTok for Developers, in its test mode or reviewed by TikTok",
+  "official": [
+    { "label": "List of videos", "url": "https://developers.tiktok.com/docs/en/tiktok-api-v2-video-list" },
+    { "label": "Sign-in", "url": "https://developers.tiktok.com/docs/en/oauth-user-access-token-management" },
+    { "label": "The test mode (sandbox)", "url": "https://developers.tiktok.com/docs/en/add-a-sandbox" },
+    { "label": "Limits", "url": "https://developers.tiktok.com/docs/en/tiktok-api-v2-rate-limit" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "The steps use TikTok's test mode, the sandbox. It is made for trying out an app, works for up to 10 accounts, and TikTok doesn't promise that it stays. If it ends, TikTok has to review your app, and the videos are then copied once more, because TikTok names a profile differently for each app. TikTok's export file and the browser button need no app. The sign-in renews itself as long as the archive runs at least once in 180 days. TikTok's other interface, which hands over whole accounts, is only for approved apps and for people in Europe.",
+  "tested": "made-up data",
+  "review": true,
+  "search": ["tiktok", "tik tok", "video", "videos", "short videos"]
+}

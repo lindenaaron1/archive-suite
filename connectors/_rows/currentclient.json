@@ -1,0 +1,29 @@
+{
+  "id": "currentclient",
+  "service": "CurrentClient",
+  "group": "text",
+  "way": "Its \"Email Archive\"",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email"],
+  "readers": ["mail"],
+  "copies": "Every text, sent and received, with its pictures, and a record of every call. CurrentClient sends an e-mail for each as it happens, with sender, recipient, time, number of the message and whether it was delivered.",
+  "misses": "Everything from before it was switched on. A call comes as a record, not as audio. Faxes, team chat and shared files: CurrentClient's pages on archiving don't mention them.",
+  "needs": "An administrator of the CurrentClient account, and a mail domain of your own for the archive's address",
+  "official": [
+    { "label": "CurrentClient: archiving", "url": "https://www.currentclient.com/learn/archiving/overview" },
+    { "label": "CurrentClient: Email Archive", "url": "https://www.currentclient.com/learn/archiving/email-archive" },
+    { "label": "CurrentClient: the e-mails of the archive", "url": "https://www.currentclient.com/learn/archiving/inbox-filters" },
+    { "label": "CurrentClient: what an archive gets", "url": "https://www.currentclient.com/learn/compliance/current-client-compliance-documentation" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["current client", "texting", "sms", "mms", "text messages", "calls"],
+  "steps": [
+    { "text": "Set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "In CurrentClient open the settings for archiving and choose Email Archive. Paste the mail address below as the journal address, and save.", "link": { "label": "CurrentClient: Email Archive", "url": "https://www.currentclient.com/learn/archiving/email-archive" } },
+    { "text": "Send a text with a picture and make a short call. Look here whether both arrive within a few minutes." }
+  ]
+}

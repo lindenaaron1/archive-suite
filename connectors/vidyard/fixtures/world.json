@@ -1,0 +1,73 @@
+{
+ "videos": [
+  {
+   "id": 2222,
+   "uuid": "uuid-2222",
+   "name": "Hello Kim",
+   "upload_url": "https://uploads.example.com/a.mp4?key=made-up-upload-key",
+   "description": "A greeting",
+   "notes": "For the spring offer",
+   "audio_gain": 0,
+   "webhook_url": null,
+   "sync": true,
+   "status": "uploaded",
+   "error_message": null,
+   "created_at": 1772182800,
+   "updated_at": 1772182800
+  },
+  {
+   "id": 2245,
+   "uuid": "uuid-2245",
+   "name": "How we plant",
+   "upload_url": "https://uploads.example.com/a.mp4?key=made-up-upload-key",
+   "description": null,
+   "notes": null,
+   "audio_gain": 0,
+   "webhook_url": null,
+   "sync": true,
+   "status": "uploaded",
+   "error_message": null,
+   "created_at": 1748768400,
+   "updated_at": 1748768400
+  },
+  {
+   "id": 2250,
+   "uuid": "uuid-2250",
+   "name": "Old tour",
+   "upload_url": "https://uploads.example.com/a.mp4?key=made-up-upload-key",
+   "description": null,
+   "notes": null,
+   "audio_gain": 0,
+   "webhook_url": null,
+   "sync": true,
+   "status": "uploaded",
+   "error_message": null,
+   "created_at": 1559379600,
+   "updated_at": 1559379600
+  }
+ ],
+ "captions": [
+  {
+   "video": 2222,
+   "id": 1011,
+   "language": "en",
+   "status": "complete",
+   "created_at": 1772186400,
+   "updated_at": 1772186400,
+   "formatted_language_name": "English (en)",
+   "is_default": true,
+   "words": "Hello Kim, this is Pat."
+  },
+  {
+   "video": 2245,
+   "id": 1012,
+   "language": "en",
+   "status": "draft",
+   "created_at": 1748858400,
+   "updated_at": 1748858400,
+   "formatted_language_name": "English (en)",
+   "is_default": true,
+   "words": "A draft"
+  }
+ ]
+}

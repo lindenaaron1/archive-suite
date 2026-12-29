@@ -1,0 +1,26 @@
+{
+  "id": "redtail-email",
+  "service": "Redtail e-mail",
+  "group": "email",
+  "way": "Journal copy by e-mail",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email"],
+  "readers": ["mail"],
+  "copies": "Every e-mail that Redtail sends to the journal address, with attachments, from the moment it is switched on.",
+  "misses": "E-mails from before. Hidden recipients, if Redtail's copy doesn't name them.",
+  "needs": "Mailboxes at Redtail (Redtail Email, a paid add-on), Redtail's support to switch the journal copy on, and a mail domain of your own for the archive's address",
+  "official": [{ "label": "Redtail Email", "url": "https://redtailtechnology.com/email" }],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["redtail", "redtail technology", "orion", "hosted email"],
+  "steps": [
+    { "text": "Set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "Ask Redtail's support to send a journal copy of all mailboxes of your firm to the mail address below. Redtail's help pages open only for customers, so this archive can't show you the way there click by click." },
+    { "text": "Ask at the same time whether the copy names hidden recipients (Bcc)." },
+    { "text": "Are your mailboxes at Microsoft 365 or Google and only linked to Redtail? Then connect those here. That is more complete." },
+    { "text": "Send an e-mail and receive one, and look here whether both arrive." }
+  ]
+}

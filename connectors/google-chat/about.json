@@ -1,0 +1,21 @@
+{
+  "id": "google-chat",
+  "service": "Google Chat",
+  "group": "chat",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Messages of spaces, group chats and direct messages of the people you name, with uploaded files, edits and deletions.",
+  "misses": "Chats in which none of the named people takes part. Messages written while the history of a chat was off. Messages deleted before the first copy. The archive looks every 10 minutes: of several edits in between only the last one comes, and a message that is written and deleted in between leaves nothing. Files from Google Drive are only named. Reactions.",
+  "needs": "Google Workspace and its super administrator",
+  "official": [
+    { "label": "List messages", "url": "https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/list" },
+    { "label": "Events of a space", "url": "https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.spaceEvents/list" },
+    { "label": "Limits", "url": "https://developers.google.com/workspace/chat/limits" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "One connection holds about 3,000 chats. Google allows 3,000 requests a minute for a project.",
+  "tested": "made-up data",
+  "search": ["google workspace", "g suite", "hangouts"]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "myrepchat",
+  "service": "MyRepChat",
+  "group": "text",
+  "way": "Its \"Archive to email\"",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email"],
+  "readers": ["mail"],
+  "copies": "The texts and picture messages of your MyRepChat numbers, as e-mails: one for each contact, or one for each hour or day, as you set it. Each e-mail is kept as it comes, with its pictures.",
+  "misses": "Everything from before the schedule was switched on. One e-mail holds all texts since the last one, so they stand together in one entry and not one by one. Pictures, if your layout has \"Linked\" or \"Metadata\" for them: a link works only until MyRepChat clears the picture away.",
+  "needs": "An administrator of the MyRepChat account, and a mail domain of your own for the archive's address",
+  "limits": "MyRepChat sends once a day at first, and every hour at the most. After 10 failed tries it tells the administrator.",
+  "official": [
+    { "label": "MyRepChat: archive to my email", "url": "https://help.fmgsuite.com/myrepchat/how-do-i-archive-to-my-email" },
+    { "label": "MyRepChat: the schedule", "url": "https://help.fmgsuite.com/myrepchat/how-do-i-configure-the-schedule-for-when-i-send-archives" },
+    { "label": "MyRepChat: the layout of the archives", "url": "https://help.fmgsuite.com/myrepchat/how-do-i-change-the-layout-of-the-archives-i-send" },
+    { "label": "MyRepChat: is everything archived?", "url": "https://help.fmgsuite.com/myrepchat/how-do-i-know-all-my-messages-are-being-archived" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["my rep chat", "fmg", "fmg suite", "texting", "sms", "text messages", "ionlake"],
+  "steps": [
+    { "text": "Set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "In MyRepChat open Settings, Archives and Reports, Connect to Archiver. Enter the mail address below as the address for the archive. The fields for spoofing may stay empty.", "link": { "label": "MyRepChat: archive to my email", "url": "https://help.fmgsuite.com/myrepchat/how-do-i-archive-to-my-email" } },
+    { "text": "Open Settings, Archives and Reports, Archive Schedule. Scroll down to Email, and click + Add Schedule. Let it send every hour, and choose the layout: see the next step. Then change the state from Editable to Active, and save. An active schedule can't be changed any more: to change it, disable it and make a new one.", "link": { "label": "MyRepChat: the schedule", "url": "https://help.fmgsuite.com/myrepchat/how-do-i-configure-the-schedule-for-when-i-send-archives" } },
+    { "text": "For Archive Layout choose \"Default HTML Archive Layout\": it makes one e-mail for each contact, with the pictures in it where possible. To get pictures as attachments instead, copy that layout, give it a name, set MMS to \"Attached\", save it, and choose it in the schedule. The button Test there sends a sample.", "link": { "label": "MyRepChat: the layout", "url": "https://help.fmgsuite.com/myrepchat/how-do-i-change-the-layout-of-the-archives-i-send" } },
+    { "text": "Send yourself a text and wait for the next full hour. When nobody wrote, MyRepChat sends no e-mail." },
+    { "text": "Once a month open Settings, Archives and Reports, Archive Audit. Compare its calendar, which shows the days that were archived, with the days you see here.", "link": { "label": "MyRepChat: is everything archived?", "url": "https://help.fmgsuite.com/myrepchat/how-do-i-know-all-my-messages-are-being-archived" } }
+  ]
+}

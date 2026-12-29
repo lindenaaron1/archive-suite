@@ -1,0 +1,22 @@
+{
+  "id": "genesys-cloud",
+  "service": "Genesys Cloud",
+  "group": "voice",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "All conversations of the organization with their details: calls with sound and screen recordings, e-mails, chats and messages with their files.",
+  "misses": "Voicemail, and recordings that a person starts by hand on a call outside a queue: Genesys shows those only to that person. Transcripts that Genesys makes of calls, recordings already in its long-term archive or deleted, and what its rules hide from the client. A conversation without a recording is copied with its details only.",
+  "needs": "Administrator of Genesys Cloud. Recording has to be switched on there",
+  "limits": "Genesys allows 120 requests for recordings a minute, so the first copy of a large contact centre takes days. What ended after the connection was made is looked at a second time one to two days later. A recording that Genesys is still converting is asked for again for three days. Genesys can also write recordings in bulk to an S3 bucket of your own; this connection doesn't need that. Genesys deletes screen recordings after 365 days at the latest, and other recordings when the rules of your organization say so. The requests count against your monthly allowance at Genesys; what goes beyond it costs 0.0001 US dollars each.",
+  "official": [
+    { "label": "List of conversations", "url": "https://developer.genesys.cloud/analyticsdatamanagement/analytics/detail/conversation-query" },
+    { "label": "Older conversations", "url": "https://developer.genesys.cloud/analyticsdatamanagement/analytics/jobs/conversation-details-job" },
+    { "label": "Downloading recordings", "url": "https://developer.genesys.cloud/analyticsdatamanagement/recording/recordings-downloader" },
+    { "label": "Create an OAuth client", "url": "https://help.genesys.cloud/articles/create-an-oauth-client/" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["purecloud", "contact center", "call center", "genesys engage"]
+}

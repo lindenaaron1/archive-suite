@@ -1,0 +1,35 @@
+[
+  {
+    "id": "file-1",
+    "name": "s_1001_SD-2026-01-01-00_ED-2026-01-31-23_GD-2026-02-01_1769904000000.zip.pgp",
+    "size": 0,
+    "uploadTime": "2026-02-01T01:00:00Z",
+    "contentType": "application/pgp-encrypted",
+    "integrityHash": "0000000000000000000000000000000000000000000000000000000000000001",
+    "type": "ContentExport",
+    "encryption": { "encryptionKeyId": "key_123", "alg": "AES256-GCM" },
+    "typeSpecificMetadata": { "jobType": "ADHOC", "fileFormat": "Symphony", "startTime": "2026-01-01T00:00:00Z", "endTime": "2026-01-31T23:00:00Z", "generationDate": "2026-02-01" }
+  },
+  {
+    "id": "file-2",
+    "name": "e_1001_CD-2026-02-27_GD-2026-02-28_1772236800000.zip.pgp",
+    "size": 0,
+    "uploadTime": "2026-02-28T01:00:00Z",
+    "contentType": "application/pgp-encrypted",
+    "integrityHash": "0000000000000000000000000000000000000000000000000000000000000002",
+    "type": "ContentExport",
+    "encryption": { "encryptionKeyId": "key_123", "alg": "AES256-GCM" },
+    "typeSpecificMetadata": { "jobType": "SCHEDULED", "fileFormat": "EML", "startTime": "2026-02-27T00:00:00Z", "endTime": "2026-02-27T23:59:59Z", "generationDate": "2026-02-28" }
+  },
+  {
+    "id": "file-3",
+    "name": "e_1001_CD-2026-03-01_GD-2026-03-02_1772409600000.zip.pgp",
+    "size": 0,
+    "uploadTime": "2026-03-02T01:00:00Z",
+    "contentType": "application/pgp-encrypted",
+    "integrityHash": "0000000000000000000000000000000000000000000000000000000000000003",
+    "type": "ContentExport",
+    "encryption": { "encryptionKeyId": "key_123", "alg": "AES256-GCM" },
+    "typeSpecificMetadata": { "jobType": "SCHEDULED", "fileFormat": "EML", "startTime": "2026-03-01T00:00:00Z", "endTime": "2026-03-01T23:59:59Z", "generationDate": "2026-03-02" }
+  }
+]

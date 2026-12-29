@@ -1,0 +1,33 @@
+{
+  "id": "cisco-cucm",
+  "service": "Cisco Unified Communications Manager",
+  "group": "voice",
+  "way": "Call details (CDR files) by SFTP",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["sftp", "s3", "upload"],
+  "readers": ["cisco-cucm"],
+  "quietDays": 4,
+  "copies": "Each call: caller, dialled number, number reached, devices, start, length, and why it wasn't answered. A call that was transferred or forwarded has one entry for each part, and they stand together. Files about the sound quality (CMR) are kept as they are.",
+  "misses": "The sound of the calls: see the way \"Recordings\". Jabber chats: see the way \"Jabber chats\". Calls from before the call details were switched on. Unanswered calls, unless you switch them on.",
+  "needs": "An administrator of Cisco Unified Communications Manager, and an SFTP server of your firm with a user name and a password",
+  "limits": "Cisco sends the files every minute if you don't change it, to up to eight servers (three in older releases). That can be up to 2,880 files a day for each of your Cisco servers that handles calls. If there are more than 20,000 files in the folder on your server, this archive stops and tells you. If no file comes for 4 days, it warns you. Cisco supports release 14 only until April 30, 2027. When you change to release 15, look afterwards whether files still arrive.",
+  "official": [
+    { "label": "Cisco: settings for call details", "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/callReportingBillingAdmin/15/cucm_b_reporting-billing-administration-guide-15/cucm_b_reporting-and-billing-administration-guide_chapter_01011.html" },
+    { "label": "Cisco: CDR Management, billing servers", "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/admin/12_5_1SU1/cucm_b_serviceability-admin-guide-1251su1/cucm_b_serviceability-admin-guide-1251su1_chapter_0110.html" },
+    { "label": "Cisco: CDR on Demand and billing servers", "url": "https://developer.cisco.com/site/sxml/discover/overview/cdr/" },
+    { "label": "Cisco: maintenance guides, with the Call Reporting and Billing Administration Guide", "url": "https://www.cisco.com/c/en/us/support/unified-communications/unified-communications-manager-callmanager/products-maintenance-guides-list.html" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["cucm", "callmanager", "call manager", "cdr", "cmr", "cisco phone", "webex calling dedicated instance"],
+  "steps": [
+    { "text": "You need an SFTP server of your firm that Cisco can write to and this archive can read from. Make a user name with a password and an empty folder for it. The SFTP server that the setup of this archive can make won't do: it takes only SSH keys, and Cisco signs in with a password. It has to offer one of the ciphers aes128-ctr, aes192-ctr or aes256-ctr; since release 12.0 Cisco takes no others." },
+    { "text": "In Cisco Unified CM Administration open System, Service Parameters. Choose the server and the service Cisco CallManager, and click Advanced. Set CDR Enabled Flag to True, on every server that handles calls. To keep unanswered calls too, set CDR Log Calls with Zero Duration Flag to True." },
+    { "text": "In Cisco Unified Serviceability open Tools, CDR Management. Under Billing Application Server Parameters choose Add New. Enter your SFTP server, the user name, the password and the folder with a / at its end, and choose SFTP. Tick Resend on Failure. Otherwise calls are missing here if your server couldn't be reached for a while.", "link": { "label": "Cisco: CDR Management, billing servers", "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/admin/12_5_1SU1/cucm_b_serviceability-admin-guide-1251su1/cucm_b_serviceability-admin-guide-1251su1_chapter_0110.html" } },
+    { "text": "Enter the same server, user name, password and folder here. The archive only reads there. It never deletes anything there, so let a small task on that server delete old files, every day. Let them lie for 30 days if there are fewer than 600 a day, and for 6 days if there are up to 3,000 a day. So nothing is lost when this archive can't get in for a while." },
+    { "text": "Make a call, wait half an hour, and look here whether it arrives." }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "google-drive",
+  "service": "Google Drive",
+  "group": "web",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Every file in the folders you choose and in the folders inside them, a new copy each time a file changes, and a note when a file is deleted. Google documents, tables and slides are saved as Word, Excel and PowerPoint files.",
+  "misses": "The files of a folder get no note when the folder is deleted for good before the next look, or moved out of the chosen ones. Versions from before the first copy, versions that are replaced between two looks, and comments. Google forms, sites and videos made in Google Vids, Google documents larger than 10 MB, files whose owner has switched off downloads, and files that Google has marked as harmful are only noted.",
+  "needs": "Google Workspace and its super administrator",
+  "official": [
+    { "label": "Track changes", "url": "https://developers.google.com/workspace/drive/api/guides/manage-changes" },
+    { "label": "Download and export files", "url": "https://developers.google.com/workspace/drive/api/guides/manage-downloads" },
+    { "label": "Export formats", "url": "https://developers.google.com/workspace/drive/api/guides/ref-export-formats" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Google allows about 1,600 downloads a minute for each person. That is free. If Google offers the Scaled Tier in the Cloud console, leave it off: only that one costs money.",
+  "tested": "made-up data",
+  "search": ["google docs", "google sheets", "google slides", "google workspace", "files"]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "viva-engage",
+  "service": "Viva Engage",
+  "group": "social",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Posts, answers and private messages of the whole network, each version of an edited message, deletions, and files that Viva Engage itself stores.",
+  "misses": "Files kept in SharePoint, as in all networks in native mode: the connection for SharePoint copies them. Files of an hour in which more than 500 MB were uploaded are named as missing. Drafts, reactions, and external networks, which need their own connection.",
+  "needs": "Microsoft 365 and a verified administrator of the network",
+  "official": [
+    { "label": "Network data export", "url": "https://learn.microsoft.com/en-us/rest/api/yammer/network-data-export" },
+    { "label": "Registering an app", "url": "https://learn.microsoft.com/en-us/rest/api/yammer/app-registration" },
+    { "label": "Limits", "url": "https://learn.microsoft.com/en-us/rest/api/yammer/rest-api-rate-limits" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Copied once a day, because the export is made for that.",
+  "tested": "made-up data",
+  "search": ["yammer", "microsoft 365", "communities"]
+}

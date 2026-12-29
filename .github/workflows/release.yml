@@ -1,0 +1,76 @@
+name: Release
+
+# At a tag like v1.0.0: runs all checks, the own tests of the computer helper, the Android app and the browser button
+# included, and puts the helper and the browser button with their SHA-256 into a DRAFT release, which a person looks at
+# and publishes by hand.
+# The Android app is added by hand: it is signed with a key that is kept away from GitHub.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+  helper:
+    uses: ./.github/workflows/device.yml
+  android:
+    uses: ./.github/workflows/android.yml
+  button:
+    uses: ./.github/workflows/extension.yml
+
+  release:
+    name: Draft release
+    needs: [checks, helper, android, button]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: The tag and the version agree
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but package.json says $version."
+            exit 1
+          fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.helper.outputs.artifact }}
+          path: files
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.button.outputs.artifact }}
+          path: button
+      - name: Put the files and their SHA-256 into a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          (cd files && sha256sum -c SHA256SUMS.txt && rm SHA256SUMS.txt)
+          cp button/archive-suite-extension.zip files/
+          cd files
+          {
+            echo "| File | For | SHA-256 |"
+            echo "|---|---|---|"
+            for row in "Archive-Suite-Helper-Setup.exe|iPhone messages, Windows 10 and 11" "archive-suite-helper-mac.sh|iPhone messages, Mac" "archive-suite-extension.zip|Browser button for Chrome and Edge"; do
+              file="${row%%|*}"
+              echo "| $file | ${row#*|} | \`$(sha256sum "$file" | cut -d' ' -f1)\` |"
+            done
+            echo
+            echo "The guides in the repository say how to install each file and how to compare the SHA-256."
+          } > "$RUNNER_TEMP/notes.md"
+          if gh release view "$TAG" > /dev/null 2>&1; then echo "::error::The release $TAG exists already."; exit 1; fi
+          gh release create "$TAG" --draft --verify-tag --title "Archive Suite ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md" ./*

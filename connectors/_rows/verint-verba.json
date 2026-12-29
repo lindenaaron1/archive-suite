@@ -1,0 +1,36 @@
+{
+  "id": "verint-verba",
+  "service": "Verint Verba (Verint Financial Compliance)",
+  "group": "voice",
+  "way": "Its export, by SFTP",
+  "order": 1,
+  "mark": "automatic",
+  "type": "recordings",
+  "doors": ["sftp", "s3", "upload"],
+  "readers": ["verint-verba"],
+  "copies": "Recorded calls, video and screens with who called whom, when, how long and how the call ended. Each message of recorded chats, with edits and deletions. Texts, and transcripts where Verba made some.",
+  "misses": "Everything Verba itself didn't record. Chats for which Verba has written no chat file: its export doesn't make one afterwards. A recording without an XML file at Verba comes without its details. Labels, comments and notes in Verba. A transcript that Verba writes after its call was copied is kept, but as an entry of its own and not with the call. Files sent in a chat are kept, but as files of their own and not with their message. Recordings that Verba exports still encrypted are kept, but nobody can play them.",
+  "needs": "An administrator of Verba, and an SFTP server that Verba can write to and this archive can read from",
+  "official": [
+    { "label": "Verba: export policy", "url": "https://verbalabs.atlassian.net/wiki/spaces/docs/pages/6816699/Export+policy" },
+    { "label": "Verba: SFTP as a storage target", "url": "https://verbalabs.atlassian.net/wiki/spaces/docs/pages/6818055/SFTP" },
+    { "label": "Verba: fields of the details", "url": "https://verbalabs.atlassian.net/wiki/spaces/docs/pages/6818843/Metadata+XML+fields" },
+    { "label": "Verba: chat files", "url": "https://verbalabs.atlassian.net/wiki/spaces/docs/pages/6816933/IM+conversation+fields" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "A recording and its details have to arrive within a day of each other. After that, the archive keeps what is there.",
+  "tested": "made-up data",
+  "search": ["verba", "verint", "financial compliance", "call recording", "teams recording", "skype for business", "jabber"],
+  "steps": [
+    { "text": "Choose an SFTP server. You can use one of your firm that this archive reaches over the internet. Or let the setup of this archive make one: run the setup again with the option for an SFTP server. The mail guide shows how. AWS bills that server by the hour. Then choose \"Files in a folder of my AWS account\" here.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "In Verba open Data, Storage Targets, and choose Add New Storage Target. Type: SFTP. Enter the server, the folder and the sign-in, and switch on Export Target.", "link": { "label": "Verba: SFTP as a storage target", "url": "https://verbalabs.atlassian.net/wiki/spaces/docs/pages/6818055/SFTP" } },
+    { "text": "Add a data management policy with the action Export, and choose this target. Leave the setting \"File Extension(s)\" empty, so that the XML details come along: without them, nobody can tell who called whom. For files sent in Skype for Business or Symphony, switch on Export Attachments in IM Conversations.", "link": { "label": "Verba: export policy", "url": "https://verbalabs.atlassian.net/wiki/spaces/docs/pages/6816699/Export+policy" } },
+    { "text": "Switch on Decrypt Encrypted Conversations. This archive encrypts everything it keeps." },
+    { "text": "Switch on the running of policies: it is off at first, and then nothing is exported. Open Configuration, Servers, and choose the Media Repository server, or the Single server. Under Change Configuration Settings open Storage Management / Data Retention, set Enabled to Yes, choose a schedule and save. Then press \"click here\" in the message at the top, and Execute.", "link": { "label": "Verba: switching on policies", "url": "https://verbalabs.atlassian.net/wiki/spaces/docs/pages/6816719/Data+management+policies" } },
+    { "text": "For chats, switch on Create Transcript and Metadata XML Files in the settings of the recorder. For imported chats the setting is Import, General, Create IM Transcript Files. Verba exports only chat files that exist. For Teams chats without them, Verba's action Advanced IM Export can send the chats by e-mail." },
+    { "text": "Verba can also write into Amazon S3, but only into the top of a bucket and not into a folder. So it can't write into the folder of this connection." },
+    { "text": "Export one recorded call and one chat first, and look here whether both arrive." },
+    { "text": "For an export you have by hand, use the Upload page. Choose the recordings and their XML files together in one go, or pack them into one ZIP." }
+  ]
+}

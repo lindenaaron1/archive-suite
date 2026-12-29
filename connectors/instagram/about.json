@@ -1,0 +1,25 @@
+{
+  "id": "instagram",
+  "service": "Instagram",
+  "group": "social",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Everything on a business or creator account: posts, reels and stories with pictures and videos, comments and answers, and the messages (Direct) with one person each, both sides, with files.",
+  "misses": "The words of older chats: Meta gives only the newest 20 messages of each chat, and all new ones from the connection on. If more than 20 new ones come in one chat while the webhook is off, the archive keeps a note for each one whose words are lost. Also group chats, message requests that have been quiet for 30 days, live videos, stories you reshared, videos with music from Instagram's library, stories older than a day, reactions, and what was deleted before the archive saw it. That a chat message was deleted is told only by the webhook.",
+  "needs": "A public business or creator account and a free app of your own. For new comments at once, and for messages if some are missing, Meta has to review the app first. For the webhook, a business that Meta has checked (Business Verification).",
+  "official": [
+    { "label": "Access levels", "url": "https://developers.facebook.com/documentation/instagram-platform/overview" },
+    { "label": "Token and account", "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started" },
+    { "label": "Posts", "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media" },
+    { "label": "Comments", "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-media/comments" },
+    { "label": "Conversations", "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/conversations-api" },
+    { "label": "Webhooks", "url": "https://developers.facebook.com/documentation/instagram-platform/webhooks/setup" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Meta gives the newest 10,000 posts. New comments on posts older than 14 days come in only by webhook, and Meta sends those only after its review of the app. Meta switches the webhook off when the archive doesn't answer for an hour; the archive switches it on again at its next look, once an hour. After a pause of 60 days the token has to be made anew.",
+  "tested": "made-up data",
+  "review": true,
+  "search": ["instagram", "direct", "dm", "meta", "reels", "stories"]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "zoom-archive",
+  "service": "Zoom",
+  "group": "voice",
+  "way": "Zoom's archiving",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Every archived meeting and webinar of the account: video, sound, chat, captions, transcript, and the files people send in the chat. Polls and questions where Zoom archives them, and breakout rooms if Zoom Support has switched them on.",
+  "misses": "Meetings from before archiving was switched on, meetings without a person for whom it is on, and end-to-end encrypted meetings. Meetings of other companies, and edited or deleted chat messages, unless Zoom Support has switched them on. Chats outside of meetings.",
+  "needs": "Zoom Support has to switch on Meeting and Webinar Archiving; an administrator",
+  "official": [
+    { "label": "Archiving", "url": "https://developers.zoom.us/docs/api/meetings/#tag/archiving" },
+    { "label": "How archiving works", "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0068489" },
+    { "label": "Server-to-Server OAuth", "url": "https://developers.zoom.us/docs/internal-apps/s2s-oauth/" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "Zoom deletes archived files after the number of days set in the account, 1 to 30 as a rule. Set the longest time. Files that Zoom has deleted before this connection reads them can't be copied.",
+  "tested": "made-up data",
+  "search": ["video", "meetings", "webinars", "meeting chat"]
+}

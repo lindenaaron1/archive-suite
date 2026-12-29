@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Archive Suite</string>
+    <string name="logo">Logo of Archive Suite</string>
+    <string name="back">Back</string>
+    <string name="step">Step %1$d of 4</string>
+
+    <!-- Connect -->
+    <string name="welcome_title">Keep a copy of this phone\'s texts</string>
+    <string name="welcome_text">This app copies the text messages on this phone to your own archive. It only reads them. It never sends, changes or deletes a message.</string>
+    <string name="welcome_how">On your archive\'s web page, open Devices and press Add a phone. A square code appears there.</string>
+    <string name="scan">Scan the code</string>
+    <string name="paste_instead">Paste the line instead</string>
+    <string name="paste_title">Paste the line</string>
+    <string name="paste_text">The web page also shows the code as a line of text. It starts with AS1. Paste it here. Treat it like a password.</string>
+    <string name="paste_label">Line from the web page</string>
+    <string name="connect">Connect</string>
+    <string name="connecting_long">Connecting… Please wait. If this phone was disconnected just now, this can take up to two minutes.</string>
+    <string name="line_not_ours">This is not a code of Archive Suite. Take the code from Devices on your archive\'s web page.</string>
+    <string name="line_not_whole">Part of the code is missing. Copy the whole line, or make a new code on the web page.</string>
+    <string name="line_other_device">This code is for a computer or a browser. On the web page press Add a phone and choose Android.</string>
+    <string name="line_not_https">The address in this code is not a secure one (https). The app only sends messages to a secure address.</string>
+    <string name="connect_offline">The archive can\'t be reached. Check the internet connection of this phone and try again.</string>
+    <string name="connect_question">Connect to this archive?</string>
+    <string name="connect_place">The code leads to:\n\n%1$s\n\nSay yes only if this is the address of your own archive. The app sends the messages of this phone there.</string>
+    <string name="connect_yes">Yes, connect</string>
+    <string name="connect_failed">That did not work. Try again, or make a new code on the web page.</string>
+    <string name="connect_refused">The archive doesn\'t know this code. It may have been replaced by a newer one. Make a new code on the web page.</string>
+    <string name="scan_title">Scan the code</string>
+    <string name="scan_text">Hold the phone over the square code on the web page.</string>
+    <string name="scan_no_camera">The camera can\'t be used. Go back and paste the line instead.</string>
+
+    <!-- The phone's own key -->
+    <string name="keys_title">The phone\'s key store doesn\'t answer</string>
+    <string name="try_again">Try again</string>
+    <string name="trying">Trying…</string>
+    <string name="keys_still">The key store still doesn\'t answer.</string>
+
+    <!-- Rights -->
+    <string name="messages_title">Allow messages</string>
+    <string name="messages_text">Android asks you twice now: whether the app may read text messages, and whether it may show notices. Press Allow both times. The notice shows you that archiving is on.</string>
+    <string name="messages_text_one">Android asks you now whether the app may read text messages. Press Allow. A notice then shows you that archiving is on.</string>
+    <string name="messages_word">Android\'s question speaks of sending messages too, because it has only one right for all of it. This app can\'t send: it doesn\'t ask Android for that right.</string>
+    <string name="allow_messages">Allow messages</string>
+    <string name="blocked_title">Did Android block it?</string>
+    <string name="blocked_text">Android is careful with apps that don\'t come from a store. If no question came, or if it said \"Restricted setting\":\n\n1. Press the button below.\n2. Press the three dots at the top right, then Allow restricted settings. If there are no dots, go on with 4.\n3. Confirm with your fingerprint or PIN.\n4. Press Permissions, then SMS, then Allow.\n5. Come back to this app.</string>
+    <string name="open_app_info">Open the app\'s settings</string>
+
+    <!-- Leave out -->
+    <string name="first_out_title">Is there anybody to leave out?</string>
+    <string name="first_out_text">You can leave out numbers, for example your family. Their messages stay on this phone only. The archive keeps a note that the number was left out and since when, without its messages.</string>
+    <string name="choose_numbers">Choose numbers to leave out</string>
+    <string name="start_copying">Start copying</string>
+    <string name="start_note">All older messages are copied first. New ones follow within minutes.</string>
+    <string name="left_out_title">Left-out numbers</string>
+    <string name="left_out_text">Messages with these numbers don\'t go to the archive. A group is still copied if somebody else is in it. The archive notes the number and since when it is left out.</string>
+    <string name="left_out_none">No number is left out.</string>
+    <string name="left_out_since">Left out since %1$s</string>
+    <string name="archive_again">Archive again</string>
+    <string name="archive_again_named">Archive %1$s again</string>
+    <string name="archive_again_question">Archive %1$s again?</string>
+    <string name="archive_again_text">New messages with %1$s are copied from now on, and the archive never deletes them. The older ones stay out.</string>
+    <string name="number_label">Phone number</string>
+    <string name="leave_out">Leave out</string>
+    <string name="leave_out_named">Leave out %1$s</string>
+    <string name="newest_talks">From your newest talks</string>
+    <string name="number_wrong">Type a phone number first.</string>
+    <string name="already_copied_note">What was copied before stays in the archive. When you archive a number again, only messages from then on are copied.</string>
+    <string name="done">Done</string>
+
+    <!-- Keep running -->
+    <string name="battery_title">Keep it running</string>
+    <string name="battery_text">Android stops apps to save battery. Then new messages reach the archive hours later. Press the button and choose Allow, so that they arrive within minutes. The app uses very little battery.</string>
+    <string name="battery_allow">Let it run in the background</string>
+    <string name="unused_open">Open that setting</string>
+    <string name="not_now">Not now</string>
+
+    <!-- State -->
+    <string name="status_on">Archiving is on</string>
+    <string name="status_paused">Paused on the web page</string>
+    <string name="status_stopped">Archiving has stopped</string>
+    <string name="status_off">Archiving is off</string>
+    <string name="status_off_text">This phone is not connected to an archive.</string>
+    <string name="status_good">Every message has been copied.</string>
+    <string name="status_first">The app is looking at the messages on this phone.</string>
+    <string name="status_paused_text">New messages wait on this phone. They are copied when you press \"Go on\" on your archive\'s web page.</string>
+    <string name="status_offline">There is no connection to the archive at the moment.</string>
+    <plurals name="status_offline_waiting">
+        <item quantity="one">There is no connection to the archive. %d message waits safely on this phone.</item>
+        <item quantity="other">There is no connection to the archive. %d messages wait safely on this phone.</item>
+    </plurals>
+    <plurals name="status_waiting">
+        <item quantity="one">%d message is on its way.</item>
+        <item quantity="other">%d messages are on their way.</item>
+    </plurals>
+    <plurals name="status_older">
+        <item quantity="one">Copying older messages: %d to go.</item>
+        <item quantity="other">Copying older messages: %d to go.</item>
+    </plurals>
+    <plurals name="copied">
+        <item quantity="one">%d message copied from this phone</item>
+        <item quantity="other">%d messages copied from this phone</item>
+    </plurals>
+    <string name="last_copy">Last copy: %1$s</string>
+    <string name="last_answer">Archive last reached: %1$s</string>
+    <string name="never">not yet</string>
+    <string name="look_now">Look for new messages now</string>
+    <string name="looking">Looking…</string>
+    <string name="open_archive">Open my archive</string>
+    <string name="names_and_number">Names and my number</string>
+    <string name="rcs_chats">RCS chats</string>
+    <string name="disconnect">Disconnect this phone</string>
+    <string name="about">About this app</string>
+    <string name="to_do">Please look at this</string>
+
+    <!-- Things that keep messages from the archive -->
+    <string name="problem_keys">Android keeps the key of this app in its key store, and the key store doesn\'t answer at the moment. Nothing is lost: new messages stay in the phone\'s message store, and the app tries again by itself. If this stays, restart the phone.</string>
+    <string name="problem_lost">This phone lost the key that locked its connection to the archive. That can happen when a phone is reset or its data is restored. The archive keeps every copy it has. Connect this phone again with a new code from the web page.</string>
+    <string name="problem_rights">The app may not read messages. Allow it, so that archiving goes on.</string>
+    <string name="problem_refused">The archive doesn\'t know this phone any more. Connect it again with a new code from the web page.</string>
+    <string name="problem_rcs">RCS chats don\'t show up in this phone\'s message store, so they are not copied. Switch RCS chats off in the messages app.</string>
+    <string name="problem_rcs_unknown">Nobody has checked yet whether RCS chats are copied from this phone.</string>
+    <string name="problem_rcs_again">A month ago no chat on this phone used RCS. Look whether one says \"RCS message\" now. RCS chats may not be copied.</string>
+    <string name="problem_battery">Android may stop this app to save battery. Messages can then arrive hours later.</string>
+    <string name="problem_unused_13">If nobody opens this app for some months, Android stops it and takes its rights away. The app\'s notice doesn\'t count as opening it. Switch off \"Pause app activity if unused\" or \"Manage app if unused\" in the app\'s settings.</string>
+    <string name="problem_unused_12">If nobody opens this app for some months, Android stops it and takes its rights away. The app\'s notice doesn\'t count as opening it. Switch off \"Remove permissions and free up space\" in the app\'s settings.</string>
+    <string name="problem_unused_11">If nobody opens this app for some months, Android takes its rights away. The app\'s notice doesn\'t count as opening it. In the app\'s settings press Permissions and switch off \"Remove permissions if app isn\'t used\".</string>
+    <string name="problem_unused_10">If nobody opens this app for some months, the Play Store takes its rights away. The app\'s notice doesn\'t count as opening it. Switch that off for this app. It is in the Play Store under Play Protect, Settings, \"Permissions for unused apps\".</string>
+    <string name="problem_notices">The notices of this app are switched off. Then it can\'t tell you when archiving needs your help.</string>
+    <string name="problem_no_texts">The phone\'s message store did not give the list of its texts. The app asks for it again at every look.</string>
+    <string name="problem_no_pictures">The phone\'s message store did not give the list of its picture messages. The app asks for it again at every look.</string>
+    <string name="problem_report">The archive could not read the daily report of this phone. Messages are still copied. A newer version of the archive or of this app may put it right.</string>
+    <plurals name="problem_not_downloaded">
+        <item quantity="one">The phone has not downloaded %d picture message. Open it in the messages app and press Download. Then it is copied.</item>
+        <item quantity="other">The phone has not downloaded %d picture messages. Open them in the messages app and press Download. Then they are copied.</item>
+    </plurals>
+    <plurals name="problem_unreadable">
+        <item quantity="one">%d message could not be read from the phone. The app tries it again.</item>
+        <item quantity="other">%d messages could not be read from the phone. The app tries them again.</item>
+    </plurals>
+    <plurals name="problem_not_taken">
+        <item quantity="one">The archive did not take %d message. It stays on this phone, and the app tries it again by itself.</item>
+        <item quantity="other">The archive did not take %d messages. They stay on this phone, and the app tries them again by itself.</item>
+    </plurals>
+    <string name="not_taken_reason">The archive said: %1$s</string>
+    <string name="fix_rights">Allow messages</string>
+    <string name="fix_refused">Connect again</string>
+    <string name="fix_notices">Allow notices</string>
+    <string name="fix_rcs">Show me how</string>
+    <string name="fix_rcs_unknown">Check it now</string>
+
+    <!-- RCS -->
+    <string name="rcs_text">Some chats are not ordinary texts. They use RCS: the text box says \"RCS message\". On many phones the messages app keeps them to itself, and then no other app can copy them. This test finds out how it is on your phone.</string>
+    <string name="rcs_step">1. Press the button. Your messages app opens.\n2. Open a chat whose text box says \"RCS message\" and that shows a small lock on the send button, and send any message there. If no chat shows the lock, take one without it.\n3. Come back to this app and press Look for it.\n\nDoes no chat say \"RCS message\"? Then there is nothing to test now. Press the button that says so.</string>
+    <string name="rcs_open">Open my messages app</string>
+    <string name="rcs_look">Look for it</string>
+    <string name="rcs_no_chat">No chat says \"RCS message\"</string>
+    <string name="rcs_none">No chat on this phone uses RCS yet, so there is nothing to test now. A first one can still come, and it may not be copied. The app asks you again in a month. If a chat says \"RCS message\" before that, press Test again.</string>
+    <string name="rcs_kept">Good: this message is in the message store of this phone, so it is copied. If the chat had no lock on the send button, test once more in one that has it.</string>
+    <string name="rcs_off">RCS chats are off on this phone. Your chats come as SMS and MMS, and they are copied.</string>
+    <string name="rcs_missing">Your message is not in the message store, so RCS chats are not copied. Switch them off in the messages app. Your chats then come as SMS and MMS and are copied.</string>
+    <string name="rcs_how">In Google Messages:\n1. Press your picture or letter at the top right.\n2. Press Messages settings, then RCS chats.\n3. Switch Turn on RCS chats off and confirm.\n\nGood to know: Google takes you out of RCS group chats when you do this. The others can start the group again with you in it. Other messages apps have the switch in their own settings, often under Chat settings.</string>
+    <string name="rcs_switched_off">I have switched RCS chats off</string>
+    <string name="rcs_again">Test again</string>
+    <string name="rcs_not_yet">First press Open my messages app and send a message there.</string>
+    <string name="no_messages_app">There is no messages app on this phone.</string>
+
+    <!-- Names and number -->
+    <string name="names_switch">Send names from my contacts</string>
+    <string name="names_text">The archive then shows a name beside each number. Without this, it shows numbers only.</string>
+    <string name="names_blocked">Android has not allowed contacts, so names stay off. You can allow Contacts in the app\'s settings.</string>
+    <string name="own_number_label">My phone number (optional)</string>
+    <string name="own_number_text">Android doesn\'t tell apps the number of this phone. If you type it here, the archive shows it on your messages.</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+
+    <!-- Disconnect -->
+    <string name="disconnect_question">Disconnect this phone?</string>
+    <plurals name="disconnect_waiting">
+        <item quantity="one">%d message has not been copied yet and would stay on this phone only.</item>
+        <item quantity="other">%d messages have not been copied yet and would stay on this phone only.</item>
+    </plurals>
+    <string name="disconnect_text">New messages are no longer copied. Your messages stay on this phone, and the archive keeps every copy it has. The app forgets the list of left-out numbers: if you connect again, look in step 3 whether they are there. Then remove this phone on the web page under Devices, so that its key stops working too.</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- About -->
+    <string name="about_text">Version %1$s. An open-source program with the MIT licence. It reads the message store of this phone and sends copies to your own archive, and to nobody else. It has no advertising and counts nothing.</string>
+    <string name="about_limits">It can\'t copy: chats of other apps, RCS chats while they are switched on, and messages that were deleted before the app saw them. A text with a login code that names one app is shown to other apps three hours later, and from Android 17 on also a text with a code for one website. It is copied then.</string>
+    <string name="licences">Licences</string>
+
+    <!-- Notices -->
+    <string name="channel_steady">Archiving is on</string>
+    <string name="channel_help">Archiving needs your help</string>
+</resources>

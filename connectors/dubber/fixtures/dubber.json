@@ -1,0 +1,11 @@
+{
+  "profile": { "self": "https://api.dubber.net/au/v1/users/pat-example-com", "account": "https://api.dubber.net/au/v1/accounts/examplefirm", "id": "pat-example-com", "role": "Administrator", "user_type": "reserved", "username": "pat@example.com", "first_name": "Pat", "last_name": "Example" },
+  "recordings": [
+    { "self": "https://api.dubber.net/au/v1/recordings/3996569195", "id": "3996569195", "to": "15555550100", "from": "Sam Example", "call_type": "inbound", "channel": "Front desk", "status": "Active", "start_time": "Mon, 02 Mar 2026 20:00:00 +1100", "end_time": "Mon, 02 Mar 2026 20:03:05 +1100", "duration": 185, "date_created": "Mon, 02 Mar 2026 09:05:00 +0000", "date_updated": "Mon, 02 Mar 2026 09:06:00 +0000" },
+    { "self": "https://api.dubber.net/au/v1/recordings/3996569100", "id": "3996569100", "to": "+1 555 555 0124", "from": "kim@example.com", "call_type": "outbound", "channel": "", "status": "Active", "start_time": "Fri, 20 Feb 2026 10:00:00 +0000", "end_time": "Fri, 20 Feb 2026 10:01:00 +0000", "duration": 60, "date_created": "Fri, 20 Feb 2026 10:02:00 +0000", "date_updated": "Fri, 20 Feb 2026 10:02:10 +0000" },
+    { "self": "https://api.dubber.net/au/v1/recordings/3996560001", "id": "3996560001", "to": "Production", "from": "Blocked", "call_type": "inbound", "channel": "Blocked", "status": "Active", "start_time": "Tue, 04 Nov 2025 08:00:00 +0000", "end_time": "Tue, 04 Nov 2025 08:00:03 +0000", "duration": 3, "date_created": "Tue, 04 Nov 2025 08:01:00 +0000", "date_updated": "Tue, 04 Nov 2025 08:01:10 +0000" }
+  ],
+  "ai": {
+    "3996569195": { "id": "3996569195", "status": "Active", "sentences": [{ "speaker": "Sam Example", "content": "Hello. Where is the map?", "sentiment": 0.2 }, { "speaker": "Pat Example", "content": "I will send it." }], "document_sentiment": 0.1 }
+  }
+}

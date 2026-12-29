@@ -1,0 +1,33 @@
+{
+  "id": "nextiva",
+  "service": "Nextiva",
+  "group": "voice",
+  "way": "Audio files with call details",
+  "order": 1,
+  "mark": "automatic",
+  "type": "recordings",
+  "doors": ["sftp", "s3", "upload"],
+  "readers": ["recordings"],
+  "copies": "The recorded calls as audio, each with its caller, called number, start and length, when a CSV, JSON or XML file with the call details comes with them.",
+  "misses": "No reader made for the files of Nextiva exists. You say once on this page which column is what. Calls that weren't recorded. Texts, chats and faxes at Nextiva. Nextiva's page doesn't say whether a file with the call details comes along. Without one, each recording is kept under its file name.",
+  "needs": "A Nextiva licence with call recording (Call Recording, Call Center Professional or Call Center Enterprise), and Nextiva's support to set up the transfer. With Nextiva Contact Center, its administrator",
+  "limits": "Nextiva keeps recordings for 6 months. More time can be bought, up to 3 years.",
+  "official": [
+    { "label": "Nextiva: the recorder portal", "url": "https://help.nextiva.com/article/call-recording-using-the-recorder-portal" },
+    { "label": "Nextiva Contact Center: recordings into Amazon S3", "url": "https://help.nextiva.com/article/nextiva-contact-center-aws-s3-file-server-setup" },
+    { "label": "Nextiva Contact Center: file server", "url": "https://help.nextiva.com/article/nextiva-contact-center-file-server" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["nextivaone", "nextos", "voip", "call recording", "nextiva contact center"],
+  "steps": [
+    { "text": "With the phone system of Nextiva: ask Nextiva's support for a recurring transfer of all recordings to a server through SFTP, with the call details as a CSV file.", "link": { "label": "Nextiva: the recorder portal", "url": "https://help.nextiva.com/article/call-recording-using-the-recorder-portal" } },
+    { "text": "For the server, use one of your firm that this archive can read, and choose \"Fetch from an SFTP server\" here. Or let the setup of this archive make one: run the setup again with the option for an SFTP server. The mail guide shows how. AWS bills that server by the hour. Then choose \"Files in a folder of my AWS account\" here.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "With Nextiva Contact Center you need no support. Choose \"Files in a folder of my AWS account\" here. Make an access key that can do nothing but write into this one folder: in AWS open IAM, Users, Create user, and give it no rights at first. Under Permissions add an inline policy: copy the ready one, and put in the name of the bucket and the number of this connection. Both stand in the folder of this connection: s3://bucket/intake/number/. Then make an access key for this user.", "link": { "label": "The ready policy", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/connectors/bloomberg/folder-only.policy.json" } },
+    { "text": "In Nextiva Contact Center open File Server in the Options menu, press +, and choose the connection type Amazon S3. Enter the region, the bucket, as remote folder intake/number, and the access key. Then choose this file server in each campaign. Nextiva's page names no file with call details: without one, each recording is kept under its file name.", "link": { "label": "Nextiva: recordings into Amazon S3", "url": "https://help.nextiva.com/article/nextiva-contact-center-aws-s3-file-server-setup" } },
+    { "text": "For a start, or without the transfer: in the recorder portal choose a time frame, click the bulk export button, then \"Export query results\". Pack the files into one ZIP and upload it on the Upload page. Take one week at a time, because Nextiva stops when there are too many files." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start, the length and the name of the audio file. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." },
+    { "text": "Make one call and look here whether it can be played and shows the right numbers and time." }
+  ]
+}

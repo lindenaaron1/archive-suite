@@ -1,0 +1,122 @@
+# The computer helper for iPhone messages (device/): its tests on all three systems, its page in a browser, the packed
+# program, and the packed program installed for real on Windows and on a Mac.
+# The release calls this workflow and takes the artifact "archive-suite-helper": the installer for Windows, the
+# install script for a Mac, and SHA256SUMS.txt.
+name: Computer helper
+
+on:
+  push:
+    paths:
+      - 'device/**'
+      # The helper is built with three files of the core, and tested against the core's local mode.
+      - 'core/**'
+      - 'package-lock.json'
+      - '.github/workflows/device.yml'
+  pull_request:
+    paths:
+      - 'device/**'
+      # The helper is built with three files of the core, and tested against the core's local mode.
+      - 'core/**'
+      - 'package-lock.json'
+      - '.github/workflows/device.yml'
+  workflow_dispatch:
+  workflow_call:
+    outputs:
+      artifact:
+        description: The name of the artifact with the files to release
+        value: ${{ jobs.pack.outputs.artifact }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: device-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests on ${{ matrix.os }}, Node.js ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # 24.24.0 is the Node.js that the helper brings along: its tests run with it on every system. 22 is the oldest
+        # that the repository builds with, tried on one system.
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['24.24.0']
+        include:
+          - os: ubuntu-latest
+            node: '22'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npm --prefix device run typecheck
+      - name: Tests with made-up databases and backups
+        run: npx vitest run device --maxWorkers=4
+      - name: The page in a browser
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '24.24.0'
+        run: |
+          npx playwright install --with-deps chromium
+          npm --prefix device run test:browser
+
+  pack:
+    name: Pack, install on Windows, remove
+    runs-on: windows-latest
+    timeout-minutes: 30
+    outputs:
+      artifact: archive-suite-helper
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - run: npm ci
+      - run: npm run generate
+      - name: Pack the helper for Windows and for a Mac
+        run: node device/build.mjs
+      - name: Install it, let it read a made-up iPhone backup, remove it
+        run: npm --prefix device run test:installed
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-suite-helper
+          if-no-files-found: error
+          path: |
+            device/dist/Archive-Suite-Helper-Setup.exe
+            device/dist/archive-suite-helper-mac.sh
+            device/dist/SHA256SUMS.txt
+
+  mac:
+    name: Install on a Mac, remove
+    needs: pack
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - run: npm ci
+      - run: npm run generate
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: archive-suite-helper
+          path: device/dist
+      - name: The files are the ones that were packed
+        working-directory: device/dist
+        run: shasum -a 256 -c SHA256SUMS.txt
+      - name: Install it, let it read a made-up Messages database, remove it
+        run: npm --prefix device run test:installed

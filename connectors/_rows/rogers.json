@@ -1,0 +1,19 @@
+{
+  "id": "rogers",
+  "service": "Rogers texts",
+  "group": "text",
+  "way": "Archiving by the carrier",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "Lines at Rogers",
+  "official": [{ "label": "Rogers: access to your information", "url": "https://www.rogers.com/support/cyber-security/privacy/access-to-information" }],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["fido", "carrier", "sms", "mms", "text messages", "mobile"],
+  "reason": "Rogers doesn't give out the words of texts, only when and with which number they were exchanged, for the last 13 months. No way in for a customer is described.",
+  "instead": "Take the texts from the phone itself: \"iPhone: iMessage and texts\" or \"Android phone: SMS and MMS\". The carrier doesn't matter there. If your archiving partner can send a copy of each text by e-mail or as files, \"Any e-mail service: journal copy\" and \"Any service: files\" take them."
+}

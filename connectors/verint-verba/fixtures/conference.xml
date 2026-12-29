@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<verbacdr state="1">    <!-- Finished Call State -->
+  <id>77251f8c-501c-11e6-80c5-00000000000b</id>
+  <platform_call_id>K6LNPTM1</platform_call_id>
+  <source_caller_id>pat@example.com</source_caller_id>
+  <source_name>Pat Example</source_name>
+  <destination_caller_id>conference</destination_caller_id>
+  <destination_name>Conference (K6LNPTM1)</destination_name>
+  <recorded_cid>pat@example.com</recorded_cid>
+  <start_time>2026.03.02 14:56:28.833</start_time>
+  <end_time>2026.03.02 14:57:45.800</end_time>
+  <modality_id>video</modality_id>
+  <direction_id>14</direction_id>
+  <recorded_party>0</recorded_party>
+  <conference>true</conference>
+  <participants>
+    <participant>
+      <callerid>pat@example.com</callerid>
+      <name>Pat Example</name>
+      <role>conferee</role>
+      <start_time>2026.03.02 14:54:50.310</start_time>
+      <end_time>2026.03.02 14:57:45.800</end_time>
+      <end_cause>1</end_cause>
+    </participant>
+    <participant>
+      <callerid>kim@example.net</callerid>
+      <name>Kim Muster</name>
+      <role>host</role>
+      <start_time>2026.03.02 14:55:15.177</start_time>
+      <end_time>2026.03.02 14:57:45.800</end_time>
+    </participant>
+    <participant>
+      <callerid>lee@example.org</callerid>
+      <name>Lee Sample</name>
+      <role>conferee</role>
+    </participant>
+  </participants>
+</verbacdr>

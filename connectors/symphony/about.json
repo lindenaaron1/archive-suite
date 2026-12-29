@@ -1,0 +1,21 @@
+{
+  "id": "symphony",
+  "service": "Symphony",
+  "group": "chat",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Every file of the content export, as Symphony made it: all messages, rooms and files of the company. With the PGP key of the export, files that hold up to 250 MB are opened too. Messages in the EML format then stand by themselves; of the other formats each file can be searched by its words.",
+  "misses": "Messages of a day before Symphony has made its export. What your company left out of the export. Without the PGP key nothing can be searched, and larger files stay locked in any case, and say so. Edits and deletions only as far as the export shows them.",
+  "needs": "Symphony of a company, with the content export turned on, and an administrator",
+  "official": [
+    { "label": "Content export files", "url": "https://rest-api.symphony.com/main/content-export-files" },
+    { "label": "List of the files", "url": "https://rest-api.symphony.com/main/content-export-files/list-files" },
+    { "label": "Sign-in with a key", "url": "https://docs.developers.symphony.com/bots/authentication/rsa-authentication" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Symphony names no limit for these requests. It doesn't describe in public what its own two formats (Symphony and Actiance) look like inside.",
+  "tested": "made-up data",
+  "search": ["symphony", "content export", "chat", "bank", "compliance", "eml", "actiance", "pgp"]
+}

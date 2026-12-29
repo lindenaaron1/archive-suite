@@ -1,0 +1,21 @@
+{
+  "id": "vonage-business",
+  "service": "Vonage Business Communications",
+  "group": "voice",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "The list of all calls, company call recordings with their transcripts, and recordings that employees start themselves.",
+  "misses": "Texts, team chat, faxes and voicemail: Vonage has no official way to them. Deletions, and transcripts of recordings that employees start themselves.",
+  "needs": "Administrator of Vonage Business Communications, and a developer account that Vonage gives on request. Recordings need Vonage's call recording",
+  "limits": "Vonage doesn't say how long it keeps the list of calls. A recording that an employee starts and deletes again within an hour or two is missed.",
+  "official": [
+    { "label": "Call Recording API", "url": "https://developer.vonage.com/en/api/vonage-business-cloud/call-recording" },
+    { "label": "Reports API", "url": "https://developer.vonage.com/en/api/vonage-business-cloud/reports" },
+    { "label": "Signing in", "url": "https://developer.vonage.com/en/vonage-business-cloud/getting-started/create-an-access-token" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["vbc", "vonage business cloud", "calls", "call recording"]
+}

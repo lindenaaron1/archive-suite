@@ -1,0 +1,32 @@
+{
+  "id": "ooma",
+  "service": "Ooma Office",
+  "group": "voice",
+  "way": "Downloaded by hand",
+  "order": 1,
+  "mark": "by-hand",
+  "type": "recordings",
+  "doors": ["upload", "s3"],
+  "readers": ["recordings"],
+  "quietDays": 0,
+  "copies": "The recorded calls as audio, each with its caller, called number, start and length, when a CSV, JSON or XML file with the call details comes with them.",
+  "misses": "No reader made for the files of Ooma Office exists. You say once on this page which column is what. Calls that weren't recorded, and recordings that Ooma has deleted already. Without the recordings, only the list of calls is kept: who called whom, when and how long.",
+  "needs": "An administrator of Ooma Office, the plan Ooma Office Pro, and call recording switched on for the extensions",
+  "limits": "Ooma deletes recordings after 90 days. This is by hand, so do it on the same day each week. A recording is 3 hours long at most.",
+  "official": [
+    { "label": "Ooma: the company's call logs", "url": "https://www.ooma.com/small-business-phone-systems/how-to/how-to-review-the-companys-call-logs/" },
+    { "label": "Ooma: how to download recorded calls", "url": "https://www.ooma.com/small-business-phone-systems/how-to/how-to-download-a-recorded-call/" },
+    { "label": "Ooma: about call recording", "url": "https://www.ooma.com/small-business-phone-systems/features-support/call-recording-overview/" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["ooma office", "voip", "call logs", "call recording"],
+  "steps": [
+    { "text": "Sign in at office.ooma.com as an administrator. On the Dashboard click View More Call Logs.", "link": { "label": "Ooma: the company's call logs", "url": "https://www.ooma.com/small-business-phone-systems/how-to/how-to-review-the-companys-call-logs/" } },
+    { "text": "Click the button \"...\" that downloads the call logs as a CSV file. Then open the menu Actions, choose Select Multiple Recordings, mark the calls you want to keep, and choose Download filtered recordings in the same menu. They come as MP3 files. A single call has a download button of its own.", "link": { "label": "Ooma: how to download recorded calls", "url": "https://www.ooma.com/small-business-phone-systems/how-to/how-to-download-a-recorded-call/" } },
+    { "text": "Pack the CSV file and the recordings into one ZIP and upload it here. A call without its recording is kept too, marked as a call without audio. For a recording to stand with its call, the CSV needs a column with the name of the audio file: add one if it is missing." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start, the length and the name of the audio file. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." },
+    { "text": "Look at two of the calls here: can they be played, and do they show the right numbers and time?" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "claude-enterprise",
+  "service": "Claude Enterprise",
+  "group": "notes",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Chats of everybody in the organization with their files and artifacts, sessions of Cowork, Claude Code, Claude Tag and the Claude add-ins, and projects with their instructions and files.",
+  "misses": "Claude's thinking, chats deleted before the first copy, code artifacts and Claude Docs, pictures in sessions, that a session was deleted, Claude Code sessions in the cloud, and some sessions of projects from before November 13, 2026. Claude keeps some Word, PowerPoint and PDF files only as text, so only the text is copied. Long answers of tools are cut after 100,000 characters. Claude doesn't give out the end of some very long sessions: the archive then keeps the beginning and says in the conversation that it is incomplete.",
+  "needs": "A Claude Enterprise plan, and an owner of the organization to make the key",
+  "official": [
+    { "label": "Compliance API: access and setup", "url": "https://platform.claude.com/docs/en/manage-claude/compliance-api-access" },
+    { "label": "Compliance API: chats, files and projects", "url": "https://platform.claude.com/docs/en/manage-claude/compliance-content-data" },
+    { "label": "Compliance API: session transcripts", "url": "https://platform.claude.com/docs/en/manage-claude/compliance-sessions" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "The number of requests a minute is limited for the whole organization, and shared with every other program that uses the Compliance API. Claude keeps sessions on people's computers for 6 years or as long as your organization has set, only 30 days with HIPAA readiness, and not at all with zero data retention. Work of a chat that goes on in the cloud is there twice, in the chat and in the session.",
+  "tested": "made-up data",
+  "search": ["anthropic", "claude.ai", "claude code", "cowork", "ai", "compliance api"]
+}

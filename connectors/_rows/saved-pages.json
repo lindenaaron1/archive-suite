@@ -1,0 +1,19 @@
+{
+  "id": "saved-pages",
+  "service": "Any page behind a sign-in",
+  "group": "web",
+  "way": "Browser button",
+  "order": 1,
+  "mark": "one-click",
+  "type": "feed",
+  "doors": ["browser-button"],
+  "copies": "A full-length picture of the page you have open, its words, address and time.",
+  "misses": "Pages on which you don't press the button.",
+  "needs": "Chrome or Edge with the browser button of this program",
+  "official": [{ "label": "Chrome: activeTab", "url": "https://developer.chrome.com/docs/extensions/develop/concepts/activeTab" }],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["screenshot", "profile", "post", "social media", "extension"],
+  "steps": [{ "text": "Press Add a browser, and paste the line into the browser button." }]
+}

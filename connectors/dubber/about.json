@@ -1,0 +1,21 @@
+{
+  "id": "dubber",
+  "service": "Dubber",
+  "group": "voice",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "All recordings of an account with their details, and the transcripts that Dubber's AI makes.",
+  "misses": "Deletions, tags and notes that are added later, and recordings that Dubber couldn't assign to anybody.",
+  "needs": "Administrator of a Dubber account whose plan includes the API (Premium), and a key from Dubber's developer portal, which Dubber has to approve",
+  "limits": "Dubber deletes recordings after the retention period of your account. Dubber lists recordings only from the newest to the oldest. It limits how many questions a key may ask in a second and in a day, and tells the numbers only on request.",
+  "official": [
+    { "label": "List of recordings", "url": "https://developer.dubber.net/docs/read/end_point_samples/Get_Account_Recordings" },
+    { "label": "Signing in", "url": "https://developer.dubber.net/docs/read/end_point_samples/Authorization_by_Password" },
+    { "label": "Getting started", "url": "https://support.dubber.net/hc/en-us/articles/6848053489551-Dubber-API-Getting-Started-Guide" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["call recording", "calls", "voice"]
+}

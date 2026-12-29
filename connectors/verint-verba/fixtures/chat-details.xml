@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<verbacdr state="1">
+  <id>ea643f69-9750-4d69-b914-00000000000d</id>
+  <source_caller_id>pat@example.com</source_caller_id>
+  <source_name />
+  <destination_caller_id>kim@example.net</destination_caller_id>
+  <recorded_cid>pat@example.com</recorded_cid>
+  <start_time>2026.03.02 14:03:54.566</start_time>
+  <end_time>2026.03.02 14:06:43.806</end_time>
+  <direction_id>4</direction_id>
+  <modality_id>im</modality_id>
+  <recorded_party>0</recorded_party>
+</verbacdr>

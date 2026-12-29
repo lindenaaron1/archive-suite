@@ -1,0 +1,31 @@
+{
+  "id": "hcl-sametime",
+  "service": "HCL Sametime",
+  "group": "chat",
+  "way": "Its chat log, as files",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["json", "csv"],
+  "copies": "The chat log that your Sametime server keeps, as files that your IT exports from it. Every file is kept as it comes. Lists of records (JSON) and tables (CSV) are taken apart into single messages.",
+  "misses": "Everything from before chat logging was switched on, and what the server deleted before the export: it keeps chats for 90 days if nobody changes that. Calls and meetings. What a person deletes: people can delete a message for a day after writing it, and HCL doesn't say whether its words stay in the database. HCL doesn't describe the inside of the chat log, so it may be that the files are only kept whole.",
+  "needs": "A Sametime server of your own with chat logging switched on, and somebody in your IT who may read its database (MongoDB)",
+  "limits": "The server keeps chats for 90 days if nobody changes that.",
+  "official": [
+    { "label": "HCL Sametime: chat logging", "url": "https://help.hcl-software.com/sametime/11.5/admin/configuring_chat_logging_mongodb.html" },
+    { "label": "HCL Sametime: its database", "url": "https://help.hcl-software.com/sametime/latest/admin/mongodb.html" },
+    { "label": "HCL Sametime: how long it keeps chats", "url": "https://help.hcl-software.com/sametime/latest/admin/update_ttl_index.html" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["sametime", "ibm sametime", "lotus sametime", "chat log"],
+  "steps": [
+    { "text": "Ask your IT to switch on chat logging on the Sametime server, if it isn't on yet.", "link": { "label": "HCL Sametime: chat logging", "url": "https://help.hcl-software.com/sametime/11.5/admin/configuring_chat_logging_mongodb.html" } },
+    { "text": "Let them export the logged chats from the server's database (MongoDB) once a day into a file, as JSON or CSV. The database is called chatlogging, and the chats are in its collection EVENTS. MongoDB's own program for the export is mongoexport.", "link": { "label": "HCL Sametime: its database", "url": "https://help.hcl-software.com/sametime/latest/admin/mongodb.html" } },
+    { "text": "Let the same task copy the file into the folder of this connection, or onto an SFTP server that this archive can read. An older server that writes chat logs as text files can send those files in the same way." },
+    { "text": "Before the first file comes, upload one under Columns on this page and say which field holds the time, the sender, the recipients and the text. Files that come first wait if that isn't clear." },
+    { "text": "Compare one day with the chats on the screen before you rely on it." }
+  ]
+}

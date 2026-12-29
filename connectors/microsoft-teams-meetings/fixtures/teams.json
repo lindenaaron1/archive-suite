@@ -1,0 +1,14 @@
+{
+  "calls": [
+    { "id": "call-1", "version": 1, "type": "peerToPeer", "modalities": ["audio"], "startDateTime": "2026-03-01T10:00:00Z", "endDateTime": "2026-03-01T10:05:30Z", "lastModifiedDateTime": "2026-03-01T10:20:00Z", "joinWebUrl": null, "organizer_v2": { "id": "user-pat", "identity": { "phone": null, "user": { "id": "user-pat", "displayName": "Pat Example", "tenantId": "t" } } } },
+    { "id": "call-2", "version": 2, "type": "groupCall", "modalities": ["audio", "video"], "startDateTime": "2026-02-20T10:00:00Z", "endDateTime": "2026-02-20T11:00:00Z", "lastModifiedDateTime": "2026-02-20T11:20:00Z", "joinWebUrl": "https://teams.microsoft.com/l/meetup-join/1", "organizer_v2": { "id": "user-kim", "identity": { "user": { "id": "user-kim", "displayName": "Kim Example", "tenantId": "t" } } } },
+    { "id": "call-3", "version": 1, "type": "peerToPeer", "modalities": ["audio"], "startDateTime": "2026-02-10T10:00:00Z", "endDateTime": "2026-02-10T10:01:00Z", "lastModifiedDateTime": "2026-02-10T10:20:00Z", "joinWebUrl": null, "organizer_v2": { "id": "+15555550123", "identity": { "user": null, "phone": { "id": "+15555550123", "displayName": null } } } }
+  ],
+  "transcripts": [
+    { "list": "onlineMeetings", "of": "user-kim", "id": "tr-1", "meetingId": "MSo1", "createdDateTime": "2026-02-20T10:00:00.5Z", "endDateTime": "2026-02-20T11:00:00Z" },
+    { "list": "adhocCalls", "of": "user-pat", "id": "tr-2", "meetingId": null, "callId": "call-1", "createdDateTime": "2026-03-01T10:00:00.5Z" }
+  ],
+  "recordings": [
+    { "list": "onlineMeetings", "of": "user-kim", "id": "rec-1", "meetingId": "MSo1", "createdDateTime": "2026-02-20T10:00:00.5Z", "endDateTime": "2026-02-20T11:00:00Z" }
+  ]
+}

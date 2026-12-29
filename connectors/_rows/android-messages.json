@@ -1,0 +1,19 @@
+{
+  "id": "android-messages",
+  "service": "Android phone: SMS and MMS",
+  "group": "text",
+  "way": "Android app",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["phone"],
+  "copies": "SMS and MMS with pictures, sent and received, older ones too.",
+  "misses": "RCS chats, unless they are switched off on the phone, so that they come as SMS and MMS. Above all the encrypted ones are missing: they show a small lock on the send button. Messages deleted before the app saw them.",
+  "needs": "An Android phone and the app of this program",
+  "official": [{ "label": "Android: Telephony provider", "url": "https://developer.android.com/reference/android/provider/Telephony" }],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["sms", "mms", "texts", "at&t", "verizon", "t-mobile", "samsung", "pixel"],
+  "steps": [{ "text": "Press Add a phone, and scan the code with the Android app." }]
+}

@@ -1,0 +1,30 @@
+# Settings for fetch.ps1 (Windows) and fetch.sh (macOS and Linux).
+# Copy this file to the folder of the program, call it fetch.settings.txt, and fill it in.
+# For a second service, such as ICE, make a second file and name it behind the program: fetch.sh ice.settings.txt
+
+# The server of the service (this is Bloomberg's; another service names its own), and the user name it gave your firm,
+# which is mostly called the firm code.
+server=sftp.bloomberg.com
+port=22
+user=
+
+# The private SSH key, without a passphrase. Only the user that runs the program may read this file. Put it into a folder
+# inside your own one. The program says so, and how to put it right, if others can read it.
+key=
+
+# The folder on their server. Empty: the one you land in.
+folder=
+
+# The folder of the connection, as the archive shows it. It ends with a slash: s3://.../intake/.../
+to=
+
+# The name you gave the access key in "aws configure --profile archive-feed".
+profile=archive-feed
+
+# Where the program keeps its list of the files that are done, and its log. Empty: a folder beside this file.
+work=
+
+# Only if the program says that it can't find sftp or aws: the whole path to each, such as
+# C:\Program Files\Amazon\AWSCLIV2\aws.exe or /usr/local/bin/aws. "copy" is the AWS CLI. Empty: they are looked for.
+sftp=
+copy=

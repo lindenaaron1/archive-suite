@@ -1,0 +1,20 @@
+{
+  "id": "zoom-phone",
+  "service": "Zoom Phone",
+  "group": "text",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Texts with pictures of all people and lines of the account, recorded calls and voicemail, with the words Zoom wrote down of them.",
+  "misses": "Calls nobody recorded, words that Zoom writes down more than 2 days after the call, voicemail in the trash or older than six months at the first copy, faxes, and deletions.",
+  "needs": "Zoom Phone and an administrator. Texts: a paid account. Voicemail, and the sound of recordings: a Business or Enterprise account",
+  "official": [
+    { "label": "Texts", "url": "https://developers.zoom.us/docs/api/phone/#tag/sms" },
+    { "label": "Recordings", "url": "https://developers.zoom.us/docs/api/phone/#tag/recordings" },
+    { "label": "Voicemails", "url": "https://developers.zoom.us/docs/api/phone/#tag/voicemails" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["sms", "mms", "texts", "calls", "voicemail"]
+}

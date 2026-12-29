@@ -1,0 +1,22 @@
+# Settings of the secret scan (gitleaks). All its usual rules count.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 sums of icon files. Icons with names such as key or token look like secrets to the scan."
+condition = "AND"
+paths = ['''^web/src/ui/vendor/icons/sha256\.json$''']
+regexes = ['''^[0-9a-f]{64}$''']
+
+[[allowlists]]
+description = "The form that asks for the Symphony keys tells a person how the first line of each file looks. No key stands there."
+condition = "AND"
+paths = ['''^connectors/symphony/index\.ts$''']
+regexTarget = "line"
+regexes = ['''It begins with "-----BEGIN (PGP )?PRIVATE KEY( BLOCK)?-----"''']
+
+[[allowlists]]
+description = "The public key in the browser button's manifest. It only gives the button the same id on every computer."
+condition = "AND"
+paths = ['''^extension/static/manifest\.json$''']
+regexes = ['''^MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A''']

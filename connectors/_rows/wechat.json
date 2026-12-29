@@ -1,0 +1,18 @@
+{
+  "id": "wechat",
+  "service": "WeChat, private",
+  "group": "chat",
+  "way": "No way in",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "A private WeChat account",
+  "official": [{ "label": "WeChat: help", "url": "https://cs.help.wechat.com/hc" }],
+  "sure": "B",
+  "tested": "made-up data",
+  "search": ["weixin", "tencent"],
+  "reason": "WeChat has no interface for the chats of a private account and says that it doesn't keep them on its servers. Only the app on the phone and on the computer can copy them, in a form of its own.",
+  "instead": "If the firm uses WeCom (WeChat Work), use \"WeCom\": it also has the chats of employees with customers who use WeChat."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "iphone-messages",
+  "service": "iPhone: iMessage and texts",
+  "group": "text",
+  "way": "Computer helper",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["computer"],
+  "copies": "iMessage, SMS, MMS and RCS with pictures, on a Mac within minutes. On a Windows PC only with each backup you make by cable.",
+  "misses": "Messages deleted before the helper saw them.",
+  "needs": "A Mac with the same Apple account. For a Windows PC see the other way of this service",
+  "official": [
+    { "label": "Apple: texts from your iPhone on your Mac", "url": "https://support.apple.com/en-us/102545" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["sms", "imessage", "texts", "apple", "ios"],
+  "steps": [{ "text": "Press Add a computer, and paste the line into the computer helper." }]
+}

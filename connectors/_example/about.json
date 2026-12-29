@@ -1,0 +1,17 @@
+{
+  "id": "example",
+  "service": "Made-up Messages",
+  "group": "chat",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Messages, edits, deletions and files of a made-up service on this computer.",
+  "misses": "Nothing known.",
+  "needs": "The local mode",
+  "official": [{ "label": "How to write a connector", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/connectors/README.md" }],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["test", "demo"],
+  "demo": true
+}

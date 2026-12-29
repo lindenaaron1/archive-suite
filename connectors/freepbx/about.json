@@ -1,0 +1,21 @@
+{
+  "id": "freepbx",
+  "service": "FreePBX",
+  "group": "voice",
+  "way": "SFTP",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "The recordings of your calls with the numbers, the direction and the time. If the PBX writes its call list into a file, also every call without a recording.",
+  "misses": "Voicemail, faxes and chats. Recordings that were deleted before the archive could fetch them. Deletions at the PBX aren't noticed.",
+  "needs": "Your own PBX that can be reached by SFTP, and a person who may make a user on it",
+  "limits": "FreePBX 16 gets no more security repairs after April 1, 2027; the connection works on. A folder with more than 20,000 files can't be listed; the connection then says which one. If the PBX can't be reached from where the archive runs, let the PBX send its files: see \"Any phone system: recordings\".",
+  "official": [
+    { "label": "Asterisk: call records", "url": "https://docs.asterisk.org/Configuration/Reporting/Call-Detail-Records-CDR/CDR-Specification/" },
+    { "label": "FreePBX: names and folders of recordings", "url": "https://github.com/FreePBX/callrecording" },
+    { "label": "FreePBX: call list as a file", "url": "https://github.com/FreePBX/cdr" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["asterisk", "sangoma", "pbx", "call recording", "sip"]
+}

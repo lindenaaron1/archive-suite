@@ -1,0 +1,28 @@
+{
+  "id": "skype-for-business-server",
+  "service": "Skype for Business Server",
+  "group": "chat",
+  "way": "Export of its archiving database",
+  "order": 1,
+  "mark": "one-click",
+  "type": "feed",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["mail"],
+  "quietDays": 0,
+  "copies": "The chats and the chat parts of meetings that the server's own archiving has kept, also from the past. The server exports them as e-mail files (.eml), and each becomes an entry here.",
+  "misses": "Calls, video and shared screens. Persons and times for which archiving was switched off on the server. Chats in Skype for Business Online: Microsoft has ended that service.",
+  "needs": "A Skype for Business Server or Lync Server of your own with archiving switched on, and somebody in the group RTCUniversalServerAdmins",
+  "limits": "If your server clears its archive by itself, it keeps chats for only 14 days, unless somebody changed that. Microsoft now supports only the Subscription Edition of this server.",
+  "official": [{ "label": "Microsoft: Export-CsArchivingData", "url": "https://learn.microsoft.com/en-us/powershell/module/skypeforbusiness/export-csarchivingdata?view=skype-ps" }, { "label": "Microsoft: how long the server keeps chats", "url": "https://learn.microsoft.com/en-us/powershell/module/skypeforbusiness/set-csarchivingconfiguration?view=skype-ps" }],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["lync", "lync server", "office communications server", "ocs", "skype", "archiving database"],
+  "steps": [
+    { "text": "Make an empty folder on the server, for example C:\\ArchivingExports." },
+    { "text": "Open the Skype for Business Server Management Shell as an administrator and run this in one line, with the name of your own database server and your own days: Export-CsArchivingData -Identity \"ArchivingDatabase:server.example.com\" -StartDate 1/1/2026 -EndDate 1/31/2026 -OutputFolder \"C:\\ArchivingExports\"", "link": { "label": "Microsoft: Export-CsArchivingData", "url": "https://learn.microsoft.com/en-us/powershell/module/skypeforbusiness/export-csarchivingdata?view=skype-ps" } },
+    { "text": "Pack the folder as a ZIP and upload it here. Or copy the files into the folder of this connection." },
+    { "text": "Look how long your server keeps the chats. Run Get-CsArchivingConfiguration in the same window. If EnablePurging is True, the server deletes chats after the number of days behind KeepArchivingDataForDays. Then export more often than that.", "link": { "label": "Microsoft: how long the server keeps chats", "url": "https://learn.microsoft.com/en-us/powershell/module/skypeforbusiness/set-csarchivingconfiguration?view=skype-ps" } },
+    { "text": "Make the same export again and again: once a month, or more often if the server deletes sooner. Your IT can let Windows do both steps by itself, with a task in the Task Scheduler. Let the days overlap a little. What comes twice in exactly the same form is kept once." }
+  ]
+}

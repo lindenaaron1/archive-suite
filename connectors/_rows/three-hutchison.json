@@ -1,0 +1,19 @@
+{
+  "id": "three-hutchison",
+  "service": "Three (Hutchison 3G) calls and texts",
+  "group": "text",
+  "way": "Call recording of the carrier",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "Business lines at Three with its recording service",
+  "official": [{ "label": "Three Ireland: rules of business mobile call recording", "url": "https://www.three.ie/web/uploads/pdfs/terms/business/Business_Mobile_Call_Recording_Rules.pdf" }],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["hutchison 3g", "3 mobile", "three uk", "carrier", "sms", "call recording", "text messages", "mobile"],
+  "reason": "Three Ireland keeps the recorded calls and texts of a firm in a web portal of its own, where people fetch them by hand. No interface for a customer is described. When the service ends, they can be fetched for one more month. For Three in other countries nothing was found.",
+  "instead": "Take the texts from the phone itself: \"iPhone: iMessage and texts\" or \"Android phone: SMS and MMS\". The carrier doesn't matter there. Recordings you save from Three's portal can be uploaded as \"Any phone system: recordings\"."
+}

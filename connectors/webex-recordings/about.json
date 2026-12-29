@@ -1,0 +1,22 @@
+{
+  "id": "webex-recordings",
+  "service": "Webex",
+  "group": "voice",
+  "way": "Recordings and calls",
+  "order": 2,
+  "mark": "automatic",
+  "copies": "Cloud recordings of meetings and of calls with their transcripts, also those a person threw away as long as Webex still has them, and the record of every Webex Calling call.",
+  "misses": "Meetings and calls nobody recorded, a transcript that is ready more than 2 days after the recording, recordings on a person's own computer, recordings that Webex has deleted already (by default after 360 days, and 30 days after somebody threw them away), and call records older than 90 days without the Pro Pack for Control Hub.",
+  "needs": "A person with the role Compliance Officer, and a free integration on the Webex developer page",
+  "official": [
+    { "label": "Recordings", "url": "https://developer.webex.com/admin/docs/api/v1/recordings" },
+    { "label": "Recordings of calls", "url": "https://developer.webex.com/calling/docs/api/v1/converged-recordings" },
+    { "label": "Compliance officer", "url": "https://developer.webex.com/compliance/docs/compliance-officer" },
+    { "label": "Scopes for meetings", "url": "https://developer.webex.com/docs/meetings" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Webex allows about 300 requests a minute.",
+  "tested": "made-up data",
+  "search": ["cisco", "webex meetings", "webex calling", "video", "transcripts", "call records"]
+}

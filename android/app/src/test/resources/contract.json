@@ -1,0 +1,182 @@
+{
+ "line": {
+  "address": "https://archive.example.com",
+  "device": "madeupphone1",
+  "key": "madeupkeyoffortyletters0123456789abcdefg",
+  "text": "AS1.eyJhIjoiaHR0cHM6Ly9hcmNoaXZlLmV4YW1wbGUuY29tIiwiZCI6Im1hZGV1cHBob25lMSIsImsiOiJtYWRldXBrZXlvZmZvcnR5bGV0dGVyczAxMjM0NTY3ODlhYmNkZWZnIiwidCI6ImFuZHJvaWQifQ"
+ },
+ "signatures": [
+  {
+   "key": "madeupkeyoffortyletters0123456789abcdefg",
+   "time": 1772452800,
+   "method": "GET",
+   "path": "/device/v1/settings",
+   "body": "",
+   "signature": "sha256=0b24866547d738ce3219435bf7c18448e68eacce49923178686387e895e53212"
+  },
+  {
+   "key": "madeupkeyoffortyletters0123456789abcdefg",
+   "time": 1772452801,
+   "method": "POST",
+   "path": "/device/v1/items",
+   "body": "eyJpdGVtcyI6W119",
+   "signature": "sha256=865dc39de5cb0b3975ba96cf41f3847f86bdc65a3513ceeabfaadf7939d85ccc"
+  },
+  {
+   "key": "madeupkeyoffortyletters0123456789abcdefg",
+   "time": 1772452802,
+   "method": "POST",
+   "path": "/device/v1/report",
+   "body": "eyJvcyI6Ikdyw7bDn2Ugw4TDlsOcIPCfkYsiLCJuIjoiXHUwMDAwXG4ifQ==",
+   "signature": "sha256=c83558a78aadc1e8ab1cc5f5d395b1219ddf7cb2c04684ce54179b4784081c33"
+  }
+ ],
+ "numbers": {
+  "rule": [
+   "Spaces at both ends are dropped and letters are made small. Two addresses that are equal then are the same, unless both are empty.",
+   "An address with a letter of any alphabet or with an @ is a name or an e-mail address. It is the same only letter for letter.",
+   "Of a number only the digits 0 to 9 count, without the zeros in front.",
+   "A number with fewer than 7 such digits is the same only letter for letter.",
+   "Two numbers with the same digits are the same.",
+   "If the longer number ends with all digits of the shorter one, they are the same: one is written with the code of its country or town, the other without.",
+   "Otherwise both need more than 10 digits and the same last 10. In front of those 10 there must be 7 in one and 8 in the other, or the front of the longer one must be the front of the shorter one with one more digit behind it."
+  ],
+  "pairs": [
+   {
+    "a": "+1 (555) 555-0100",
+    "b": "5555550100",
+    "same": true
+   },
+   {
+    "a": "+15555550100",
+    "b": "1-555-555-0100",
+    "same": true
+   },
+   {
+    "a": "5550100",
+    "b": "555-0100",
+    "same": true
+   },
+   {
+    "a": "5550100",
+    "b": "+15555550100",
+    "same": true
+   },
+   {
+    "a": "555-0100",
+    "b": "555-0101",
+    "same": false
+   },
+   {
+    "a": "+15555550100",
+    "b": "+15555550101",
+    "same": false
+   },
+   {
+    "a": "550100",
+    "b": "+15555550100",
+    "same": false
+   },
+   {
+    "a": "22395",
+    "b": "22395",
+    "same": true
+   },
+   {
+    "a": "22395",
+    "b": "22396",
+    "same": false
+   },
+   {
+    "a": "22395",
+    "b": "122395",
+    "same": false
+   },
+   {
+    "a": "22395",
+    "b": "+15555522395",
+    "same": false
+   },
+   {
+    "a": "Bank",
+    "b": "bank",
+    "same": true
+   },
+   {
+    "a": "Bank 5555550100",
+    "b": "5555550100",
+    "same": false
+   },
+   {
+    "a": "Банк 5555550100",
+    "b": "5555550100",
+    "same": false
+   },
+   {
+    "a": "a@example.com",
+    "b": "A@Example.com ",
+    "same": true
+   },
+   {
+    "a": "a@example.com",
+    "b": "b@example.com",
+    "same": false
+   },
+   {
+    "a": "",
+    "b": "",
+    "same": false
+   },
+   {
+    "a": "+44 5555 550100",
+    "b": "+1 555 555 0100",
+    "same": false
+   },
+   {
+    "a": "05555 550100",
+    "b": "+44 5555 550100",
+    "same": true
+   },
+   {
+    "a": "0044 5555 550100",
+    "b": "+44 5555 550100",
+    "same": true
+   },
+   {
+    "a": "+45 55 55 01 00",
+    "b": "55 55 01 00",
+    "same": true
+   },
+   {
+    "a": "+33 5 55 55 01 00",
+    "b": "05 55 55 01 00",
+    "same": true
+   },
+   {
+    "a": "+39 06 5555 0100",
+    "b": "06 5555 0100",
+    "same": true
+   },
+   {
+    "a": "8 555 555 01 00",
+    "b": "+7 555 555 01 00",
+    "same": true
+   },
+   {
+    "a": "8 555 555 01 00",
+    "b": "+1 555 555 0100",
+    "same": false
+   },
+   {
+    "a": "+52 1 55 5555 0100",
+    "b": "+52 55 5555 0100",
+    "same": true
+   },
+   {
+    "a": "+52 55 5555 0100",
+    "b": "+1 55 5555 0100",
+    "same": false
+   }
+  ]
+ }
+}

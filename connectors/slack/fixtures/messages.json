@@ -1,0 +1,7 @@
+[
+  { "channel": "C1", "type": "message", "user": "U1", "ts": "1772359200.000100", "text": "The plan for <@U2> &amp; all: <https://example.com/plan|here>", "files": [{ "id": "F1", "name": "plan.txt", "mimetype": "text/plain", "mode": "hosted", "is_external": false, "url_private": "https://files.slack.com/files-pri/T1-F1/plan.txt", "url_private_download": "https://files.slack.com/files-pri/T1-F1/download/plan.txt" }, { "id": "F2", "name": "budget", "mode": "external", "is_external": true, "url_private": "https://docs.example.com/budget" }] },
+  { "channel": "C1", "type": "message", "user": "U2", "ts": "1772359260.000200", "thread_ts": "1772359200.000100", "text": "Thank you!" },
+  { "channel": "C1", "type": "message", "subtype": "bot_message", "bot_id": "B1", "username": "Calendar", "ts": "1767225600.000300", "text": "", "attachments": [{ "title": "Meeting", "text": "at 10" }] },
+  { "channel": "C1", "type": "message", "user": "U1", "ts": "1735689600.000400", "text": "Hello" },
+  { "channel": "D1", "type": "message", "user": "U2", "ts": "1770000000.000500", "text": "Lunch?" }
+]

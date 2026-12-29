@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<verbacdr state="1">
+  <id>4a9d5ec0-7a40-11e4-8271-00000000000a</id>
+  <modality_id>voice</modality_id>
+  <native_id>d53f17c6a3b86ba0b7c134b1|1|-1</native_id>
+  <native_call_id>d53f17c6a3b86ba0b7c134b1</native_call_id>
+  <location>SAMPLE-RECORDER</location>
+  <source_caller_id>+15555550100</source_caller_id>
+  <source_name>Pat Example</source_name>
+  <destination_caller_id>+15555550101</destination_caller_id>
+  <destination_name>Kim Muster</destination_name>
+  <recorded_cid>+15555550100</recorded_cid>
+  <start_time>2026.03.02 15:33:38.371</start_time>
+  <end_time>2026.03.02 15:34:49.487</end_time>
+  <audio_codec_id>95</audio_codec_id>
+  <direction_id>2</direction_id>
+  <cause_id>2</cause_id>
+  <recorded_party>0</recorded_party>
+  <conference>false</conference>
+  <voice_mail>false</voice_mail>
+</verbacdr>

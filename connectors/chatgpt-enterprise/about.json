@@ -1,0 +1,21 @@
+{
+  "id": "chatgpt-enterprise",
+  "service": "ChatGPT Enterprise and Edu",
+  "group": "notes",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "What people in the workspace ask ChatGPT and what it answers, with the name of the chat, the model and the tools it used. Temporary and locked chats too.",
+  "misses": "Everything older than 30 days before the first copy, because OpenAI keeps these logs only so long. Uploaded files and made pictures, deletions, and what workspace agents, connected apps and Codex did: OpenAI keeps logs of their own for these, which this archive doesn't read yet. A line of a log that can't be read is kept as it is, as an item of its own.",
+  "needs": "ChatGPT Enterprise, Edu or Healthcare, and an owner of the workspace to make the key",
+  "official": [
+    { "label": "OpenAI Compliance Platform for Enterprise and Edu customers", "url": "https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers" },
+    { "label": "Compliance Logs Platform quickstart", "url": "https://developers.openai.com/cookbook/examples/chatgpt/compliance_api/logs_platform" },
+    { "label": "Managing Admin keys in Admin Console", "url": "https://help.openai.com/en/articles/20001407-managing-admin-keys-in-admin-console" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-27",
+  "limits": "OpenAI's description of the single records didn't open for us, so their layout comes from a published example.",
+  "tested": "made-up data",
+  "search": ["openai", "chat gpt", "gpt", "ai", "compliance api"]
+}

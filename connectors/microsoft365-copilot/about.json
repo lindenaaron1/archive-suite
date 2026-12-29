@@ -1,0 +1,16 @@
+{
+  "id": "microsoft365-copilot",
+  "service": "Microsoft 365 Copilot",
+  "group": "notes",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "The questions people ask Copilot in Teams, Word, Outlook and Copilot Chat, its answers, and the names of the sources it used.",
+  "misses": "Conversations with agents made in Copilot Studio, what people ask with a private Microsoft account, AI programs that don't write to Microsoft's history, and the content of the files Copilot looked at.",
+  "needs": "An administrator, and for most kinds of Copilot a Microsoft 365 Copilot licence for each person",
+  "official": [{ "label": "aiInteractionHistory: getAllEnterpriseInteractions", "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/interaction-export/aiinteractionhistory-getallenterpriseinteractions" }],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["copilot chat", "bizchat", "ai", "office 365"]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "website",
+  "service": "Website or public page",
+  "group": "web",
+  "way": "Automatic picture of a public page",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "A full-length picture, a PDF, the words, the page as it was sent, and a WARC file of each public page. A new copy is made only when the words or pictures changed.",
+  "misses": "Pages behind a sign-in, pages that neither another page nor the sitemap of the site names, what opens only after a click, and a change of the layout alone.",
+  "needs": "A page that everybody can open without a sign-in",
+  "official": [
+    { "label": "RFC 9309: robots.txt", "url": "https://www.rfc-editor.org/rfc/rfc9309.html" },
+    { "label": "The WARC format", "url": "https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/" }
+  ],
+  "sure": "B",
+  "limits": "50 pages of a site unless you choose another number, and up to 200 for each connection. If a site has more, the connection says so. A page longer than 60,000 dots is cut in the picture; its words and the WARC file are complete.",
+  "tested": "made-up data",
+  "search": ["website", "blog", "home page", "public profile", "screenshot", "warc", "web page", "webpage"]
+}

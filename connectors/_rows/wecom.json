@@ -1,0 +1,32 @@
+{
+  "id": "wecom",
+  "service": "WeCom",
+  "group": "chat",
+  "way": "WeCom's chat archive, with a small program on your own server",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["sftp", "s3", "upload"],
+  "readers": ["wecom"],
+  "quietDays": 3,
+  "copies": "Chats of the people you chose in WeCom with others in your company and with their WeChat contacts: words, pictures, voice messages, files, withdrawn messages, and recorded calls.",
+  "misses": "Chats from before you switched on WeCom's chat archive, and everything older than five days when the program first runs. Chats of customers who haven't agreed to it. The names of people, unless you write them into a file.",
+  "needs": "WeCom's chat archive (会话内容存档), an administrator of WeCom, and a server of your own with a fixed internet address",
+  "cost": "WeCom may charge for its chat archive. Its pages for developers name no price, so ask WeCom",
+  "limits": "WeCom gives out only the last five days, so the program has to run every hour. WeCom allows its use only through its own SDK, which you download from WeCom; this program doesn't contain it.",
+  "official": [
+    { "label": "WeCom: get chat content", "url": "https://developer.work.weixin.qq.com/document/path/91774" },
+    { "label": "WeCom: before you start", "url": "https://developer.work.weixin.qq.com/document/path/91361" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["wechat work", "企业微信", "wechat", "tencent", "session archive"],
+  "steps": [
+    { "text": "Make a pair of RSA keys with 2048 bits on your server: openssl genrsa -out key-1.pem 2048, then openssl rsa -in key-1.pem -pubout. Keep key-1.pem safe; nobody can read the chats without it.", "link": { "label": "WeCom: before you start", "url": "https://developer.work.weixin.qq.com/document/path/91361" } },
+    { "text": "In the admin console of WeCom open Management Tools, chat archive. Choose the people, put in the public key and the internet address of your server. Copy the secret and save it in a text file secret.txt on your server.", "link": { "label": "WeCom admin console", "url": "https://work.weixin.qq.com/wework_admin/frame" } },
+    { "text": "On your server install Node.js 22.20 or newer. Download Archive Suite as a ZIP file (Code, Download ZIP), unpack it, open its folder connectors/wecom/computer and run npm ci in it. Download version 4.0 or newer of WeCom's SDK for your system and unpack it beside it.", "link": { "label": "The program for your server", "url": "https://github.com/lindenaaron1/archive-suite/tree/main/connectors/wecom/computer" } },
+    { "text": "Copy wecom.json.example to wecom.json and fill it in. Put secret.txt and key-1.pem beside it. Whoever can read key-1.pem and secret.txt can read all chats, so let only the user who runs the program open them: on Linux with chmod 600, on Windows in the properties of the file under Security. Start node wecom.mjs once and look at what it says. Then let your server start it every hour." },
+    { "text": "The program writes ZIP files into the folder \"out\". Let this connection fetch them from there by SFTP, or let your server copy them into the S3 folder of this connection. The files hold the chats in plain words. On Linux only the user who runs the program can open the folder, so fetch or copy with the same user. On Windows everyone can open it who can open the folder of the program, so allow that folder only to this user. Delete a ZIP file in \"out\" as soon as its chats stand in the archive. The program doesn't need it any more." }
+  ]
+}

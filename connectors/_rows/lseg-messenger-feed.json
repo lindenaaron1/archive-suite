@@ -1,0 +1,29 @@
+{
+  "id": "lseg-messenger-feed",
+  "service": "LSEG Messenger (Refinitiv, Eikon, Workspace)",
+  "group": "chat",
+  "way": "User Message Feed, by files",
+  "order": 2,
+  "mark": "one-click",
+  "type": "feed",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["lseg-messenger"],
+  "copies": "Each message of the people LSEG watches for you, with its time, sender and chat room, also what others write to them, from the moment the feed runs.",
+  "misses": "Everything from before the feed was started, and from the times it stood still. The files sent in a chat: the feed only names them. Who else was in the room. LSEG's own page doesn't say whether changed or deleted messages come too.",
+  "needs": "A service account with the licence for the User Message Feed, an add-on for each person, and a computer of your firm with Java 17 or newer, on which LSEG's program runs all the time. All these accounts have to belong to the same LSEG account (A-Number). Somebody who writes a small Java plugin. It works only for people who use LSEG Messenger over the internet, not over a private line.",
+  "official": [
+    { "label": "LSEG: User Message Feed, technical overview", "url": "https://www.lseg.com/content/dam/data-analytics/en_us/documents/support/workspace/user-message-feed-tech-overview.pdf" },
+    { "label": "LSEG: starting and running the feed", "url": "https://developers.lseg.com/en/api-catalog/lseg-messenger/lseg-messenger" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["refinitiv", "eikon", "reuters", "umf", "user message feed", "lseg"],
+  "steps": [
+    { "text": "Ask your account manager at LSEG for a service account with the licence for the User Message Feed, and for the add-on for each person whose messages you keep. Let LSEG register the service account.", "link": { "label": "LSEG: User Message Feed", "url": "https://www.lseg.com/content/dam/data-analytics/en_us/documents/support/workspace/user-message-feed-tech-overview.pdf" } },
+    { "text": "Download LSEG's program and its example of a plugin from the LSEG Developer Community, and put them on a computer of your firm that is always on. One run of the program watches one person only. So start it once for each person whose messages you keep, each time with the same service account and with that person's address behind DtrackEmail. Your IT has to open the way to LSEG's addresses, and to allow the certificate of the service Ably. LSEG's page names both.", "link": { "label": "LSEG: starting and running the feed", "url": "https://developers.lseg.com/en/api-catalog/lseg-messenger/lseg-messenger" } },
+    { "text": "LSEG's program hands every message to a plugin of yours, as a line of JSON. Ask your IT to let the plugin write these lines unchanged into a file, and to begin a new file every hour. Each run needs files with names of their own, so that two never write into the same one." },
+    { "text": "Let the same computer copy each finished file into the folder of this connection, or onto an SFTP server that this archive can read." },
+    { "text": "LSEG says its upkeep at weekends can stop the feed. Its page also says that the program takes more and more memory. Restart every run on Monday, and look here whether new messages arrive for each person." }
+  ]
+}

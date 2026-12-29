@@ -1,0 +1,22 @@
+{
+  "id": "webex-messages",
+  "service": "Webex",
+  "group": "chat",
+  "way": "Messages",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Every message of the organization's people in spaces, direct chats and meetings, with its files, each change and each deletion, and texts sent with Webex Calling.",
+  "misses": "A file that Webex found harmful or doesn't give out in 14 days of trying is named as missing. What happened more than 90 days ago, unless the organization has the Pro Pack for Control Hub, and messages that other organizations' people wrote in their own spaces.",
+  "needs": "A person with the role Compliance Officer, and a free integration on the Webex developer page",
+  "official": [
+    { "label": "Events and archiving", "url": "https://developer.webex.com/compliance/docs/compliance-events" },
+    { "label": "Compliance officer", "url": "https://developer.webex.com/compliance/docs/compliance-officer" },
+    { "label": "List of events", "url": "https://developer.webex.com/admin/docs/api/v1/events" },
+    { "label": "Integrations", "url": "https://developer.webex.com/admin/docs/integrations" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Files that Webex can't check for viruses, such as locked ones, are copied too: open them with care. Webex allows about 300 requests a minute.",
+  "tested": "made-up data",
+  "search": ["cisco", "webex teams", "spark", "chat", "sms", "text messages"]
+}

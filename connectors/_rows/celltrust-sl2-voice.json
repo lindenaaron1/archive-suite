@@ -1,0 +1,24 @@
+{
+  "id": "celltrust-sl2-voice",
+  "service": "CellTrust SL2",
+  "group": "text",
+  "way": "Recorded calls as files",
+  "order": 2,
+  "mark": "automatic",
+  "type": "recordings",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["recordings"],
+  "copies": "Recorded calls of the SL2 numbers as audio, with caller, called number, start and length, if a CSV, JSON or XML file with the call details lies beside them.",
+  "misses": "Calls that SL2 doesn't record. No reader made for CellTrust's files exists. A recording without call details is kept as a file of its own after a day.",
+  "needs": "CellTrust SL2 in the plan \"Messaging + Voice\", which has \"Voice Archiving\", and CellTrust's support to deliver the files",
+  "official": [{ "label": "CellTrust SL2: what each plan has", "url": "https://www.celltrust.com/connect/sl2-enterprise/" }],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["celltrust", "sl2", "secureline", "call recording", "voice"],
+  "steps": [
+    { "text": "Ask CellTrust's support to deliver the recorded calls with their call details, as files, into the folder below or onto an SFTP server that this archive can read.", "link": { "label": "CellTrust SL2: what each plan has", "url": "https://www.celltrust.com/connect/sl2-enterprise/" } },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start, the length and the name of the audio file. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." },
+    { "text": "Make one call and look here whether it can be played and shows the right numbers." }
+  ]
+}

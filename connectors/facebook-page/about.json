@@ -1,0 +1,25 @@
+{
+  "id": "facebook-page",
+  "service": "Facebook Page and Messenger",
+  "group": "social",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Everything written on your Page: posts with pictures and videos, comments and answers. And the chats of the Page in Messenger, both sides, with files.",
+  "misses": "The words of older chats: Meta gives only the newest 20 messages of each chat, and all new ones from the connection on. If more than 20 new ones come in one chat while the webhook is off, the archive keeps a note for each one whose words are lost. Also chats in the folder Requests in which nobody wrote for 30 days, reactions, and what was deleted before the archive saw it. That a chat message was deleted is told only by the webhook.",
+  "needs": "A Page you manage and a free app of your own. For chats with people who have no role in your app, Meta has to review the app first.",
+  "official": [
+    { "label": "Posts of a Page", "url": "https://developers.facebook.com/docs/graph-api/reference/page/feed/" },
+    { "label": "Comments", "url": "https://developers.facebook.com/docs/graph-api/reference/object/comments" },
+    { "label": "Conversations", "url": "https://developers.facebook.com/docs/graph-api/reference/page/conversations/" },
+    { "label": "Webhooks of a Page", "url": "https://developers.facebook.com/docs/graph-api/webhooks/reference/page/" },
+    { "label": "Webhooks of Messenger", "url": "https://developers.facebook.com/documentation/business-messaging/messenger-platform/webhooks" },
+    { "label": "Long-lived tokens", "url": "https://developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived/" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Meta gives about 600 posts a year. Changed messages, and changes and new comments on posts older than 14 days, come in only by the webhook of steps 4 and 5. Meta switches that webhook off when the archive doesn't answer for an hour; the archive switches it on again at its next look, once an hour.",
+  "tested": "made-up data",
+  "review": true,
+  "search": ["facebook", "messenger", "meta", "fan page"]
+}

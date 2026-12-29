@@ -1,0 +1,26 @@
+{
+  "lines": [
+    { "id": "PN100", "groupId": "GR1", "name": "Front desk", "phoneNumber": "+15555550100", "formattedNumber": "(555) 555-0100", "forward": null, "portRequestId": null, "portingStatus": null, "symbol": null, "createdAt": "2025-01-05T09:00:00.000Z", "updatedAt": "2025-01-05T09:00:00.000Z" },
+    { "id": "PN101", "groupId": "GR2", "name": "Support", "phoneNumber": "+15555550101", "formattedNumber": "(555) 555-0101", "forward": null, "portRequestId": null, "portingStatus": null, "symbol": null, "createdAt": "2025-01-05T09:00:00.000Z", "updatedAt": "2025-01-05T09:00:00.000Z" }
+  ],
+  "users": [
+    { "id": "US1", "email": "pat@example.com", "firstName": "Pat", "lastName": "Example", "pictureUrl": null, "role": "owner", "createdAt": "2025-01-05T09:00:00.000Z", "updatedAt": "2025-01-05T09:00:00.000Z" },
+    { "id": "US2", "email": "sam@example.com", "firstName": null, "lastName": null, "pictureUrl": null, "role": "member", "createdAt": "2025-01-05T09:00:00.000Z", "updatedAt": "2025-01-05T09:00:00.000Z" }
+  ],
+  "messages": [
+    { "id": "AC01", "to": ["+15555550123"], "from": "+15555550100", "text": "Here is the map.", "phoneNumberId": "PN100", "conversationId": "CN1", "direction": "outgoing", "userId": "US1", "status": "delivered", "createdAt": "2026-03-02T11:30:00.000Z", "updatedAt": "2026-03-02T11:30:02.000Z", "media": [{ "url": "https://files.example.com/map.jpg?proof=1", "type": "image/jpeg" }] },
+    { "id": "AC02", "to": ["+15555550100"], "from": "+15555550123", "text": "Thank you!", "phoneNumberId": "PN100", "conversationId": "CN1", "direction": "incoming", "userId": null, "status": "received", "createdAt": "2026-03-01T11:32:00.000Z", "updatedAt": "2026-03-01T11:32:00.000Z", "media": [] },
+    { "id": "AC03", "to": ["+15555550101", "+15555550124"], "from": "+15555550125", "text": "Shall we meet at ten?", "phoneNumberId": "PN101", "conversationId": "CN2", "direction": "incoming", "userId": null, "status": "received", "createdAt": "2025-11-11T08:00:00.000Z", "updatedAt": "2025-11-11T08:00:00.000Z", "media": [] }
+  ],
+  "calls": [
+    { "id": "AC11", "phoneNumberId": "PN100", "actorId": "US1", "direction": "incoming", "status": "completed", "participants": [{ "phoneNumber": "+15555550123", "actorId": null }, { "phoneNumber": "+15555550100", "actorId": "US1" }], "answeredAt": "2026-03-01T15:00:05.000Z", "answeredBy": "US1", "initiatedBy": null, "completedAt": "2026-03-01T15:03:10.000Z", "createdAt": "2026-03-01T15:00:00.000Z", "updatedAt": "2026-03-01T15:03:10.000Z", "callRoute": "phone-number", "duration": 185, "forwardedFrom": null, "forwardedTo": null, "aiHandled": null, "summary": { "status": "completed", "type": "human", "summary": ["Sam asked for the map."], "nextSteps": ["Send the map"], "jobs": null, "title": null } },
+    { "id": "AC12", "phoneNumberId": "PN100", "actorId": "US2", "direction": "outgoing", "status": "no-answer", "participants": [{ "phoneNumber": "+15555550100", "actorId": "US2" }, { "phoneNumber": "+15555550126", "actorId": null }], "answeredAt": null, "answeredBy": null, "initiatedBy": "US2", "completedAt": "2026-02-12T10:00:40.000Z", "createdAt": "2026-02-12T10:00:00.000Z", "updatedAt": null, "callRoute": null, "duration": 0, "forwardedFrom": null, "forwardedTo": null, "aiHandled": null, "summary": { "status": "absent", "type": null, "summary": null, "nextSteps": null, "jobs": null, "title": null } },
+    { "id": "AC13", "phoneNumberId": "PN101", "actorId": "US2", "direction": "incoming", "status": "missed", "participants": [{ "phoneNumber": "anonymous", "actorId": null }, { "phoneNumber": "+15555550101", "actorId": "US2" }], "answeredAt": null, "answeredBy": null, "initiatedBy": null, "completedAt": "2025-10-02T10:01:00.000Z", "createdAt": "2025-10-02T10:00:00.000Z", "updatedAt": null, "callRoute": "phone-number", "duration": 0, "forwardedFrom": null, "forwardedTo": null, "aiHandled": null, "summary": { "status": "absent", "type": null, "summary": null, "nextSteps": null, "jobs": null, "title": null }, "voicemail": { "id": "VM1", "status": "completed", "duration": 12, "recordingUrl": "https://files.example.com/vm1.mp3?proof=2", "transcript": "Please call me back." } }
+  ],
+  "recordings": {
+    "AC11": [{ "id": "CR1", "status": "completed", "startTime": "2026-03-01T15:00:05.000Z", "duration": 90, "url": "https://files.example.com/cr1.mp3?proof=3", "type": "audio/mpeg" }, { "id": "CR2", "status": "completed", "startTime": "2026-03-01T15:02:00.000Z", "duration": 60, "url": "https://files.example.com/cr2.mp3?proof=4", "type": "audio/mpeg" }]
+  },
+  "transcripts": {
+    "AC11": [{ "recordingId": "CR1", "status": "completed", "startTime": "2026-03-01T15:00:05.000Z", "createdAt": "2026-03-01T15:10:00.000Z", "duration": 90, "dialogue": [{ "content": "Hello, this is Pat.", "start": 0.5, "end": 2, "identifier": "+15555550100", "actorId": "US1" }, { "content": "Hello.", "start": 2.5, "end": 3, "identifier": "+15555550123", "actorId": null }, { "content": "Where is the map?", "start": 3.1, "end": 4, "identifier": "+15555550123", "actorId": null }] }, { "recordingId": "CR2", "status": "completed", "startTime": "2026-03-01T15:02:00.000Z", "createdAt": "2026-03-01T15:10:00.000Z", "duration": 60, "dialogue": [{ "content": "I will send it.", "start": 1, "end": 2, "identifier": "+15555550100", "actorId": "US1" }] }]
+  }
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<IceChatArchive firm="made-up" date="2026-03-01">
+  <Conversation id="ICE-C-7001" name="Power desk">
+    <Participant><Name>Pat Sample</Name><Email>pat@example.com</Email></Participant>
+    <Participant><Name>Kim Muster</Name><Email>kim@example.net</Email></Participant>
+    <Message>
+      <ImId>im-1</ImId>
+      <SentTime>2026-03-01T14:00:00Z</SentTime>
+      <SenderName>Pat Sample</SenderName>
+      <SenderEmail>pat@example.com</SenderEmail>
+      <RecipientEmail>kim@example.net</RecipientEmail>
+      <Text>Where is March &lt;power&gt;?</Text>
+    </Message>
+    <Message>
+      <ImId>im-1</ImId>
+      <SentTime>2026-03-01T14:00:09Z</SentTime>
+      <SenderName>Kim Muster</SenderName>
+      <SenderEmail>kim@example.net</SenderEmail>
+      <RecipientEmail>pat@example.com</RecipientEmail>
+      <Text>52 at 53</Text>
+    </Message>
+    <Message>
+      <ImId>im-1</ImId>
+      <SentTime>2026-03-01T14:00:09Z</SentTime>
+      <SenderName>Kim Muster</SenderName>
+      <SenderEmail>kim@example.net</SenderEmail>
+      <RecipientEmail>pat@example.com</RecipientEmail>
+      <Text>52 at 53</Text>
+    </Message>
+  </Conversation>
+  <Conversation id="ICE-C-7002" name="Lunch">
+    <Message>
+      <ImId>im-9</ImId>
+      <SentTime>2026-03-01T17:30:00Z</SentTime>
+      <SenderName>Lee Example</SenderName>
+      <SenderEmail>lee@example.org</SenderEmail>
+      <RecipientEmail>pat@example.com</RecipientEmail>
+      <RecipientEmail>kim@example.net</RecipientEmail>
+      <Text>Noon?</Text>
+    </Message>
+  </Conversation>
+</IceChatArchive>

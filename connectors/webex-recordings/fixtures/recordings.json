@@ -1,0 +1,13 @@
+{
+  "meetings": [
+    { "id": "rec-1", "meetingId": "meet_I_1", "topic": "Garden plans", "createTime": "2026-03-01T17:43:24Z", "timeRecorded": "2026-03-01T17:40:20Z", "hostDisplayName": "Pat Example", "hostEmail": "pat@example.com", "siteUrl": "example.webex.com", "format": "MP4", "serviceType": "MeetingCenter", "durationSeconds": 4472, "sizeBytes": 1000, "status": "available" },
+    { "id": "rec-2", "meetingId": "meet_I_2", "topic": "Old talk", "createTime": "2025-12-20T17:43:24Z", "timeRecorded": "2025-12-20T17:40:20Z", "hostDisplayName": "Kim Example", "hostEmail": "kim@example.com", "siteUrl": "example.webex.com", "format": "ARF", "serviceType": "MeetingCenter", "durationSeconds": 60, "sizeBytes": 2000, "status": "available" },
+    { "id": "rec-3", "meetingId": "meet_I_3", "topic": "Thrown away", "createTime": "2026-02-20T17:43:24Z", "timeRecorded": "2026-02-20T17:40:20Z", "hostDisplayName": "Kim Example", "hostEmail": "kim@example.com", "siteUrl": "example.webex.com", "format": "MP4", "serviceType": "MeetingCenter", "durationSeconds": 60, "sizeBytes": 3000, "status": "purged" }
+  ],
+  "calls": [
+    { "id": "crec-1", "topic": "Call with +15555550100", "createTime": "2026-02-25T10:00:00Z", "timeRecorded": "2026-02-25T09:50:00Z", "format": "MP3", "serviceType": "calling", "durationSeconds": 300, "sizeBytes": 500, "status": "available", "ownerEmail": "pat@example.com", "ownerType": "user", "serviceData": { "callSessionId": "session-1" } }
+  ],
+  "records": [
+    { "id": "ev-1", "resource": "call_records", "type": "created", "actorId": "p-1", "orgId": "org-1", "created": "2026-02-25T10:01:00.000Z", "data": { "id": "cdr-1", "corelationId": "fdda8613", "callType": "SIP_ENTERPRISE", "callDirection": "ORIGINATING", "isCallAnswered": "true", "callDurationSeconds": "192", "callStartTime": "2026-02-25T09:50:00.976Z", "callingNumber": "+15555550111", "calledNumber": "+15555550100" } }
+  ]
+}

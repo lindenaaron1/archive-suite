@@ -1,0 +1,31 @@
+{
+ "userId": "8:live:pat",
+ "exportDate": "2026-03-01T12:00",
+ "conversations": [
+  {
+   "id": "8:live:.cid.kim",
+   "displayName": "Kim Example",
+   "version": 1,
+   "properties": { "conversationblocked": false },
+   "threadProperties": null,
+   "MessageList": [
+    { "id": "1770995100000", "displayName": null, "originalarrivaltime": "2026-02-13T15:05:00.123Z", "messagetype": "RichText", "version": 1770995100000, "content": "Caf\u00e9 at 10 &amp; then &lt;home&gt;? <ss type=\"smile\">:)</ss>", "conversationid": "8:live:.cid.kim", "from": "8:live:.cid.kim", "properties": null, "amsreferences": null },
+    { "id": "1770995160000", "displayName": null, "originalarrivaltime": "2026-02-13T15:06:00Z", "messagetype": "RichText", "version": 1770995220000, "content": "Edited previous message: At 11<e_m a=\"live:pat\" ts_ms=\"1770995160000\" ts=\"1770995160\" t=\"61\"></e_m>", "conversationid": "8:live:.cid.kim", "from": "8:live:pat", "properties": { "edittime": "1770995220000" }, "amsreferences": null },
+    { "id": "1770995280000", "displayName": null, "originalarrivaltime": "2026-02-13T15:08:00Z", "messagetype": "RichText/UriObject", "version": 1, "content": "<URIObject type=\"Picture.1\" uri=\"https://api.asm.example.com/v1/objects/0-weu-d1-0a1b2c\" url_thumbnail=\"https://api.asm.example.com/v1/objects/0-weu-d1-0a1b2c/views/imgt1\">To view this shared photo, go to: <a href=\"https://login.example.com/?pic=0-weu-d1-0a1b2c\">link</a><OriginalName v=\"rose.jpg\"/><meta type=\"photo\" originalName=\"rose.jpg\"/></URIObject>", "conversationid": "8:live:.cid.kim", "from": "8:live:.cid.kim", "properties": null, "amsreferences": ["0-weu-d1-0a1b2c"] },
+    { "id": "1770995340000", "displayName": null, "originalarrivaltime": "2026-02-13T15:09:00Z", "messagetype": "RichText/Media_GenericFile", "version": 1, "content": "<URIObject type=\"File.1\" uri=\"https://api.asm.example.com/v1/objects/0-weu-d1-ffffff\"><Title>Title: plan.pdf</Title><OriginalName v=\"plan.pdf\"></OriginalName><FileSize v=\"10\"></FileSize></URIObject>", "conversationid": "8:live:.cid.kim", "from": "8:live:pat", "properties": null, "amsreferences": null },
+    { "id": "1770995400000", "displayName": null, "originalarrivaltime": "2026-02-13T15:10:00Z", "messagetype": "Event/Call", "version": 1, "content": "<partlist type=\"ended\" alt=\"\" callId=\"c1\"><part identity=\"live:pat\"><name>Pat</name><duration>62.4</duration></part><part identity=\"live:.cid.kim\"><name>Kim</name><duration>62.4</duration></part></partlist>", "conversationid": "8:live:.cid.kim", "from": "8:live:pat", "properties": null, "amsreferences": null },
+    { "id": "1770995460000", "displayName": null, "originalarrivaltime": "2026-02-13T15:11:00Z", "messagetype": "RichText", "version": 1, "content": "", "conversationid": "8:live:.cid.kim", "from": "8:live:.cid.kim", "properties": { "deletetime": "1770995500000" }, "amsreferences": null }
+   ]
+  },
+  {
+   "id": "19:garden@thread.skype",
+   "displayName": null,
+   "version": 1,
+   "threadProperties": { "membercount": 2, "members": "[\"8:live:pat\",\"8:live:.cid.kim\"]", "topic": "Garden" },
+   "MessageList": [
+    { "id": "1770998400000", "displayName": null, "originalarrivaltime": "2026-02-13T16:00:00Z", "messagetype": "ThreadActivity/AddMember", "version": 1, "content": "<addmember><eventtime>1770998400000</eventtime><initiator>8:live:pat</initiator><target>8:live:.cid.kim</target></addmember>", "conversationid": "19:garden@thread.skype", "from": "19:garden@thread.skype", "properties": null, "amsreferences": null },
+    { "id": "1770998460000", "displayName": "Kim Example", "originalarrivaltime": "2026-02-13T16:01:00Z", "messagetype": "RichText", "version": 1, "content": "<quote author=\"live:pat\" authorname=\"Pat\" timestamp=\"1770998400\"><legacyquote>[1770998400] Pat: </legacyquote>Seeds?<legacyquote>\n\n&lt;&lt;&lt; </legacyquote></quote>Yes", "conversationid": "19:garden@thread.skype", "from": "8:live:.cid.kim", "properties": null, "amsreferences": null }
+   ]
+  }
+ ]
+}

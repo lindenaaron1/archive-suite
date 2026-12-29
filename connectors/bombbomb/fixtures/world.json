@@ -1,0 +1,90 @@
+{
+ "videos": [
+  {
+   "id": "vid-1",
+   "userId": "user-1",
+   "status": "complete",
+   "name": "Hello Kim",
+   "description": "A greeting",
+   "thumbUrl": "https://img.example.com/vid-1.jpg",
+   "videoUrls": [
+    "https://files.example.com/vid-1/list.m3u8",
+    "https://files.example.com/vid-1/film.mp4?sig=made-up"
+   ],
+   "shortUrl": "https://bbemail.example.com/vid-1",
+   "height": 720,
+   "width": 1280,
+   "uploadDate": "2026-02-27 09:00:00",
+   "plays": 3,
+   "words": "Hello Kim, this is Pat."
+  },
+  {
+   "id": "vid-2",
+   "userId": "user-1",
+   "status": "complete",
+   "name": "Our garden",
+   "description": "",
+   "thumbUrl": "https://img.example.com/vid-2.jpg",
+   "videoUrls": [
+    "https://files.example.com/vid-2/list.m3u8",
+    "https://files.example.com/vid-2/film.mp4?sig=made-up"
+   ],
+   "shortUrl": "https://bbemail.example.com/vid-2",
+   "height": 720,
+   "width": 1280,
+   "uploadDate": "2025-06-01 09:00:00",
+   "plays": 3
+  },
+  {
+   "id": "vid-3",
+   "userId": "user-1",
+   "status": "complete",
+   "name": "Old tour",
+   "description": "",
+   "thumbUrl": "https://img.example.com/vid-3.jpg",
+   "videoUrls": [
+    "https://files.example.com/vid-3/list.m3u8",
+    "https://files.example.com/vid-3/film.mp4?sig=made-up"
+   ],
+   "shortUrl": "https://bbemail.example.com/vid-3",
+   "height": 720,
+   "width": 1280,
+   "uploadDate": "2019-06-01 09:00:00",
+   "plays": 3
+  }
+ ],
+ "emails": [
+  {
+   "id": "mail-1",
+   "name": "Spring offer",
+   "subject": "Your garden in spring",
+   "createdDate": "2026-02-01 09:00:00",
+   "opens": 12
+  },
+  {
+   "id": "mail-2",
+   "name": "Thank you",
+   "subject": "Thank you",
+   "createdDate": "2025-02-01 09:00:00",
+   "opens": 1
+  }
+ ],
+ "templates": [
+  {
+   "id": "tpl-1",
+   "title": "Spring",
+   "isDefault": false,
+   "quickSendReady": true,
+   "thumbUrl": "https://img.example.com/tpl-1.jpg",
+   "html": "<html><body><h1>Spring</h1><p>We plant for you.</p></body></html>"
+  },
+  {
+   "id": "tpl-2",
+   "title": "Thank you",
+   "isDefault": true,
+   "quickSendReady": false,
+   "thumbUrl": "https://img.example.com/tpl-2.jpg",
+   "html": "<p>Thank you for your visit.</p>"
+  }
+ ]
+}

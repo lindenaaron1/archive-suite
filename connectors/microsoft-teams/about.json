@@ -1,0 +1,23 @@
+{
+  "id": "microsoft-teams",
+  "service": "Microsoft Teams chats and channels",
+  "group": "chat",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Messages of one-to-one, group and meeting chats of the people you choose, and of all public, private and shared channels, with edits, reactions, deletions, pictures and files.",
+  "misses": "Messages deleted more than 21 days before the first copy, and several edits made between two looks (unless a retention policy keeps them and you switch earlier versions on). Messages of a bot that only one person in the chat can see. Who is in a chat is written down as it is at the time of the copy.",
+  "needs": "An administrator and a Microsoft Teams licence for each person whose messages are copied. It works with Microsoft's ordinary cloud, not with its US Government clouds",
+  "cost": "Microsoft names no price for these interfaces any more, only the Teams licence.",
+  "official": [
+    { "label": "Export content with the Teams export APIs", "url": "https://learn.microsoft.com/en-us/microsoftteams/export-teams-content" },
+    { "label": "Chats: getAllMessages", "url": "https://learn.microsoft.com/en-us/graph/api/chats-getallmessages?view=graph-rest-1.0" },
+    { "label": "Channels: getAllMessages", "url": "https://learn.microsoft.com/en-us/graph/api/channel-getallmessages?view=graph-rest-1.0" },
+    { "label": "Channels: getAllRetainedMessages", "url": "https://learn.microsoft.com/en-us/graph/api/channel-getallretainedmessages?view=graph-rest-1.0" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Microsoft keeps the messages of deleted people and teams for 30 days; they are copied as long as they are there. The names of the channels of a deleted team are no longer known.",
+  "tested": "made-up data",
+  "search": ["microsoft 365", "office 365", "teams chat", "teams channel"]
+}

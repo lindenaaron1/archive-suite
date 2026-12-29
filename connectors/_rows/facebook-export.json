@@ -1,0 +1,31 @@
+{
+  "id": "facebook-export",
+  "service": "Facebook Page and Messenger",
+  "group": "social",
+  "way": "Meta's export file",
+  "order": 2,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "readers": ["meta-export"],
+  "quietDays": 0,
+  "copies": "Posts, comments and stories of your profile with pictures and videos, and the chats of Messenger that aren't end-to-end encrypted, since they began, also those with people who have no part in your app.",
+  "misses": "Everything after the export. Chats with end-to-end encryption, unless you add their own export (see the steps).",
+  "needs": "Your own profile at Facebook. For a Page, switch to the Page first.",
+  "official": [
+    { "label": "Export your Facebook information", "url": "https://www.facebook.com/help/212802592074644" },
+    { "label": "Export your Messenger data", "url": "https://www.facebook.com/help/messenger-app/713635396288741" }
+  ],
+  "sure": "B",
+  "limits": "Meta keeps a finished export for 4 days. It doesn't describe the layout of its files, so the original files are always kept too. A message whose picture is in a ZIP file you didn't put in only names it; it gets the picture when you put in all of them together. If you enter an account by Upload, enter the same one for all of them. If more than one person brings such exports, use one connection for each, or by Upload one account name for each. The posts have no numbers, so the posts of two people would be mixed. Two posts of the same second that lie in two ZIP files can stand in the archive as two versions of one post.",
+  "tested": "made-up data",
+  "review": true,
+  "search": ["facebook", "messenger", "download your information", "accounts center", "zip"],
+  "steps": [
+    { "text": "On Facebook open Settings & privacy, Settings, Meta Account (or Accounts Center), Your information and permissions, Export your information. Press Create export and choose the profile.", "link": { "label": "How Meta describes it", "url": "https://www.facebook.com/help/212802592074644" } },
+    { "text": "Choose Export to device. Pick Messages, Posts and Comments, the date range All time, the format JSON and the media quality High. Press Start export." },
+    { "text": "Meta writes an e-mail when it is ready. Download the ZIP files within 4 days and put all of them into the archive together." },
+    { "text": "Chats with end-to-end encryption are not in these files. For these open facebook.com on a computer, then Messenger, Options, Chat history, Last backup, Download chat backup. The names of the buttons can differ. Put that file into the archive too.", "link": { "label": "Download your encrypted chats", "url": "https://www.facebook.com/help/messenger-app/677912386869109" } },
+    { "text": "Repeat this now and then, for example every three months. What is in the archive already isn't stored twice. Meta can also send the export to Google Drive by itself (Export to external service); the archive doesn't take it apart there, so download the ZIP files from Drive and upload them here." }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "us-cellular",
+  "service": "US Cellular texts",
+  "group": "text",
+  "way": "Archiving by the carrier",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "Business lines at US Cellular",
+  "official": [{ "label": "T-Mobile for business, where the pages of US Cellular lead now", "url": "https://www.t-mobile.com/business" }],
+  "sure": "B",
+  "tested": "made-up data",
+  "search": ["uscellular", "u.s. cellular", "carrier", "sms", "mms", "text messages", "mobile"],
+  "reason": "No description of a way to fetch texts was found. The business pages of US Cellular now lead to T-Mobile.",
+  "instead": "Take the texts from the phone itself: \"iPhone: iMessage and texts\" or \"Android phone: SMS and MMS\". The carrier doesn't matter there. Or ask whether your lines can get T-Mobile's Mystic Message Archival, which has a row of its own here."
+}

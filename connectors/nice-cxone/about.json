@@ -1,0 +1,24 @@
+{
+  "id": "nice-cxone",
+  "service": "NICE CXone",
+  "group": "voice",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "All finished contacts of the contact center with their details and notes, recordings of voice and screen, and the words of chats and emails of the older channels (legacy chat and email).",
+  "misses": "The words of Digital Experience: its chat, email and SMS, WhatsApp and social media. Each such contact is kept with its details and says that its words are missing. NICE gives them out through another interface, the Digital Engagement API, which this connection doesn't use: NICE's page doesn't say how its lists are read to the end. Files attached to emails, recordings from before December 13, 2018 or in long-term storage, transcripts of calls, and deletions.",
+  "needs": "Administrator of CXone, an application registered with NICE, and the Media Playback API in your contract with NICE (for recordings, chats and emails)",
+  "cost": "NICE charges for the Media Playback API. Without it in the contract, NICE can bill its use afterwards. Ask your contact at NICE before you connect.",
+  "limits": "NICE allows 150 questions for recordings in five minutes, so the first copy of many recordings takes a while. NICE ends the older email, chat and SMS on December 31, 2027. After your move to Digital Experience their words are no longer copied here. Look in CXone at the rules of Life Cycle Management: recordings that are deleted or moved to long-term storage before the first copy don't come. The sovereign clouds of the UK and the EU can be chosen, but nobody has tried them yet. This is for CXone in the cloud. For older NICE systems in your own house, export the recordings and use \"Any phone system: recordings\".",
+  "official": [
+    { "label": "Getting started", "url": "https://developer.nicecxone.com/documentation/getting-started" },
+    { "label": "Media Playback API", "url": "https://developer.nicecxone.com/api/media-playback" },
+    { "label": "Reporting API", "url": "https://developer.nicecxone.com/api/reporting" },
+    { "label": "Rights for recordings", "url": "https://help.nicecxone.com/content/recording/mediaplaybacksapis.htm" },
+    { "label": "When the older channels end", "url": "https://help.nicecxone.com/content/releasenotes/lifecyclestatus.htm" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["incontact", "contact center", "call recording", "calls"]
+}

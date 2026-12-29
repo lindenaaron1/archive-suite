@@ -1,0 +1,25 @@
+{
+  "id": "gmail-journal",
+  "service": "Gmail (Google Workspace)",
+  "group": "email",
+  "way": "Third-party archiving: copy by e-mail",
+  "order": 2,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email"],
+  "readers": ["mail"],
+  "copies": "Every e-mail from the moment it is sent or received, with attachments, also when somebody deletes it at once.",
+  "misses": "E-mails from before the copy was switched on, later deletions and labels, and e-mails that Gmail refuses or keeps in quarantine.",
+  "needs": "Google Workspace Frontline Plus, Enterprise Standard, Enterprise Plus or Education Plus, an administrator, and a mail domain of your own for the archive's address",
+  "official": [{ "label": "Integrate Gmail with a third-party archiving solution", "url": "https://knowledge.workspace.google.com/admin/gmail/advanced/integrate-gmail-with-a-3rd-party-archiving-solution" }],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Google tries for 8 days when the archive can't be reached.",
+  "tested": "made-up data",
+  "search": ["journaling", "google workspace", "third-party email archiving"],
+  "steps": [
+    { "text": "Set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "In the Google Admin console open Apps, Google Workspace, Gmail, Routing, and scroll to \"Third-party email archiving\".", "link": { "label": "Google Admin console", "url": "https://admin.google.com" } },
+    { "text": "Enter the address below, press Add Setting, and then Save." }
+  ]
+}

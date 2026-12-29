@@ -1,0 +1,247 @@
+{
+ "email": [
+  {
+   "@odata.etag": "W/\"1\"",
+   "activityid": "00000001-aaaa-4bbb-8ccc-dddddddddddd",
+   "activitytypecode": "email",
+   "createdon": "2026-02-28T09:00:00Z",
+   "modifiedon": "2026-02-28T09:00:00Z",
+   "senton": "2026-02-28T09:00:00Z",
+   "directioncode": true,
+   "statecode": 1,
+   "statuscode": 3,
+   "statuscode@OData.Community.Display.V1.FormattedValue": "Sent",
+   "opencount": 0,
+   "_regardingobjectid_value": "bbbbbbbb-0000-4000-8000-000000000001",
+   "_regardingobjectid_value@OData.Community.Display.V1.FormattedValue": "Garden project",
+   "email_activity_parties": [
+    {
+     "participationtypemask": 1,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000001",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Pat Example",
+     "addressused": "pat@example.com",
+     "unresolvedpartyname": null
+    },
+    {
+     "participationtypemask": 2,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000002",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Kim Example",
+     "addressused": "kim@example.com",
+     "unresolvedpartyname": null
+    }
+   ],
+   "email_activity_mime_attachment": [],
+   "subject": "Seeds",
+   "description": "<html><body><p>The seeds are here.</p></body></html>"
+  },
+  {
+   "@odata.etag": "W/\"2\"",
+   "activityid": "00000002-aaaa-4bbb-8ccc-dddddddddddd",
+   "activitytypecode": "email",
+   "createdon": "2026-02-27T09:00:00Z",
+   "modifiedon": "2026-02-27T09:00:00Z",
+   "senton": "2026-02-27T09:00:00Z",
+   "directioncode": false,
+   "statecode": 1,
+   "statuscode": 4,
+   "statuscode@OData.Community.Display.V1.FormattedValue": "Received",
+   "opencount": 0,
+   "_regardingobjectid_value": "bbbbbbbb-0000-4000-8000-000000000001",
+   "_regardingobjectid_value@OData.Community.Display.V1.FormattedValue": "Garden project",
+   "email_activity_parties": [
+    {
+     "participationtypemask": 1,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000002",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Kim Example",
+     "addressused": "kim@example.com",
+     "unresolvedpartyname": null
+    },
+    {
+     "participationtypemask": 2,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000001",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Pat Example",
+     "addressused": "pat@example.com",
+     "unresolvedpartyname": null
+    },
+    {
+     "participationtypemask": 3,
+     "_partyid_value": null,
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": null,
+     "addressused": "lee@example.com",
+     "unresolvedpartyname": null
+    }
+   ],
+   "email_activity_mime_attachment": [
+    {
+     "activitymimeattachmentid": "cccccccc-0000-4000-8000-000000000001",
+     "filename": "plan.txt",
+     "mimetype": "text/plain",
+     "filesize": 26
+    }
+   ],
+   "subject": "Plan",
+   "description": "The plan is attached."
+  },
+  {
+   "@odata.etag": "W/\"3\"",
+   "activityid": "00000003-aaaa-4bbb-8ccc-dddddddddddd",
+   "activitytypecode": "email",
+   "createdon": "2026-02-26T09:00:00Z",
+   "modifiedon": "2026-02-26T09:00:00Z",
+   "senton": null,
+   "directioncode": true,
+   "statecode": 0,
+   "statuscode": 1,
+   "statuscode@OData.Community.Display.V1.FormattedValue": "Sent",
+   "opencount": 0,
+   "_regardingobjectid_value": "bbbbbbbb-0000-4000-8000-000000000001",
+   "_regardingobjectid_value@OData.Community.Display.V1.FormattedValue": "Garden project",
+   "email_activity_parties": [
+    {
+     "participationtypemask": 1,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000001",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Pat Example",
+     "addressused": "pat@example.com",
+     "unresolvedpartyname": null
+    },
+    {
+     "participationtypemask": 2,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000002",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Kim Example",
+     "addressused": "kim@example.com",
+     "unresolvedpartyname": null
+    }
+   ],
+   "email_activity_mime_attachment": [],
+   "subject": "Not sent yet",
+   "description": "Hello"
+  },
+  {
+   "@odata.etag": "W/\"4\"",
+   "activityid": "00000004-aaaa-4bbb-8ccc-dddddddddddd",
+   "activitytypecode": "email",
+   "createdon": "2025-06-01T09:00:00Z",
+   "modifiedon": "2025-06-01T09:00:00Z",
+   "senton": "2025-06-01T09:00:00Z",
+   "directioncode": true,
+   "statecode": 1,
+   "statuscode": 3,
+   "statuscode@OData.Community.Display.V1.FormattedValue": "Sent",
+   "opencount": 0,
+   "_regardingobjectid_value": "bbbbbbbb-0000-4000-8000-000000000001",
+   "_regardingobjectid_value@OData.Community.Display.V1.FormattedValue": "Garden project",
+   "email_activity_parties": [
+    {
+     "participationtypemask": 1,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000001",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Pat Example",
+     "addressused": "pat@example.com",
+     "unresolvedpartyname": null
+    },
+    {
+     "participationtypemask": 2,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000002",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Kim Example",
+     "addressused": "kim@example.com",
+     "unresolvedpartyname": null
+    }
+   ],
+   "email_activity_mime_attachment": [],
+   "subject": "Old one",
+   "description": "An old message."
+  }
+ ],
+ "phonecall": [
+  {
+   "activityid": "00000005-aaaa-4bbb-8ccc-dddddddddddd",
+   "activitytypecode": "phonecall",
+   "createdon": "2026-02-28T10:00:00Z",
+   "modifiedon": "2026-02-28T10:00:00Z",
+   "actualend": "2026-02-28T09:55:00Z",
+   "actualdurationminutes": 12,
+   "directioncode": false,
+   "phonenumber": "+15555550123",
+   "subject": "Call about the fence",
+   "description": "Kim wants a new fence.",
+   "statecode": 1,
+   "statuscode": 4,
+   "phonecall_activity_parties": [
+    {
+     "participationtypemask": 1,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000002",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Kim Example",
+     "addressused": "kim@example.com",
+     "unresolvedpartyname": null
+    },
+    {
+     "participationtypemask": 2,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000001",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Pat Example",
+     "addressused": "pat@example.com",
+     "unresolvedpartyname": null
+    }
+   ]
+  }
+ ],
+ "annotation": [
+  {
+   "annotationid": "00000006-aaaa-4bbb-8ccc-dddddddddddd",
+   "subject": "Photo",
+   "notetext": "<div>The old fence</div>",
+   "filename": "fence.txt",
+   "filesize": 15,
+   "mimetype": "text/plain",
+   "isdocument": true,
+   "createdon": "2026-02-28T11:00:00Z",
+   "modifiedon": "2026-02-28T11:00:00Z",
+   "_objectid_value": "bbbbbbbb-0000-4000-8000-000000000001",
+   "_objectid_value@OData.Community.Display.V1.FormattedValue": "Garden project",
+   "_createdby_value": "aaaaaaaa-0000-4000-8000-000000000001",
+   "_createdby_value@OData.Community.Display.V1.FormattedValue": "Pat Example",
+   "objecttypecode": "account"
+  },
+  {
+   "annotationid": "00000007-aaaa-4bbb-8ccc-dddddddddddd",
+   "subject": null,
+   "notetext": "Water twice a week",
+   "filename": null,
+   "filesize": null,
+   "mimetype": null,
+   "isdocument": false,
+   "createdon": "2024-05-01T11:00:00Z",
+   "modifiedon": "2024-05-01T11:00:00Z",
+   "_objectid_value": null,
+   "_createdby_value": "aaaaaaaa-0000-4000-8000-000000000002",
+   "_createdby_value@OData.Community.Display.V1.FormattedValue": "Kim Example",
+   "objecttypecode": null
+  }
+ ],
+ "letter": [
+  {
+   "activityid": "00000008-aaaa-4bbb-8ccc-dddddddddddd",
+   "activitytypecode": "letter",
+   "createdon": "2026-02-20T11:00:00Z",
+   "modifiedon": "2026-02-20T11:00:00Z",
+   "subject": "Thank you",
+   "description": "Dear Kim",
+   "statecode": 1,
+   "statuscode": 3,
+   "letter_activity_parties": [
+    {
+     "participationtypemask": 1,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000001",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Pat Example",
+     "addressused": "pat@example.com",
+     "unresolvedpartyname": null
+    },
+    {
+     "participationtypemask": 2,
+     "_partyid_value": "aaaaaaaa-0000-4000-8000-000000000002",
+     "_partyid_value@OData.Community.Display.V1.FormattedValue": "Kim Example",
+     "addressused": "kim@example.com",
+     "unresolvedpartyname": null
+    }
+   ]
+  }
+ ]
+}

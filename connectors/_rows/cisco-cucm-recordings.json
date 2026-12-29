@@ -1,0 +1,25 @@
+{
+  "id": "cisco-cucm-recordings",
+  "service": "Cisco Unified Communications Manager",
+  "group": "voice",
+  "way": "Recordings from your recording system",
+  "order": 2,
+  "mark": "automatic",
+  "type": "recordings",
+  "doors": ["sftp", "s3", "upload"],
+  "readers": ["recordings"],
+  "copies": "The audio files your recording system exports, with the call details beside them: caller, called number, start, length.",
+  "misses": "What your recording system doesn't record or doesn't write into its files. Cisco Unified Communications Manager sends the sound of a call to a recording system, but keeps no recordings itself.",
+  "needs": "A recording system for your Cisco phones that can export the audio with a CSV, JSON or XML file",
+  "limits": "Cisco supports release 14 only until April 30, 2027. When you change to release 15, look afterwards whether recordings still arrive.",
+  "official": [{ "label": "Cisco: maintenance guides", "url": "https://www.cisco.com/c/en/us/support/unified-communications/unified-communications-manager-callmanager/products-maintenance-guides-list.html" }],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["cucm", "callmanager", "call recording", "built-in bridge", "mediasense", "cisco phone"],
+  "steps": [
+    { "text": "Look which system records your Cisco phones. If it has an entry of its own in this list, such as Verint Verba or Calabrio ONE, use that one." },
+    { "text": "Otherwise set it to export the audio and the call details (CSV, JSON or XML) once a day or more often, by SFTP or into the folder shown below." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start and the length. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." }
+  ]
+}

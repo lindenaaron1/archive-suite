@@ -1,0 +1,37 @@
+{
+  "id": "cloud9",
+  "service": "Cloud9 (Symphony)",
+  "group": "voice",
+  "way": "Cloud9's Call Data API, with a small program on a computer of your firm",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["cloud9"],
+  "copies": "Every call on trader lines and dial tone lines with who spoke, when and how long, its recording, and the transcript if your firm has Cloud9's transcription.",
+  "misses": "Recordings that your firm keeps on its own recording system instead of at Cloud9. For those use the row \"Any phone system: recordings\". Calls that Cloud9 has already deleted, and deletions. New calls can take some hours, because Cloud9 lists them late.",
+  "needs": "Firm Admin of Cloud9 with the right to make API keys, and a computer of your firm that is always on and has a fixed internet address. Cloud9 has to have version 2.0 of the Call Data API switched on for your firm, and all users need C9 Trader 3.17.0 or newer",
+  "cost": "Ask Cloud9 if the Call Data API is part of your contract",
+  "limits": "Cloud9 answers only to internet addresses on your list. The archive in AWS has no fixed one, so a program on your own computer asks Cloud9. Cloud9 allows about 20 questions a minute, so the first copy of many recordings takes days.",
+  "official": [
+    { "label": "Call Data API", "url": "https://app.swaggerhub.com/apis-docs/C9-Technologies/CallData/2.0.GA" },
+    { "label": "How requests are signed", "url": "https://symphony-1.gitbook.io/cloud9/api-reference-2.0/hmac-generation" },
+    { "label": "Limits", "url": "https://symphony-1.gitbook.io/cloud9/api-reference-2.0/rate-limits" },
+    { "label": "New API key", "url": "https://support.symphony.com/hc/en-us/articles/42265486075156" },
+    { "label": "Changes to security in 2027", "url": "https://symphony-1.gitbook.io/cloud9/api-reference-2.0/security-upgrades" },
+    { "label": "How Cloud9 switches on a new version", "url": "https://symphony-1.gitbook.io/cloud9/api-reference-2.0/upgrades" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["symphony", "trader voice", "turret", "hoot", "c9 trader", "call recording"],
+  "steps": [
+    { "text": "Choose a computer of your firm that is always on. Ask the person who looks after your network for the fixed internet address with which it goes out. Let the computer set its clock by itself: from January 31, 2027 Cloud9 refuses it if the clock is more than five minutes wrong." },
+    { "text": "Sign in to the Cloud9 Admin Portal as a Firm Admin. Open API Keys and press Generate API Key. Choose the API \"Call Data\", the environment for production, the version 2.0 if you are asked for one, and the scope \"Read-Only\". Put the address from step 1 into \"Whitelisted IP(s)\", and your own email address into \"Owner Email(s)\". In the table of permissions tick Read for everything.", "link": { "label": "Cloud9 Admin Portal", "url": "https://c9portal.xhoot.com/c9portal" } },
+    { "text": "Press \"Generate the Key and Secret\". Save the key in a text file key.txt and the secret in secret.txt at once; Cloud9 shows the secret only one time. The key runs out after one year. Cloud9 writes to the owner 90, 30 and 7 days before; then make a new one and put it into the two files.", "link": { "label": "Cloud9: new API key", "url": "https://support.symphony.com/hc/en-us/articles/42265486075156" } },
+    { "text": "On the computer install Node.js 22.20 or newer. Download Archive Suite as a ZIP file (Code, Download ZIP), unpack it, and open its folder connectors/cloud9/computer. Copy cloud9.json.example to cloud9.json, and fill in the region of your users (US, DE, SG or AU). Put key.txt and secret.txt beside it.", "link": { "label": "The program for your computer", "url": "https://github.com/lindenaaron1/archive-suite/tree/main/connectors/cloud9/computer" } },
+    { "text": "Whoever can read key.txt and secret.txt can fetch all calls, so let only the user who runs the program open them: on Linux with chmod 600, on Windows in the properties of the file under Security." },
+    { "text": "Start node cloud9.mjs once and look at what it says. The first run copies all older calls and can take days; let it work. If it stops, the next start goes on where it was. Then let the computer start it every hour. For users in a second region make a folder with a key.txt, a secret.txt and a cloud9.json of its own, and let the computer also start node cloud9.mjs with the way to that file, for example node cloud9.mjs C:/cloud9-de/cloud9.json. The ZIP files then lie in the folder \"out\" beside that file. Leave the program itself where it is: it needs other files of the unpacked folder." },
+    { "text": "The program writes ZIP files into the folder \"out\". Let the computer copy them into the S3 folder of this connection, or let this connection fetch them by SFTP. The files hold the calls openly. On Linux only the user who runs the program can open the folder. On Windows everyone can open it who can open the folder of the program, so allow that folder only to this user. Delete a ZIP file in \"out\" as soon as its calls stand in the archive. The program doesn't need it any more." }
+  ]
+}

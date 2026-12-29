@@ -1,0 +1,36 @@
+{
+  "id": "ice-chat",
+  "service": "ICE Chat",
+  "group": "chat",
+  "way": "Its daily files, through a computer of your firm",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["ice-chat", "csv", "json", "mail"],
+  "quietDays": 5,
+  "copies": "The daily files that ICE makes of your firm's chats, whole, exactly as they come. Each message in them with its time, sender, recipients and chat also becomes an entry of its own.",
+  "misses": "Everything from before ICE switched the files on. ICE doesn't publish what its files look like inside. This archive finds the messages by the names of their fields. If it doesn't, the files wait until you have said on this page which field is what.",
+  "needs": "A contract with ICE for its data services, and ICE has to switch the daily files on. A computer of your firm that is always on and has a fixed internet address: ICE lets only such an address in.",
+  "cost": "ICE charges a fee for it.",
+  "limits": "ICE makes the files once every 24 hours. If nothing new comes for 5 days, this archive warns you. It doesn't notice a single missing day in the middle of a week.",
+  "official": [
+    { "label": "ICE Chat and ICE Voice: what ICE says about archives", "url": "https://www.ice.com/publicdocs/ICE_Voice_and_ICE_Chat.pdf" },
+    { "label": "Setting up the delivery, step by step (Microsoft)", "url": "https://learn.microsoft.com/en-us/purview/archive-icechat-data" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["ice", "ice instant messaging", "yellowjacket", "yj", "ice connect", "intercontinental exchange"],
+  "steps": [
+    { "text": "Make two pairs of keys, each with a private and a public part: an SSH key for the sign-in, and a PGP key that locks the files. Leave the passphrase of the SSH key empty, so that the program can sign in by itself. The free program GnuPG makes the PGP key, and ssh-keygen, which is part of Windows and macOS, makes the SSH key.", "link": { "label": "GnuPG", "url": "https://gnupg.org" } },
+    { "text": "Ask ICE to set up the daily delivery of your firm's chats. It takes a contract with ICE, the ICE Data Services Agreement. Give ICE both public keys and the fixed internet address of the computer that will fetch the files. Ask for a sign-in with the SSH key: the programs below can't use a password. ICE tells you your firm code and the address of its server, for example sftp.theice.com.", "link": { "label": "What to arrange with ICE", "url": "https://learn.microsoft.com/en-us/purview/archive-icechat-data" } },
+    { "text": "An archive in AWS has no fixed internet address, so ICE would not let it in. Let the computer of your firm fetch the files and copy them, still locked, into the folder of this connection. Two ready programs do it, fetch.ps1 for Windows and fetch.sh for macOS and Linux. They take only what is new. To save one, open it on the linked page and press the button \"Download raw file\". Save fetch.settings.example.txt in the same way. Choose \"Files in a folder of my AWS account\" here.", "link": { "label": "The two programs and their settings", "url": "https://github.com/lindenaaron1/archive-suite/tree/main/connectors/bloomberg" } },
+    { "text": "Install the AWS CLI on the same computer. It is a free program of Amazon that copies files into your AWS account. The programs above use it.", "link": { "label": "Amazon: installing the AWS CLI", "url": "https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html" } },
+    { "text": "Make an access key that can do nothing but write into this one folder. In AWS open IAM, Users, Create user, and give it no rights at first. Under Permissions add an inline policy: copy the ready one, and put in the name of the bucket and the number of this connection. Both stand in the folder below: s3://bucket/intake/number/. Then make an access key for this user, and enter it on the computer with \"aws configure --profile archive-feed\".", "link": { "label": "The ready policy", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/connectors/bloomberg/folder-only.policy.json" } },
+    { "text": "On the computer put the program and a copy of fetch.settings.example.txt, named fetch.settings.txt, into a new folder inside your own one. In Windows that is %USERPROFILE%\\Feeds. Put the private SSH key there too: in a folder that other users can open, the sign-in refuses the key. Fill in the settings: behind server the address ICE named, in place of Bloomberg's, and behind user your firm code. Start the program once by hand. Then let it run every three hours. The line for the Task Scheduler of Windows, or for cron, stands at the top of the program. If the time zone of this computer changes, the program fetches the files that are still on the server once more. That does no harm: the archive knows them.", "link": { "label": "The settings", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/connectors/bloomberg/fetch.settings.example.txt" } },
+    { "text": "Here, add the private PGP key and its passphrase." },
+    { "text": "Look here whether the messages of the first file arrive. If this page says that a field isn't clear, upload the file under Columns and say which field holds the time, the sender and the text. The files wait until then." },
+    { "text": "For files you have by hand, use the Upload page. Unlock them first." }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "hcl-connections",
+  "service": "HCL Connections",
+  "group": "chat",
+  "way": "No way in",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "Administrator of HCL Connections",
+  "official": [
+    { "label": "HCL: Data Privacy Toolkit", "url": "https://help.hcl-software.com/connections/api/assets/dptk/index.html" },
+    { "label": "HCL: Connections Extension Toolkit", "url": "https://help.hcl-software.com/connections/api/icxt/index.html" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["ibm connections", "lotus connections"],
+  "reason": "HCL describes interfaces for programmers, but this archive has no connection to them, and HCL has no regular export for an archive. Its toolkits for administrators save the content found for one person as PDF or CSV, and single wikis, blogs and activities as PDF. The form of these files isn't described.",
+  "instead": "Save the reports of the Data Privacy Toolkit as CSV or PDF, and upload them now and then. The archive keeps every file as it is, and reads tables where it can. Notices that Connections sends by e-mail can come in through \"Any e-mail service: journal copy\"."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sharefile",
+  "service": "ShareFile (Progress, formerly Citrix)",
+  "group": "web",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "All files, notes and links in the shared folders, and in the personal folder and the File Box of the person who signs in, with all versions that ShareFile still has, a new copy each time a file changes, and a note when a file is deleted.",
+  "misses": "Folders this person can't open, other people's File Boxes, files on a file server or in SharePoint that ShareFile only shows, messages sent with a file, who has downloaded a file, the new name or place of a file that was only renamed or moved, and the deletion of a whole folder at the top.",
+  "needs": "ShareFile, and an administrator who asks ShareFile for a key",
+  "official": [
+    { "label": "Files and folders", "url": "https://api.sharefile.com/html/docs/Items.html" },
+    { "label": "Sign-in", "url": "https://api.sharefile.com/gettingstarted/oauth2" },
+    { "label": "Errors and limits", "url": "https://api.sharefile.com/guides/troubleshooting" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "ShareFile says for each folder when something in it changed last. Only such folders are read each hour; once a day all of them are. A folder that ShareFile can't open three times in a row is tried once a day. ShareFile keeps a deleted file for 45 days, and clears the File Box after the time set in the account, 180 days as a rule. How many old versions it keeps is set in the account too.",
+  "tested": "made-up data",
+  "search": ["sharefile", "citrix", "citrix files", "files", "client portal"]
+}

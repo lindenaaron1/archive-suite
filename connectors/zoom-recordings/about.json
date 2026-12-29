@@ -1,0 +1,20 @@
+{
+  "id": "zoom-recordings",
+  "service": "Zoom",
+  "group": "voice",
+  "way": "Cloud recordings",
+  "order": 2,
+  "mark": "automatic",
+  "copies": "Every cloud recording of the account that isn't in the trash: video, sound, transcript, captions and chat, also recordings made with Zoom's My Notes, and those of people who have left.",
+  "misses": "Meetings nobody recorded, recordings on a person's own computer, and deletions. A transcript that is ready more than 4 days after the meeting.",
+  "needs": "A paid plan with cloud recording, and an administrator",
+  "official": [
+    { "label": "List a person's recordings", "url": "https://developers.zoom.us/docs/api/meetings/#tag/cloud-recording" },
+    { "label": "Server-to-Server OAuth", "url": "https://developers.zoom.us/docs/internal-apps/s2s-oauth/" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "One connection holds about 1,500 people. For more, add a second one and name the people.",
+  "tested": "made-up data",
+  "search": ["video", "meetings", "transcripts"]
+}

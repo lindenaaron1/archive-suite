@@ -1,0 +1,30 @@
+{
+  "id": "alcatel",
+  "service": "Alcatel-Lucent Enterprise",
+  "group": "voice",
+  "way": "Audio files with call details",
+  "order": 1,
+  "mark": "automatic",
+  "type": "recordings",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["recordings"],
+  "copies": "The recorded calls as audio, each with its caller, called number, start and length, when a CSV, JSON or XML file with the call details comes with them.",
+  "misses": "No reader made for the files of Alcatel-Lucent exists. You say once on this page which column is what. What wasn't recorded, and whatever the export leaves out.",
+  "needs": "OmniPCX RECORD Suite or another recorder that can export audio with a CSV, JSON or XML file",
+  "limits": "The audio and its call details have to arrive within a day of each other. After that, the archive keeps what is there.",
+  "official": [
+    { "label": "Alcatel-Lucent: OmniPCX RECORD Suite", "url": "https://www.al-enterprise.com/en/products/applications/omnipcx-record-suite" },
+    { "label": "Alcatel-Lucent: data sheet of OmniPCX RECORD Suite", "url": "https://www.al-enterprise.com/-/media/assets/internet/documents/omnipcx-record-suite-datasheet-en.pdf" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["alcatel", "omnipcx", "omnipcx record", "rainbow", "ale", "pbx"],
+  "steps": [
+    { "text": "Alcatel-Lucent's own recorder is called OmniPCX RECORD Suite. It can export recordings, says the public page, but not in which files: ask the firm that looks after it. Recordings can be encrypted: ask for an export without.", "link": { "label": "Alcatel-Lucent: OmniPCX RECORD Suite", "url": "https://www.al-enterprise.com/en/products/applications/omnipcx-record-suite" } },
+    { "text": "Ask the firm that looks after the recorder for an export, once a day: the audio as WAV or MP3, and the call details as CSV or XML, with the name of the audio file in a column of its own." },
+    { "text": "Let the files go into the folder of this connection in Amazon S3, or onto an SFTP server that this archive can read. For a single export, use the Upload page: choose the audio and the call details together in one go, or pack them into one ZIP." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start, the length and the name of the audio file. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." },
+    { "text": "Make one call and look here whether it can be played and shows the right numbers and time." }
+  ]
+}

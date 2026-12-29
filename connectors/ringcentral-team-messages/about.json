@@ -1,0 +1,22 @@
+{
+  "id": "ringcentral-team-messages",
+  "service": "RingCentral",
+  "group": "chat",
+  "way": "Team messages",
+  "order": 3,
+  "mark": "automatic",
+  "copies": "Every message in every team, group and direct chat of the account, with its files, plus notes, tasks and events. Changed and deleted messages are found within an hour for three days, and once a day for 30 days.",
+  "misses": "A file that couldn't be had: it is tried for 14 days, and only once if the message is older than 30 days. Also what RingCentral deleted by its own rule (after 30, 60 or 90 days) before the first look, reactions, and the wording of a message that was changed twice between two looks. A new message can take an hour or a little more to arrive.",
+  "needs": "An administrator of the RingCentral account, Compliance Exports switched on, and a free app in its developer console",
+  "official": [
+    { "label": "Compliance export", "url": "https://developers.ringcentral.com/guide/team-messaging/manual/compliance-export" },
+    { "label": "Files of an export", "url": "https://developers.ringcentral.com/guide/team-messaging/manual/compliance-export-structure" },
+    { "label": "The limits of an export, in RingCentral's API description", "url": "https://netstorage.ringcentral.com/dpw/api-reference/specs/rc-platform.yml" },
+    { "label": "Make a JWT credential", "url": "https://developers.ringcentral.com/guide/getting-started/create-credential" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "RingCentral makes at most 2 exports of a company at the same time, each over six months at most. If it can't make the export of a certain hour, everything around is copied, the connection names the hour, and it is tried again once a day.",
+  "tested": "made-up data",
+  "search": ["ringcentral", "glip", "team messaging", "chat", "ringex"]
+}

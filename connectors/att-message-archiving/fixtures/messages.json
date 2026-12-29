@@ -1,0 +1,46 @@
+{
+  "text": {
+    "subscriberId": "N_EXAMPLE_001",
+    "msisdn": "+15555550100",
+    "ban": "example-account",
+    "messageId": " %7Cnh",
+    "messageContext": "pager-message",
+    "messageTime": "2026-03-02T11:44:35Z",
+    "from": "+15555550123",
+    "to": ["+15555550100"],
+    "groupMessage": false,
+    "contentType": "text/plain",
+    "textContent": "Hi Pat, where is the map? 🗺",
+    "textSize": 30,
+    "direction": "In"
+  },
+  "picture": {
+    "subscriberId": "N_EXAMPLE_001",
+    "msisdn": "+15555550100",
+    "ban": "example-account",
+    "messageId": "wM",
+    "messageContext": "multimedia-message",
+    "messageTime": "2026-03-02T11:45:40Z",
+    "from": "+15555550100",
+    "to": ["+15555550123", "kim@example.com"],
+    "groupMessage": true,
+    "subject": "",
+    "direction": "Out",
+    "attachment": [{ "name": "map.jpg", "contentType": "image/jpeg", "content": "YSBwaWN0dXJlIG9mIGEgbWFw", "attachSize": 18 }]
+  },
+  "test": {
+    "subscriberId": "TEST",
+    "msisdn": "+99999999999",
+    "ban": "TEST",
+    "messageId": "1",
+    "messageContext": "pager-message",
+    "messageTime": "2026-03-02T11:00:00Z",
+    "from": "+99999999999",
+    "to": ["+99999999999"],
+    "groupMessage": false,
+    "contentType": "text/plain",
+    "textContent": "This is a test message",
+    "textSize": 22,
+    "direction": "In"
+  }
+}

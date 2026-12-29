@@ -1,0 +1,31 @@
+{
+  "id": "sms-backup-restore",
+  "service": "Android phone: SMS and MMS",
+  "group": "text",
+  "way": "SMS Backup & Restore file",
+  "order": 2,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "quietDays": 0,
+  "readers": ["sms-backup"],
+  "copies": "SMS and MMS with their pictures and files, group texts, and the list of calls, as far back as the phone has them. RCS chats of Samsung Messages and Google Messages too, if the app could read them.",
+  "misses": "Drafts, what was deleted before the backup, and everything after it. Calls are a list with times, without sound. Encrypted RCS messages on Android 16 and later, unless the app makes the backup as the default SMS app. The RCS messages you sent with Google Messages can be missing too, because of a fault in that app.",
+  "needs": "An Android phone and the app SMS Backup & Restore by SyncTech",
+  "official": [
+    { "label": "The app", "url": "https://www.synctech.com.au/sms-backup-restore/" },
+    { "label": "Fields in its files", "url": "https://www.synctech.com.au/sms-backup-restore/fields-in-xml-backup-files/" },
+    { "label": "Questions and answers", "url": "https://synctech.com.au/sms-backup-restore/sms-faqs/" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "The app can make backups on a schedule, but it saves them only on the phone, in Google Drive, Dropbox, OneDrive, in an e-mail or, with the paid Pro version, on a WebDAV server. It can't lay them into the archive's own folder, so that step stays with you. Only the Pro version packs its backups into a ZIP file or sets a password. A backup with a password can't be read. If more than one person brings such exports, use one connection for each, or by Upload one account name for each. For a copy that runs by itself, use the Android app of this program.",
+  "tested": "made-up data",
+  "search": ["sms", "mms", "texts", "android", "synctech", "sms backup and restore", "xml", "calls", "rcs"],
+  "steps": [
+    { "text": "Open SMS Backup & Restore on the phone and make a backup of the messages and, if you want them, of the calls. In its options include pictures and other media. Don't set a password. If you use RCS chats on Android 16 or later, turn on Back up as default SMS app in the menu under Settings, Backup settings, and start the backup by hand." },
+    { "text": "To have backups made on a schedule, choose for example Google Drive as the backup location and set how often. The file then waits there until you get it." },
+    { "text": "Get the file: from the drive on your computer, or on the phone in the menu under View backups, Local, the three dots, Send file. Its name begins with \"sms-\" or \"calls-\" and ends with \".xml\" or \".zip\". Put it into the archive as it is." },
+    { "text": "Do it again whenever you want newer messages. What is there already isn't stored twice, so a full backup each time is fine. A backup on a schedule leaves encrypted RCS chats out, so make one by hand too from time to time. Keep the app up to date: before version 10.29.002 it saved some picture messages without the other number on phones that were updated to Android 17." }
+  ]
+}

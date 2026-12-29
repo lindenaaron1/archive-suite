@@ -1,0 +1,19 @@
+{
+  "id": "aircall",
+  "service": "Aircall",
+  "group": "voice",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "All calls of the last six months and all new ones, with recordings, voicemail, transcripts, notes and tags. New texts, group texts and WhatsApp messages with their files.",
+  "misses": "Texts from before the connection, a file of a text whose address at Aircall has run out before it was fetched (the text is kept and says so), calls older than six months, deletions, and texts that Aircall couldn't deliver to the archive.",
+  "needs": "Administrator of Aircall. Transcripts need a plan that has them",
+  "limits": "If the archive can't be reached, Aircall tries a text up to 50 times and then switches the webhook off; the archive switches it on again at its next look. Aircall keeps trying the texts that failed for 12 more hours; what comes in a longer outage is lost. Aircall doesn't sign its messages: it puts a secret word into each, which proves the sender but not that nothing was changed on the way. Aircall hands out calls of the last six months only. For older ones, ask Aircall's support for a one-time export. Its key has all rights; keys with fewer rights don't exist.",
+  "official": [
+    { "label": "Aircall API", "url": "https://developers.aircall.io/api-references" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["sms", "whatsapp", "calls", "voicemail", "call center"]
+}

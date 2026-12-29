@@ -1,0 +1,33 @@
+{
+  "id": "jump",
+  "service": "Jump",
+  "group": "notes",
+  "way": "Through Zapier",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["webhook"],
+  "readers": ["json"],
+  "copies": "Each meeting as soon as Jump has worked through it, each new note and each new task: the fields that Jump hands to Zapier and that you choose there, such as title, time, people and summary.",
+  "misses": "Everything from before the Zaps were switched on. Later changes to a meeting, note or task, and deletions. Planned meetings and the preparation for them, unless you make Zaps for these too. The recording of the meeting. Whether the whole transcript comes along depends on what Jump hands to Zapier.",
+  "needs": "Jump, and a Zapier plan with Zaps that have a code step",
+  "cost": "Zapier counts each run as a task of your plan.",
+  "limits": "Zapier's code step handles up to 6 MB at a time.",
+  "official": [
+    { "label": "Jump on Zapier: what can start a Zap", "url": "https://zapier.com/apps/jump/integrations" },
+    { "label": "Zapier: use JavaScript code in a Classic Zap", "url": "https://help.zapier.com/hc/en-us/articles/8496310939021-Use-JavaScript-code-in-Classic-Zaps" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["jump ai", "jump advisor", "meeting notes", "meeting assistant", "zapier"],
+  "steps": [
+    { "text": "In Zapier make a new Classic Zap. A \"Next Gen Zap\" doesn't fit: it has no step \"Code by Zapier\". Choose Jump as the trigger, with the event \"Meeting Processed\", and sign in to Jump.", "link": { "label": "Jump on Zapier", "url": "https://zapier.com/apps/jump/integrations" } },
+    { "text": "Add the step \"Code by Zapier\" with JavaScript. Copy the whole code from this page into it.", "link": { "label": "The code for the step", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/connectors/jump/zapier.js" } },
+    { "text": "Under Input Data of this step add the names that stand at the top of the code: address, key, kind, id, time, from, to, title and text. For address and key use the two values below. For kind type: meeting. For the others choose the matching field from Jump." },
+    { "text": "Everybody who may edit this Zap can see the key. Share the Zap only with people who may know it. This key only lets somebody send messages to this one connection. Nobody can read the archive with it." },
+    { "text": "Press \"Run Code\" in the code step. The meeting shows up in the archive within a minute. Then switch the Zap on." },
+    { "text": "Make two more Zaps in the same way: one with the event \"Note Created\" and the kind note, and one with \"New Task Created\" and the kind task. Jump also has \"Meeting Scheduled\" and \"Pre Meeting Prep Generated\"." },
+    { "text": "Zapier tells you by e-mail when a Zap fails. Look at these e-mails: a run that failed can be started again in the history of the Zap." }
+  ]
+}

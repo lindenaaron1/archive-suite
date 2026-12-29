@@ -1,0 +1,22 @@
+{
+  "id": "ringcentral-calls",
+  "service": "RingCentral",
+  "group": "voice",
+  "way": "Calls and call recordings",
+  "order": 2,
+  "mark": "automatic",
+  "copies": "Every call of the account with its legs, times, numbers and result, and every recording RingCentral still has.",
+  "misses": "Calls nobody recorded come without sound. RingCentral keeps no recording shorter than 30 seconds, and what it has deleted before the first look is gone. Faxes and voicemail come with the connection for texts.",
+  "needs": "An administrator of the RingCentral account and a free app in its developer console",
+  "official": [
+    { "label": "Call log synchronization", "url": "https://developers.ringcentral.com/guide/voice/call-log/sync" },
+    { "label": "Call recordings", "url": "https://developers.ringcentral.com/guide/voice/call-log/recordings" },
+    { "label": "Archiving your data", "url": "https://developers.ringcentral.com/guide/voice/call-log/archival" },
+    { "label": "Rate limits", "url": "https://developers.ringcentral.com/guide/basics/rate-limits" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "RingCentral deletes recordings after 90 days, and the oldest ones above 100,000 in an account, unless yours is set differently. So connect early. It allows about 10 requests a minute, and each recording is one: at most about 14,000 recordings a day the first time. The oldest ones of the last 90 days come first.",
+  "tested": "made-up data",
+  "search": ["ringcentral", "phone calls", "call log", "call recording", "ringex"]
+}

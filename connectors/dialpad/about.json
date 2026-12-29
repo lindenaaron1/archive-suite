@@ -1,0 +1,23 @@
+{
+  "id": "dialpad",
+  "service": "Dialpad",
+  "group": "text",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "New texts with pictures of all employees, departments and call centers, and all calls with their recordings, voicemail and transcripts.",
+  "misses": "Texts from before the connection, a picture whose address at Dialpad has run out before it was fetched (its text is kept and says so), deletions, screen recordings, faxes and chat messages between employees that aren't texts.",
+  "needs": "Company administrator of Dialpad, on a plan with API keys. For the words of texts Dialpad has to allow the scope \"Message content export\"",
+  "limits": "A text reaches the archive only by Dialpad's message to it. If the archive answers with an error, Dialpad tries again for about four hours. If it can't reach the archive at all, it tries only twice more, at once. A text missed for longer is lost. For recordings that only administrators may hear, the archive makes a link at Dialpad that opens for administrators only.",
+  "official": [
+    { "label": "API key", "url": "https://developers.dialpad.com/docs/api-key-generation" },
+    { "label": "List of calls", "url": "https://developers.dialpad.com/reference/calllist" },
+    { "label": "Downloading recordings", "url": "https://developers.dialpad.com/docs/downloading-call-recordings" },
+    { "label": "Text events", "url": "https://developers.dialpad.com/docs/sms-events" },
+    { "label": "How often Dialpad tries again", "url": "https://developers.dialpad.com/docs/webhook-delivery-failures" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["sms", "mms", "uberconference", "voicemail", "calls"]
+}

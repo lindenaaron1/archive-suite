@@ -1,0 +1,32 @@
+{
+  "id": "o2",
+  "service": "O2 calls and texts",
+  "group": "text",
+  "way": "Copy of each text by e-mail",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email"],
+  "readers": ["mail"],
+  "copies": "Each text of the recorded numbers as an e-mail of its own, with both numbers and the time. Recorded calls only if you save them from O2's portal and upload them, as the last step says.",
+  "misses": "Texts from before the copy was switched on, and recorded calls, unless you upload them.",
+  "needs": "Business lines at O2 (United Kingdom) with its mobile recording, an administrator of its recording portal, and a mail domain of your own for the archive's address",
+  "limits": "O2 writes the people of the text as sender and receiver of the e-mail, although O2 sends it. The archive keeps it all the same, and may note that nothing proves who sent it.",
+  "official": [
+    { "label": "O2 recording: integrations", "url": "https://help.recording.virginmediao2.co.uk/docs/focus/admin/admin-account/integrations" },
+    { "label": "O2 recording: SMS to Email", "url": "https://help.recording.virginmediao2.co.uk/docs/focus-api/legacy/sms-email" },
+    { "label": "Virgin Media O2 Business: unified recording", "url": "https://www.virginmediao2business.co.uk/voice-solutions/unified-communications-recording/" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["virgin media o2", "telefonica", "carrier", "sms", "call recording", "text messages", "mobile"],
+  "steps": [
+    { "text": "Set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "In O2's recording portal open Admin, Account, Integrations, and turn on \"SMS to Email\". If the switch is missing or grey, ask O2's support to switch it on for you.", "link": { "label": "O2 recording: integrations", "url": "https://help.recording.virginmediao2.co.uk/docs/focus/admin/admin-account/integrations" } },
+    { "text": "Enter the mail address below as the address to send to, and press Save Changes." },
+    { "text": "Under \"Own addresses, numbers and names\" enter the e-mail addresses that the portal has for your people, and for a number without a person the number with @sms.domain.invalid behind it. They tell sent texts from received ones." },
+    { "text": "Send a text from a recorded phone and answer it from another one. Look here whether both arrive." },
+    { "text": "Save recorded calls from O2's portal now and then, and upload them as \"Any phone system: recordings\"." }
+  ]
+}

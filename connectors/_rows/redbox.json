@@ -1,0 +1,32 @@
+{
+  "id": "redbox",
+  "service": "Red Box (Uniphore)",
+  "group": "voice",
+  "way": "Audio files with call details",
+  "order": 1,
+  "mark": "by-hand",
+  "type": "recordings",
+  "doors": ["upload", "s3", "sftp"],
+  "readers": ["recordings"],
+  "quietDays": 0,
+  "copies": "The recorded calls as audio, each with its caller, called number, start and length, when a CSV, JSON or XML file with the call details comes with them.",
+  "misses": "No reader made for the files of Red Box exists. You say once on this page which column is what. What wasn't recorded, and whatever the export leaves out.",
+  "needs": "A Red Box recorder (Quantify) with the Quantify Call Archiver, or Uniphore's Communication Recording Agent, and an administrator who may export",
+  "limits": "With Quantify each export is started by hand for a range of dates. Communication Recording Agent, the newer system, can export by itself at the end of each call. The audio and its call details have to arrive within a day of each other. After that, the archive keeps what is there.",
+  "official": [
+    { "label": "Quantify Call Archiver: what it does", "url": "https://support-rb.uniphore.com/quantify/QuantifyCallStorage/QuantifyCallStorageV2.2/QuantifyCallArchiver/Features___Functions.htm" },
+    { "label": "Quantify Call Archiver: how to use it", "url": "https://support-rb.uniphore.com/quantify/QuantifyCallStorage/QuantifyCallStorageV2.2/QuantifyCallArchiver/Using_the_Call_Archiver.htm" },
+    { "label": "Uniphore: Communication Recording Agent", "url": "https://help.uniphore.com/page/en/welcome-to-communication-recording-agent.html" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["redbox", "red box recorders", "quantify", "conversa", "uniphore", "u-capture", "communication recording agent"],
+  "steps": [
+    { "text": "With Quantify: ask Uniphore's support for the Quantify Call Archiver, a program for Windows that exports calls. Choose a range of dates, such as the last week, and archive it: the program writes the audio as WAV and one CSV file with the call details. Its other way, Archive Indefinitely, writes no CSV file, so don't use it for this archive.", "link": { "label": "Quantify Call Archiver", "url": "https://support-rb.uniphore.com/quantify/QuantifyCallStorage/QuantifyCallStorageV2.2/QuantifyCallArchiver/Features___Functions.htm" } },
+    { "text": "With Communication Recording Agent: ask the firm that looks after it to let it export at the end of each call, the audio together with the call details as CSV or JSON, and with the name of the audio file.", "link": { "label": "Uniphore: Communication Recording Agent", "url": "https://help.uniphore.com/page/en/welcome-to-communication-recording-agent.html" } },
+    { "text": "Let the files go into the folder of this connection in Amazon S3, or onto an SFTP server that this archive can read. For a single export, use the Upload page: choose the audio and the call details together in one go, or pack them into one ZIP." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start, the length and the name of the audio file. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." },
+    { "text": "Make one call and look here whether it can be played and shows the right numbers and time." }
+  ]
+}

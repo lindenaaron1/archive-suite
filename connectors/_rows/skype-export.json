@@ -1,0 +1,27 @@
+{
+  "id": "skype-export",
+  "service": "Skype, private",
+  "group": "chat",
+  "way": "An export you already have",
+  "order": 1,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "quietDays": 0,
+  "readers": ["skype-export"],
+  "copies": "The messages of all chats and groups, sent and received, with edits, the list of calls with their length, and the pictures and files if they are in the same export.",
+  "misses": "Everything that isn't in your export. Of an edited or deleted message, the words from before. The sound of calls that weren't recorded.",
+  "needs": "An export that you saved. Microsoft closed Skype in May 2025.",
+  "official": [
+    { "label": "Microsoft: export your Skype data", "url": "https://support.microsoft.com/en-us/skype/how-do-i-export-or-delete-my-skype-data-84546e00-2fef-4c45-8ef6-3a27f83242cc" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "limits": "Microsoft's page gave the time until June 2026 to ask for an export, so a new one is most likely no longer possible. It never described the layout of the file, so the original is always kept too. If you exported conversations and files apart from each other, put both packages in together: then the files stand with their messages. Without the package with the files, the messages only name them. If more than one person brings such exports, use one connection for each, or by Upload one account name for each.",
+  "tested": "made-up data",
+  "search": ["skype", "messages.json", "tar", "8_live", "microsoft"],
+  "steps": [
+    { "text": "Look for the export among your downloads. Its name begins with \"8_\" and ends with \"_export.tar\"." },
+    { "text": "Put it into the archive as it is. You don't have to unpack it. If you have two, one with the conversations and one with the files, put them in together. If you have only the file \"messages.json\" out of it, that works too, without pictures and files." }
+  ]
+}

@@ -1,0 +1,2 @@
+calldate	clid	src	dst	dcontext	channel	dstchannel	duration	billsec	disposition	uniqueid	did	cnum	cnam	recordingfile	linkedid	sequence
+2026-02-27 09:00:00	"Pat Example" <101>	101	15555550123	from-internal	PJSIP/101-0000005	PJSIP/trunk-0000006	70	60	ANSWERED	1772204400.50	NULL	101	Pat "P\tE" Example	out-15555550123-101-20260227-090000-1772204400.50.wav	1772204400.50	85

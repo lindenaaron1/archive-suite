@@ -1,0 +1,32 @@
+{
+  "id": "cisco-jabber",
+  "service": "Cisco Unified Communications Manager",
+  "group": "chat",
+  "way": "Jabber chats from your own compliance database",
+  "order": 3,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["csv", "json"],
+  "copies": "Each chat message in the files you export from the database: time, sender, recipient, words, conversation.",
+  "misses": "Chats from before Cisco wrote them into the database, and everything the export leaves out. Files sent in Jabber, unless they are exported too: then they are kept as files of their own.",
+  "needs": "Cisco IM and Presence with its Message Archiver and a database of your firm (PostgreSQL, Oracle or, in newer releases, Microsoft SQL Server), and somebody who looks after this database",
+  "limits": "Cisco supports release 14 only until April 30, 2027. When you change to release 15, look afterwards whether new messages still arrive.",
+  "official": [
+    { "label": "Cisco: Message Archiver", "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/im_presence/im_compliance/12_5_1/cup0_b_im-compliance-guide/cup0_b_im-compliance-guide-1251_chapter_01.html" },
+    { "label": "Cisco: the tables of the database", "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/im_presence/database_setup/15/cup0_b_database-setup-guide-15/cup0_b_database-setup-guide-1401_chapter_0101.html" },
+    { "label": "Cisco: guides for IM and Presence, with the ones about compliance and the database", "url": "https://www.cisco.com/c/en/us/support/unified-communications/unified-presence/products-installation-and-configuration-guides-list.html" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["jabber", "cisco jabber", "im and presence", "message archiver", "cups"],
+  "steps": [
+    { "text": "In Cisco Unified CM IM and Presence Administration open Messaging, Compliance, Compliance Settings. Choose Message Archiver, and tick Enable Outbound Message Logging: without it only incoming messages are kept. Assign your database to each server, and click Save. Leave the encryption off, because an export would hold unreadable text.", "link": { "label": "Cisco: Message Archiver", "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/im_presence/im_compliance/12_5_1/cup0_b_im-compliance-guide/cup0_b_im-compliance-guide-1251_chapter_01.html" } },
+    { "text": "Open Cisco Unified IM and Presence Serviceability, Tools, Service Activation, and switch on Cisco XCP Message Archiver on each server. Then restart Cisco XCP Router on all servers under Tools, Control Center - Network Services." },
+    { "text": "Ask the person who looks after the database for a daily job. It writes the new messages into a CSV file with the headings date, from, to, text and conversation in its first line, and puts the file into the folder shown below or on an SFTP server." },
+    { "text": "Give that person these notes. The messages stand in the table jm: sent_date is the date, from_jid and to_jid are the people (leave out what stands behind a /), body_string is the text, and thread_id the conversation. If body_string is empty, the text is longer than 4,000 characters and stands in body_text. Leave out rows with the history_flag H: they are old messages shown again. A message between two people on the same server stands there twice, with the direction O and I: take it once.", "link": { "label": "Cisco: the tables of the database", "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/im_presence/database_setup/15/cup0_b_database-setup-guide-15/cup0_b_database-setup-guide-1401_chapter_0101.html" } },
+    { "text": "Enter UTC under \"Time zone of the files\". Cisco writes the times in UTC." },
+    { "text": "Send two messages in Jabber, wait for the next export, and look here whether they arrive once each, with the right sender and the right time." }
+  ]
+}

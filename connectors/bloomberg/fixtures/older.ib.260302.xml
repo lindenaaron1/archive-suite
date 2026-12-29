@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FileDump>
+<Conversation Perspective="">
+<RoomID>room-0042</RoomID>
+<StartTimeUTC>1772355600000</StartTimeUTC>
+<ParticipantEntered><LoginName>pat@example.com</LoginName><DateTimeUTC>1772355600000</DateTimeUTC><InternalFlag>true</InternalFlag><ConversationID>room-0042</ConversationID><CorporateEmailID>pat@example.com</CorporateEmailID></ParticipantEntered>
+<ParticipantEntered><LoginName>lee@example.org</LoginName><DateTimeUTC>1772355601000</DateTimeUTC><InternalFlag>false</InternalFlag><ConversationID>room-0042</ConversationID><CorporateEmailID>lee@example.org</CorporateEmailID></ParticipantEntered>
+<Message><LoginName>lee@example.org</LoginName><DateTimeUTC>1772355660000</DateTimeUTC><Content>Here is the list.</Content></Message>
+<FileTransferStarted><LoginName>lee@example.org</LoginName><DateTimeUTC>1772355690000</DateTimeUTC><FileName>list.csv</FileName></FileTransferStarted>
+<FileTransferEnded><LoginName>lee@example.org</LoginName><DateTimeUTC>1772355691000</DateTimeUTC><FileName>list.csv</FileName><Status>Complete</Status></FileTransferEnded>
+<EndTimeUTC>1772359200000</EndTimeUTC>
+</Conversation>
+</FileDump>

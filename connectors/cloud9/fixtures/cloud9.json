@@ -1,0 +1,27 @@
+{
+  "callRecords": [
+    { "callType": "SHOUTDOWN", "startTime": "2026-03-02T09:00:00.000+0000", "startAction": "Initiated", "stopTime": "2026-03-02T09:03:05.000+0000", "stopReason": "Released", "duration": 185, "universalCallId": "u-1", "uniqueCallId": "call-1", "buttonName": "Desk B", "updated": "2026-03-02T09:05:00Z",
+      "recordingFile": { "recordingFileName": "Pat_Example_0900.opus", "recordingFileOffset": 0, "recordingFileCreateTime": "2026-03-02T09:15:00.000+0000", "recordingEnabled": true },
+      "transcriptionFile": { "transcriptionEnabled": true, "transcriptionFileName": "Pat_Example_0900.json", "transcriptionStatus": "Success" },
+      "nearEnd": { "nearEndUserName": "Pat Example", "nearEndUserEmail": "Pat@example.com", "nearEndFirmName": "Example Trading", "myNumber": "", "nearEndActiveUsers": [{ "nearEndUserName": "Pat Example" }, { "nearEndUserName": "Kim Example" }] },
+      "farEnd": { "farEndFirmName": "Sample Bank", "farEndActiveUsers": [{ "farEndName": "Sam Sample", "connectedNumbers": "" }] } },
+    { "callType": "SHOUTDOWN", "startTime": "2026-03-02T09:10:00.000+0000", "startAction": "Answered", "stopTime": "2026-03-02T09:10:20.000+0000", "stopReason": "Released", "duration": 20, "universalCallId": "u-2", "uniqueCallId": "call-2", "buttonName": "Desk B", "updated": "2026-03-02T09:12:00Z",
+      "recordingFile": { "recordingFileName": "Pat_Example_0900.opus", "recordingFileOffset": 600, "recordingFileCreateTime": "2026-03-02T09:15:00.000+0000", "recordingEnabled": true },
+      "transcriptionFile": { "transcriptionEnabled": true, "transcriptionFileName": "Pat_Example_0910.json", "transcriptionStatus": "Success" },
+      "nearEnd": { "nearEndUserName": "Pat Example", "nearEndUserEmail": "pat@example.com", "nearEndFirmName": "Example Trading", "nearEndActiveUsers": [{ "nearEndUserName": "Pat Example" }] },
+      "farEnd": { "farEndFirmName": "Sample Bank", "farEndActiveUsers": [{ "farEndName": "Sam Sample", "connectedNumbers": "" }] } },
+    { "callType": "DIALTONE", "startTime": "2026-02-20T14:00:00.000+0000", "startAction": "Answered", "stopTime": "2026-02-20T14:02:00.000+0000", "stopReason": "Released", "duration": 120, "universalCallId": "u-3", "uniqueCallId": "call-3", "updated": "2026-02-20T14:05:00Z",
+      "recordingFile": { "recordingFileName": "Kim_Example_1400.opus", "recordingFileOffset": 0, "recordingFileCreateTime": "2026-02-20T14:15:00.000+0000", "recordingEnabled": true },
+      "transcriptionFile": { "transcriptionEnabled": false, "transcriptionFileName": null, "transcriptionStatus": null },
+      "nearEnd": { "nearEndUserName": "Kim Example", "nearEndFirmName": "Example Trading", "myNumber": "15555550100" },
+      "farEnd": { "farEndFirmName": "UNKNOWN CALLER", "farEndActiveUsers": [], "connectedNumbers": "15555550123", "storedContact": "Lee Sample" } },
+    { "callType": "INTERCOM", "startTime": "2019-05-06T07:00:00.000+0000", "startAction": "Initiated", "stopTime": "2019-05-06T07:00:09.000+0000", "stopReason": "Released", "duration": 9, "universalCallId": "u-4", "uniqueCallId": "call-4", "buttonName": null, "updated": null,
+      "recordingFile": { "recordingFileName": null, "recordingFileOffset": null, "recordingFileCreateTime": null, "recordingEnabled": false },
+      "nearEnd": { "nearEndUserName": "Kim Example", "nearEndFirmName": "Example Trading" },
+      "farEnd": { "farEndFirmName": "Example Trading", "farEndActiveUsers": [{ "farEndName": "Pat Example", "connectedNumbers": "" }] } }
+  ],
+  "transcriptions": [
+    { "transcriptionFileName": "Pat_Example_0900.json", "transcriptionFileCreateTime": "2026-03-02T09:20:00.000+0000", "transcriptionText": [{ "speaker": "near", "timeOffset": 0, "text": "Good morning." }, { "speaker": "far", "timeOffset": 2, "text": "Morning. The map is on its way." }] },
+    { "transcriptionFileName": "Pat_Example_0910.json", "transcriptionFileCreateTime": "2026-03-02T09:20:00.000+0000", "transcriptionText": [{ "speaker": "far", "timeOffset": 0, "text": "It is here." }] }
+  ]
+}

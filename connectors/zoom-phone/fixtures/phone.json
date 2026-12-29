@@ -1,0 +1,14 @@
+{
+  "texts": [
+    { "session": "s1", "message_id": "t1", "date_time": "2026-03-01T10:00:00Z", "direction": "Out", "message": "The order is ready.", "message_type": 2, "delivery_status": "delivered", "sender": { "display_name": "Pat Example", "phone_number": "15555550100", "owner": { "id": "user-pat", "type": "user" } }, "to_members": [{ "display_name": "Sam", "phone_number": "+15555550123" }], "attachments": [{ "id": "a1", "name": "order.jpg", "size": 9, "type": "JPG", "download_url": "https://api.zoom.us/v2/phone/sms/download/a1" }] },
+    { "session": "s1", "message_id": "t2", "date_time": "2026-03-01T10:05:00Z", "direction": "In", "message": "Thank you!", "message_type": 1, "delivery_status": "received", "sender": { "display_name": "Sam", "phone_number": "+15555550123" }, "to_members": [{ "display_name": "Pat Example", "phone_number": "+15555550100", "owner": { "id": "user-pat", "type": "user" } }] },
+    { "session": "s1", "message_id": "t3", "date_time": "2025-05-01T10:05:00Z", "direction": "In", "message": "Hello", "message_type": 1, "delivery_status": "received", "sender": { "display_name": "Sam", "phone_number": "+15555550123" }, "to_members": [{ "display_name": "Pat Example", "phone_number": "+15555550100", "owner": { "id": "user-pat", "type": "user" } }] }
+  ],
+  "calls": [
+    { "id": "r1", "call_id": "call-1", "caller_name": "Pat Example", "caller_number": "+15555550100", "callee_name": "Sam", "callee_number": "+15555550123", "direction": "outbound", "date_time": "2026-03-01T11:00:00Z", "end_time": "2026-03-01T11:03:00Z", "duration": 180, "recording_type": "Automatic", "download_url": "https://zoom.us/v2/phone/recording/download/r1", "owner": { "id": "user-pat", "name": "Pat Example", "type": "user", "extension_number": 101 } },
+    { "id": "r2", "call_id": "call-2", "caller_name": "Sam", "caller_number": "+15555550123", "callee_name": "Pat Example", "callee_number": "+15555550100", "direction": "inbound", "date_time": "2025-06-01T11:00:00Z", "end_time": "2025-06-01T11:03:00Z", "duration": 60, "recording_type": "Automatic", "download_url": "https://zoom.us/v2/phone/recording/download/r2", "owner": { "id": "user-pat", "name": "Pat Example", "type": "user", "extension_number": 101 } }
+  ],
+  "voicemail": [
+    { "id": "v1", "call_id": "call-3", "caller_name": "Sam", "caller_number": "+15555550123", "callee_name": "Pat Example", "callee_number": "+15555550100", "date_time": "2026-02-01T11:00:00Z", "duration": 18, "status": "unread", "download_url": "https://zoom.us/v2/phone/voicemail/download/v1", "owner": { "id": "user-pat", "name": "Pat Example", "type": "user" } }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "calabrio",
+  "service": "Calabrio ONE",
+  "group": "voice",
+  "way": "Bulk Contact Export",
+  "order": 1,
+  "mark": "automatic",
+  "type": "recordings",
+  "doors": ["s3", "upload"],
+  "readers": ["calabrio"],
+  "copies": "The contacts you choose in Calabrio ONE: recorded calls and screens, with caller, called number, agent, team, time and length, and the transcripts if you switch them on.",
+  "misses": "Root recordings, which Calabrio's export doesn't take. Everything in a recycled contact except its number. The words of chats, texts and e-mails, unless they stand in a transcript. Contacts without a recording: Calabrio counts them as invalid and doesn't export them. That can be all chats, texts and e-mails. How Calabrio names the files isn't published: a file whose name doesn't hold the number of its contact is kept without the details. A transcript whose contact isn't in the list, in a ZIP file without folders, stays inside that file, and its words can't be searched.",
+  "needs": "The right Bulk Contact Export in Calabrio ONE, and somebody who may make an S3 bucket in the AWS account of this archive",
+  "limits": "Up to 1,000 contacts a day. For more, Calabrio asks for its Advanced Bulk Contact Export license. With its level Performance: up to 10,000 an export and 40,000 a day. With more than 10,000 contacts a day, make several exports at different times. A scheduled export runs weekly or monthly, on the days you choose. This archive reads up to 20,000 waiting files in one go; if there are more, it stops and tells you. An export of 1,000 contacts has about 2,000. The recordings and their list have to arrive within a day of each other.",
+  "official": [
+    { "label": "Calabrio ONE: export contacts in bulk", "url": "https://help.calabrio.com/doc/Content/user-guides/recordings/exporting-bulk-contacts.htm" },
+    { "label": "Calabrio ONE: external storage", "url": "https://help.calabrio.com/doc/Content/user-guides/application-management/external-storage.htm" },
+    { "label": "Calabrio ONE: find contacts", "url": "https://help.calabrio.com/doc/Content/user-guides/recordings/recordings.htm" },
+    { "label": "Calabrio ONE: which contacts were exported", "url": "https://help.calabrio.com/doc/Content/user-guides/application-management/bulk-contacts-export-monitoring.htm" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["calabrio", "call recording", "quality management", "contact center", "call center"],
+  "steps": [
+    { "text": "Calabrio ONE takes the name of a bucket but no folder, so it can't write here directly. In the AWS account of this archive, make a new S3 bucket only for Calabrio. Give it a lifecycle rule that deletes files after 3 days." },
+    { "text": "In Calabrio ONE open Application Management, Global, System Configuration, External Storage, and choose Create External Storage Location with the type Amazon S3 (Immediate Access). Enter the new bucket and choose its region. Calabrio's page shows which rights it needs and how to give them. Click Test Connection at the end.", "link": { "label": "Calabrio ONE: external storage", "url": "https://help.calabrio.com/doc/Content/user-guides/application-management/external-storage.htm" } },
+    { "text": "In AWS DataSync, make a task that copies the new bucket into the folder shown below, once a day. The archive empties its folder after reading, so DataSync brings the same files again for up to 3 days; they are recognised and not kept twice.", "link": { "label": "AWS DataSync: transfers with Amazon S3", "url": "https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html" } },
+    { "text": "In Calabrio ONE open Interactions. Set the filter Date Range to Yesterday, so that each daily export brings one day; Calabrio's own setting is the past month, and that soon goes over the 1,000 contacts a day. Add other filters only if you want fewer contacts, and fill in every one; otherwise the export fails. Click Save, and give the filter set a name.", "link": { "label": "Calabrio ONE: find contacts", "url": "https://help.calabrio.com/doc/Content/user-guides/recordings/recordings.htm" } },
+    { "text": "Click the icon List options, then Bulk Contact Export, then the tab New Export. Choose your saved search and the storage location, a format for the sound that you can play, and JSON as the format of the transcripts.", "link": { "label": "Calabrio ONE: export contacts in bulk", "url": "https://help.calabrio.com/doc/Content/user-guides/recordings/exporting-bulk-contacts.htm" } },
+    { "text": "Choose Send Scheduled Export, then Weekly, and mark every day, at a time late enough that the recordings of the day before have arrived. Click Create. For the past, make exports with the filter Specific Date, up to 1,000 contacts a day. Whether an export worked stands in Application Management, Global, Monitoring, Bulk Contact Export Audit." },
+    { "text": "Without a second bucket: put the files of an export into one ZIP file, and upload it here." }
+  ],
+  "cost": "AWS charges a little for the second bucket and for each GB that AWS DataSync copies"
+}

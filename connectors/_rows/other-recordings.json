@@ -1,0 +1,23 @@
+{
+  "id": "other-recordings",
+  "service": "Any phone system: recordings",
+  "group": "voice",
+  "way": "Audio files with call details",
+  "order": 1,
+  "mark": "automatic",
+  "type": "recordings",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["recordings"],
+  "copies": "The audio files and the call details beside them: caller, called number, start, length.",
+  "misses": "What the phone system doesn't write into its files.",
+  "needs": "A phone system that can export recordings with a CSV, JSON or XML file",
+  "official": [{ "label": "Amazon S3: uploading objects", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html" }],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["pbx", "call recording", "wav", "asterisk"],
+  "steps": [
+    { "text": "Set your phone system to export the audio and the call details (CSV, JSON or XML), once a day or more often." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start and the length. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." }
+  ]
+}

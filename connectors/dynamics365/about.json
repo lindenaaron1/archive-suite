@@ -1,0 +1,23 @@
+{
+  "id": "dynamics365",
+  "service": "Microsoft Dynamics 365",
+  "group": "notes",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "E-mail with attachments, phone calls, appointments and notes with their files, for the whole organization, with changes and deletions, and other tables you name.",
+  "misses": "Recordings of calls, chats and Teams messages, files in SharePoint, what an e-mail or note said before a change that was replaced between two looks, and deletions while the connection was off for more than 7 days (or as long as your Dynamics 365 is set to keep changes).",
+  "needs": "An online Dynamics 365 (address ending in dynamics.com) and an administrator of Microsoft Entra and of the Power Platform",
+  "official": [
+    { "label": "Changes in a table", "url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/use-change-tracking-synchronize-data-external-systems" },
+    { "label": "Attachments and notes", "url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/attachment-annotation-files" },
+    { "label": "Table email", "url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/reference/entities/email" },
+    { "label": "Limits", "url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits" },
+    { "label": "Application users", "url": "https://learn.microsoft.com/en-us/power-platform/admin/manage-application-users" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Only addresses that end in dynamics.com can be used. The clouds GCC High and China have others, and so have Dynamics on your own servers. Phone calls are copied only if somebody or a phone system wrote them down in Dynamics 365.",
+  "tested": "made-up data",
+  "search": ["microsoft crm", "dataverse", "power apps", "crm", "notes"]
+}

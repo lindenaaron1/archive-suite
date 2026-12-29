@@ -1,0 +1,21 @@
+{
+  "id": "vidyard",
+  "service": "Vidyard",
+  "group": "social",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "All videos of the account with title, description and notes, the video files, and captions with their words. A note when a video is deleted.",
+  "misses": "Who watched a video, comments and answers of viewers, to whom a video was sent, the pages around a video, and what a title said before it was changed between two looks.",
+  "needs": "Vidyard with the plan Enterprise, and an administrator whose team may edit integrations and API tokens",
+  "official": [
+    { "label": "Videos", "url": "https://developer.vidyard.com/apidoc/api_videos.html" },
+    { "label": "Video files", "url": "https://developer.vidyard.com/apidoc/api_video_files/files.html" },
+    { "label": "Captions", "url": "https://developer.vidyard.com/apidoc/api_video_captions/index.html" },
+    { "label": "Make a token", "url": "https://knowledge.vidyard.com/hc/en-us/articles/360009875814" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["vidyard", "video", "videos", "video messages", "captions"]
+}

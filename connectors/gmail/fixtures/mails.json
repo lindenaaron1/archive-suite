@@ -1,0 +1,16 @@
+[
+  { "id": "19a0000000000001", "threadId": "19a0000000000001", "labelIds": ["INBOX"], "internalDate": "1772445600000",
+    "mail": ["From: Sam Sample <sam@example.org>", "To: Pat Example <pat@example.com>", "Subject: Lunch on Friday", "Date: Mon, 2 Mar 2026 05:00:00 -0500", "Message-ID: <a1@example.org>", "Content-Type: text/plain; charset=utf-8", "", "Shall we meet at noon?"] },
+  { "id": "19a0000000000002", "threadId": "19a0000000000001", "labelIds": ["SENT"], "internalDate": "1772446200000",
+    "mail": ["From: Pat Example <pat@example.com>", "To: Sam Sample <sam@example.org>", "Cc: Kim Example <kim@example.com>", "Subject: Re: Lunch on Friday", "Date: Mon, 2 Mar 2026 05:10:00 -0500", "Message-ID: <a2@example.com>", "In-Reply-To: <a1@example.org>", "Content-Type: text/plain; charset=utf-8", "", "Noon is fine."] },
+  { "id": "19a0000000000003", "threadId": "19a0000000000003", "labelIds": ["INBOX", "UNREAD"], "internalDate": "1772359200000",
+    "mail": ["From: Kim Example <kim@example.com>", "To: pat@example.com", "Subject: Price list", "Date: Sun, 1 Mar 2026 10:00:00 +0000", "Message-ID: <a3@example.com>", "MIME-Version: 1.0", "Content-Type: multipart/mixed; boundary=\"cut\"", "", "--cut", "Content-Type: text/html; charset=utf-8", "", "<p>The new <b>list</b> is attached.</p>", "--cut", "Content-Type: text/csv; name=\"prices.csv\"", "Content-Disposition: attachment; filename=\"prices.csv\"", "Content-Transfer-Encoding: base64", "", "aXRlbSxwcmljZQpwZW4sMQo=", "--cut--", ""] },
+  { "id": "19a0000000000004", "threadId": "19a0000000000004", "labelIds": ["TRASH"], "internalDate": "1772272800000",
+    "mail": ["From: news@example.net", "To: pat@example.com", "Subject: Newsletter", "Date: Sat, 28 Feb 2026 10:00:00 +0000", "Message-ID: <a4@example.net>", "Content-Type: text/plain", "", "Nothing much happened."] },
+  { "id": "19a0000000000005", "threadId": "19a0000000000005", "labelIds": ["SPAM"], "internalDate": "1772186400000",
+    "mail": ["From: win@example.net", "To: pat@example.com", "Subject: You won", "Date: Fri, 27 Feb 2026 10:00:00 +0000", "Message-ID: <a5@example.net>", "Content-Type: text/plain", "", "A made-up prize."] },
+  { "id": "19a0000000000006", "threadId": "19a0000000000006", "labelIds": ["DRAFT"], "internalDate": "1772186400000",
+    "mail": ["From: pat@example.com", "Subject: Not sent yet", "Date: Fri, 27 Feb 2026 10:00:00 +0000", "Content-Type: text/plain", "", "An unfinished thought."] },
+  { "id": "19a0000000000007", "threadId": "19a0000000000007", "labelIds": ["INBOX"], "internalDate": "1735725600000",
+    "mail": ["From: Sam Sample <sam@example.org>", "To: pat@example.com", "Subject: Happy new year", "Date: Wed, 1 Jan 2025 10:00:00 +0000", "Message-ID: <a7@example.org>", "Content-Type: text/plain", "", "All the best!"] }
+]

@@ -1,0 +1,30 @@
+{
+  "id": "jive",
+  "service": "Jive",
+  "group": "chat",
+  "way": "Records Retention by e-mail",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email"],
+  "readers": ["mail"],
+  "copies": "Each new, changed and deleted document, blog post, discussion, comment, status, event, file and direct message of the community. Jive makes an e-mail of each, and the archive keeps it as an e-mail.",
+  "misses": "What was written before it was switched on. Jive leaves deletions out until you switch them on, and says little about what was deleted. Edits and deletions come as e-mails of their own. Jive's list names no edits for comments on documents and posts.",
+  "needs": "Administrator of Jive Cloud, or of Jive 8.0 or later",
+  "official": [
+    { "label": "Jive: understanding Records Retention", "url": "https://docs.jivesoftware.com/legal_and_compliance/data_retention_policies/UnderstandingRR" },
+    { "label": "Jive: what is retained", "url": "https://docs.jivesoftware.com/legal_and_compliance/data_retention_policies/RecordsRetentionRetainedEvents" },
+    { "label": "Jive: settings", "url": "https://docs.jivesoftware.com/administering_your_community/configuring_system_properties/ConfiguringRRforSMTP_and_ConfiguringRRforXML" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["jive software", "jive interactive intranet", "community", "intranet"],
+  "steps": [
+    { "text": "Set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "In Jive's Admin Console, open System, Management, System Properties. Set \"jive.module.records retention.enabled\" to true, and \"__retention.delivery.task.bean.name\" (with two underscores in front) to retentionSmtpTask. Copy the names from Jive's page, so that they are spelled the same.", "link": { "label": "Jive: settings", "url": "https://docs.jivesoftware.com/administering_your_community/configuring_system_properties/ConfiguringRRforSMTP_and_ConfiguringRRforXML" } },
+    { "text": "Open the new tab Records Retention. Paste the mail address below into \"retention.smtp.message.inbox.address\". For \"retention.smtp.reply.to.address\" and \"retention.smtp.envelope.sent.from.address\", use an address of your firm that your mail server accepts. Jive also needs \"retention.smtp.guest.email.to.use\" and \"retention.smtp.systemuser.email.to.use\": it writes these addresses where a guest or Jive itself did something. The same address will do." },
+    { "text": "Set \"retention.deletes.processing.on\" to true, so that deletions come too. Then save the settings." },
+    { "text": "Write a post and a direct message in Jive, and look here whether both arrive." }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "bombbomb",
+  "service": "BombBomb",
+  "group": "social",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "The videos of the person whose key it is with title and description, the video files, the words of the videos, the e-mail templates with their content, and the list of the e-mails with name and subject. A note when a video is deleted.",
+  "misses": "The content of an e-mail that was made without a template, to whom and when an e-mail was sent, answers and comments of viewers, who watched a video, forms and lists of contacts, and the videos of colleagues, who each need a connection of their own. Keep the sent e-mails through your mailbox.",
+  "needs": "BombBomb with the API key for integrations. The price page names integrations only from the plan Pro on; ask BombBomb if you have Core",
+  "official": [
+    { "label": "Description of the interface", "url": "https://api.bombbomb.com/v2/spec" },
+    { "label": "BombBomb for developers", "url": "https://developer.bombbomb.com/" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-27",
+  "limits": "BombBomb's description names all requests but shows no whole answers, and doesn't say how the key of the profile is sent. The archive sends it the usual way, as a bearer token. If BombBomb refuses it, or an answer looks different than expected, the test and the connection say so.",
+  "tested": "made-up data",
+  "search": ["bombbomb", "video", "videos", "video email", "video messages"]
+}

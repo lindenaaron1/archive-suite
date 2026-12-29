@@ -1,0 +1,42 @@
+{
+  "conversations": [
+    { "conversationId": "00000000-0000-4000-8000-000000000001", "conversationStart": "2026-03-02T10:55:00.000Z", "conversationEnd": "2026-03-02T11:00:05.000Z", "originatingDirection": "inbound", "divisionIds": ["00000000-0000-4000-8000-0000000000d1"],
+      "participants": [
+        { "participantId": "p1", "participantName": "SAM EXAMPLE", "purpose": "customer", "sessions": [{ "sessionId": "s1", "mediaType": "voice", "direction": "inbound", "ani": "tel:+15555550123", "dnis": "tel:+15555550100", "remote": "Sam", "recording": true, "segments": [] }] },
+        { "participantId": "p2", "purpose": "ivr", "sessions": [{ "sessionId": "s2", "mediaType": "voice", "direction": "inbound", "ani": "tel:+15555550123", "dnis": "tel:+15555550100", "recording": false }] },
+        { "participantId": "p3", "purpose": "agent", "userId": "u-pat", "sessions": [{ "sessionId": "s3", "mediaType": "voice", "direction": "inbound", "ani": "tel:+15555550123", "dnis": "sip:5001@example.com", "recording": true }] }
+      ] },
+    { "conversationId": "00000000-0000-4000-8000-000000000002", "conversationStart": "2026-03-01T09:00:00.000Z", "conversationEnd": "2026-03-01T09:01:00.000Z", "originatingDirection": "outbound", "divisionIds": [],
+      "participants": [
+        { "participantId": "p1", "purpose": "user", "userId": "u-pat", "sessions": [{ "sessionId": "s1", "mediaType": "voice", "direction": "outbound", "ani": "tel:+15555550100", "dnis": "tel:+15555550124" }] },
+        { "participantId": "p2", "purpose": "external", "sessions": [{ "sessionId": "s2", "mediaType": "voice", "direction": "outbound", "ani": "tel:+15555550100", "dnis": "tel:+15555550124" }] }
+      ] },
+    { "conversationId": "00000000-0000-4000-8000-000000000003", "conversationStart": "2026-01-20T09:00:00.000Z", "conversationEnd": "2026-01-20T09:30:00.000Z", "originatingDirection": "inbound", "divisionIds": [],
+      "participants": [
+        { "participantId": "p1", "participantName": "Sam", "purpose": "customer", "sessions": [{ "sessionId": "s1", "mediaType": "email", "direction": "inbound", "addressFrom": "sam@example.com", "addressTo": "help@example.com" }] },
+        { "participantId": "p2", "purpose": "agent", "userId": "u-gone", "sessions": [{ "sessionId": "s2", "mediaType": "email", "direction": "inbound" }] }
+      ] },
+    { "conversationId": "00000000-0000-4000-8000-000000000004", "conversationStart": "2025-06-10T09:00:00.000Z", "conversationEnd": "2025-06-12T10:00:00.000Z", "originatingDirection": "inbound", "divisionIds": [],
+      "participants": [
+        { "participantId": "p1", "purpose": "customer", "sessions": [{ "sessionId": "s1", "mediaType": "message", "messageType": "whatsapp", "direction": "inbound", "addressFrom": "+15555550125", "addressTo": "+15555550100" }] },
+        { "participantId": "p2", "participantName": "Pat Example", "purpose": "agent", "userId": "u-pat", "sessions": [{ "sessionId": "s2", "mediaType": "message", "direction": "inbound" }] }
+      ] },
+    { "conversationId": "00000000-0000-4000-8000-000000000005", "conversationStart": "2025-06-11T09:00:00.000Z", "conversationEnd": "2025-06-11T09:01:00.000Z", "originatingDirection": "inbound", "divisionIds": [],
+      "participants": [{ "participantId": "p1", "purpose": "customer", "sessions": [{ "sessionId": "s1", "mediaType": "voice", "direction": "inbound", "ani": "tel:+15555550126", "dnis": "tel:+15555550100", "recording": true }] }] }
+  ],
+  "recordings": {
+    "00000000-0000-4000-8000-000000000001": [
+      { "id": "r1", "conversationId": "00000000-0000-4000-8000-000000000001", "startTime": "2026-03-02T10:55:10.000Z", "endTime": "2026-03-02T11:00:05.000Z", "media": "audio", "mediaSubtype": "Trunk", "fileState": "AVAILABLE", "mediaUris": { "0": { "mediaUri": "https://media.example.com/r1-0.webm?proof=1" }, "1": { "mediaUri": "https://media.example.com/r1-1.webm?proof=2" } }, "sessionId": "s1" },
+      { "id": "r2", "conversationId": "00000000-0000-4000-8000-000000000001", "startTime": "2026-03-02T10:56:00.000Z", "endTime": "2026-03-02T11:00:05.000Z", "media": "screen", "mediaSubtype": "Screen", "fileState": "AVAILABLE", "mediaUris": { "0": { "mediaUri": "https://media.example.com/r2-0.webm?proof=3" } }, "sessionId": "s3" }
+    ],
+    "00000000-0000-4000-8000-000000000003": [
+      { "id": "r3", "conversationId": "00000000-0000-4000-8000-000000000003", "media": "email", "fileState": "AVAILABLE", "emailTranscript": [{ "id": "m1", "subject": "My order", "textBody": "Where is my order?", "htmlBody": "<p>Where is my order?</p>", "from": { "email": "sam@example.com", "name": "Sam" }, "to": [{ "email": "help@example.com", "name": "" }], "cc": [], "attachments": [], "time": "2026-01-20T09:00:00.000Z" }] }
+    ],
+    "00000000-0000-4000-8000-000000000004": [
+      { "id": "r4", "conversationId": "00000000-0000-4000-8000-000000000004", "media": "messaging", "fileState": "AVAILABLE", "messagingTranscript": [{ "from": "+15555550125", "to": "+15555550100", "timestamp": "2025-06-10T09:00:00.000Z", "id": "a", "purpose": "customer", "messageText": "Hello" }, { "from": "+15555550100", "fromUser": { "id": "u-pat", "name": "Pat Example" }, "to": "+15555550125", "timestamp": "2025-06-10T09:01:00.000Z", "id": "b", "purpose": "agent", "messageText": "Hello, how can I help?" }] }
+    ],
+    "00000000-0000-4000-8000-000000000005": [
+      { "id": "r5", "conversationId": "00000000-0000-4000-8000-000000000005", "media": "audio", "fileState": "ARCHIVED", "archiveDate": "2025-09-11T09:00:00.000Z", "mediaUris": null }
+    ]
+  }
+}

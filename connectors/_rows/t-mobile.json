@@ -1,0 +1,26 @@
+{
+  "id": "t-mobile",
+  "service": "T-Mobile: Mystic Message Archival",
+  "group": "text",
+  "way": "Copy by e-mail or into a folder",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email", "s3", "upload"],
+  "readers": ["mail", "csv", "json"],
+  "copies": "The texts and MMS that Mystic Message Archival sends or saves. How its e-mails and files look isn't published: each is kept as it comes, and e-mails and tables are read into single messages where possible.",
+  "misses": "Texts from before the service was switched on, iMessage, RCS and other apps, and what the service leaves out.",
+  "needs": "Business lines at T-Mobile with the service Mystic Message Archival. T-Mobile offers it to authorities first, and to firms",
+  "official": [{ "label": "T-Mobile: Mystic Message Archival", "url": "https://www.t-mobile.com/business/solutions/productivity/message-archiving-platform" }],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["tmobile", "carrier", "sms", "mms", "text messages", "mobile", "sprint", "rsmf"],
+  "steps": [
+    { "text": "Ask T-Mobile for Mystic Message Archival for your lines, with the export through its SMTP or S3 connector.", "link": { "label": "T-Mobile: Mystic Message Archival", "url": "https://www.t-mobile.com/business/solutions/productivity/message-archiving-platform" } },
+    { "text": "For the SMTP connector, set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how. Then choose \"Copies by e-mail\" here, and give T-Mobile the mail address below.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "For the S3 connector, choose \"Files in a folder of my AWS account\" here, and give T-Mobile the folder below." },
+    { "text": "For older texts, export them in the service as CSV and upload the file here." },
+    { "text": "Look at the first messages that arrive, and compare them with the service. If your lines can't get this service, take the texts from the phones: \"iPhone: iMessage and texts\" or \"Android phone: SMS and MMS\"." }
+  ]
+}

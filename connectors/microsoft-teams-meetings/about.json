@@ -1,0 +1,28 @@
+{
+  "id": "microsoft-teams-meetings",
+  "service": "Microsoft Teams meetings and calls",
+  "group": "voice",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "The list of all calls and meetings with people, start and length; the recordings and transcripts of meetings that the chosen people organized, and of calls in which they themselves started the recording or the transcript.",
+  "misses": "Calls from more than 30 days before the first copy. Recordings of meetings in which transcription wasn't on: Microsoft's list leaves them out. Recordings and transcripts that have expired, those of meetings held in a channel, and anything said in a meeting that nobody recorded or transcribed.",
+  "needs": "An administrator, a Microsoft Teams licence, an application access policy for meetings (step 5), and the switch for transcripts in the Teams admin center (step 6)",
+  "official": [
+    { "label": "List of call records", "url": "https://learn.microsoft.com/en-us/graph/api/callrecords-cloudcommunications-list-callrecords?view=graph-rest-1.0" },
+    { "label": "People of a call", "url": "https://learn.microsoft.com/en-us/graph/api/callrecords-callrecord-list-participants_v2?view=graph-rest-1.0" },
+    { "label": "Meetings: getAllRecordings", "url": "https://learn.microsoft.com/en-us/graph/api/onlinemeeting-getallrecordings?view=graph-rest-1.0" },
+    { "label": "Meetings: getAllTranscripts", "url": "https://learn.microsoft.com/en-us/graph/api/onlinemeeting-getalltranscripts?view=graph-rest-1.0" },
+    { "label": "Calls: getAllTranscripts", "url": "https://learn.microsoft.com/en-us/graph/api/adhoccall-getalltranscripts?view=graph-rest-1.0" },
+    { "label": "Application access policy", "url": "https://learn.microsoft.com/en-us/graph/cloud-communication-online-meeting-application-access-policy" },
+    { "label": "Transcript API access", "url": "https://learn.microsoft.com/en-us/microsoftteams/meeting-transcript-api-access" },
+    { "label": "When recordings expire", "url": "https://learn.microsoft.com/en-us/microsoftteams/manage-teams-recording-expiration-policy" },
+    { "label": "When meetings expire", "url": "https://learn.microsoft.com/en-us/microsoftteams/limits-specifications-teams" },
+    { "label": "Known issues of Microsoft Graph", "url": "https://learn.microsoft.com/en-us/graph/known-issues" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "Connect early. Microsoft keeps call records for 30 days. Recordings and transcripts expire after 120 days unless your organization has set another time, and may no longer be given out once the meeting itself has expired, 60 days after it for a single one. The video of a meeting of 30 to 60 minutes is about 350 MB.",
+  "tested": "made-up data",
+  "search": ["microsoft 365", "office 365", "transcript", "recording", "teams phone"]
+}

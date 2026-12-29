@@ -1,0 +1,263 @@
+{
+ "users": [
+  {
+   "id": 11,
+   "name": "Kim Example",
+   "email": "kim@example.com",
+   "role": "end-user"
+  },
+  {
+   "id": 12,
+   "name": "Pat Example",
+   "email": "pat@example.com",
+   "role": "agent"
+  }
+ ],
+ "tickets": [
+  {
+   "url": "https://garden.zendesk.com/api/v2/tickets/3.json",
+   "id": 3,
+   "subject": "Old question",
+   "raw_subject": "Old question",
+   "description": "Old question",
+   "status": "closed",
+   "priority": "normal",
+   "type": "question",
+   "tags": [
+    "fence"
+   ],
+   "requester_id": 11,
+   "assignee_id": 12,
+   "created_at": "2024-04-01T10:00:00Z",
+   "updated_at": "2024-04-02T10:00:00Z",
+   "generated_timestamp": 1712052000,
+   "via": {
+    "channel": "email",
+    "source": {
+     "from": {
+      "address": "kim@example.com",
+      "name": "Kim Example"
+     },
+     "to": {
+      "address": "support@example.com",
+      "name": "Garden"
+     }
+    }
+   }
+  },
+  {
+   "url": "https://garden.zendesk.com/api/v2/tickets/4.json",
+   "id": 4,
+   "subject": "Deleted before",
+   "raw_subject": "Deleted before",
+   "description": "Deleted before",
+   "status": "deleted",
+   "priority": "normal",
+   "type": "question",
+   "tags": [
+    "fence"
+   ],
+   "requester_id": 11,
+   "assignee_id": 12,
+   "created_at": "2026-02-20T10:00:00Z",
+   "updated_at": "2026-02-21T10:00:00Z",
+   "generated_timestamp": 1771668000,
+   "via": {
+    "channel": "email",
+    "source": {
+     "from": {
+      "address": "kim@example.com",
+      "name": "Kim Example"
+     },
+     "to": {
+      "address": "support@example.com",
+      "name": "Garden"
+     }
+    }
+   }
+  },
+  {
+   "url": "https://garden.zendesk.com/api/v2/tickets/1.json",
+   "id": 1,
+   "subject": "Broken fence",
+   "raw_subject": "Broken fence",
+   "description": "Broken fence",
+   "status": "open",
+   "priority": "normal",
+   "type": "question",
+   "tags": [
+    "fence"
+   ],
+   "requester_id": 11,
+   "assignee_id": 12,
+   "created_at": "2026-02-27T10:00:00Z",
+   "updated_at": "2026-02-27T12:00:00Z",
+   "generated_timestamp": 1772193600,
+   "via": {
+    "channel": "email",
+    "source": {
+     "from": {
+      "address": "kim@example.com",
+      "name": "Kim Example"
+     },
+     "to": {
+      "address": "support@example.com",
+      "name": "Garden"
+     }
+    }
+   }
+  },
+  {
+   "url": "https://garden.zendesk.com/api/v2/tickets/2.json",
+   "id": 2,
+   "subject": "Call from Kim",
+   "raw_subject": "Call from Kim",
+   "description": "Call from Kim",
+   "status": "open",
+   "priority": null,
+   "type": "question",
+   "tags": [
+    "fence"
+   ],
+   "requester_id": 11,
+   "assignee_id": 12,
+   "created_at": "2026-02-28T10:00:00Z",
+   "updated_at": "2026-02-28T10:30:00Z",
+   "generated_timestamp": 1772274600,
+   "via": {
+    "channel": "voice",
+    "source": {}
+   }
+  }
+ ],
+ "comments": [
+  {
+   "ticket": 1,
+   "id": 101,
+   "type": "Comment",
+   "author_id": 11,
+   "body": "The fence is broken.",
+   "html_body": "<div class=\"zd-comment\"><p>The fence is broken.</p></div>",
+   "plain_body": "The fence is broken.",
+   "public": true,
+   "attachments": [
+    {
+     "id": 901,
+     "file_name": "fence.png",
+     "content_url": "https://garden.zendesk.com/attachments/token/abc/?name=fence.png",
+     "content_type": "image/png",
+     "size": 19,
+     "inline": false
+    }
+   ],
+   "audit_id": 1101,
+   "via": {
+    "channel": "email",
+    "source": {
+     "from": {
+      "address": "kim@example.com",
+      "name": "Kim Example"
+     },
+     "to": {
+      "address": "support@example.com",
+      "name": "Garden"
+     }
+    }
+   },
+   "created_at": "2026-02-27T10:00:00Z"
+  },
+  {
+   "ticket": 1,
+   "id": 102,
+   "type": "Comment",
+   "author_id": 12,
+   "body": "We come tomorrow.",
+   "html_body": "<div class=\"zd-comment\"><p>We come tomorrow.</p></div>",
+   "plain_body": "We come tomorrow.",
+   "public": true,
+   "attachments": [],
+   "audit_id": 1102,
+   "via": {
+    "channel": "web",
+    "source": {
+     "from": {},
+     "to": {
+      "name": "Kim Example",
+      "address": "kim@example.com"
+     }
+    }
+   },
+   "created_at": "2026-02-27T11:00:00Z"
+  },
+  {
+   "ticket": 1,
+   "id": 103,
+   "type": "Comment",
+   "author_id": 12,
+   "body": "Bring the long ladder.",
+   "html_body": "<div class=\"zd-comment\"><p>Bring the long ladder.</p></div>",
+   "plain_body": "Bring the long ladder.",
+   "public": false,
+   "attachments": [],
+   "audit_id": 1103,
+   "via": {
+    "channel": "web",
+    "source": {
+     "from": {},
+     "to": {}
+    }
+   },
+   "created_at": "2026-02-27T12:00:00Z"
+  },
+  {
+   "ticket": 2,
+   "id": 201,
+   "type": "VoiceComment",
+   "author_id": 11,
+   "body": "Call from +1 (555) 555-0123",
+   "html_body": "<div class=\"zd-comment\"><p>Call from +1 (555) 555-0123</p></div>",
+   "plain_body": "Call from +1 (555) 555-0123",
+   "public": true,
+   "attachments": [],
+   "audit_id": 1201,
+   "via": {
+    "channel": "voice",
+    "source": {}
+   },
+   "created_at": "2026-02-28T10:00:00Z",
+   "data": {
+    "from": "+15555550123",
+    "to": "+15555550100",
+    "recording_url": "https://recordings.example.com/calls/CA1",
+    "transcription_text": "Hello, this is Kim.",
+    "call_duration": 42
+   }
+  },
+  {
+   "ticket": 3,
+   "id": 301,
+   "type": "Comment",
+   "author_id": 11,
+   "body": "Do you plant trees?",
+   "html_body": "<div class=\"zd-comment\"><p>Do you plant trees?</p></div>",
+   "plain_body": "Do you plant trees?",
+   "public": true,
+   "attachments": [],
+   "audit_id": 1301,
+   "via": {
+    "channel": "email",
+    "source": {
+     "from": {
+      "address": "kim@example.com",
+      "name": "Kim Example"
+     },
+     "to": {
+      "address": "support@example.com",
+      "name": "Garden"
+     }
+    }
+   },
+   "created_at": "2024-04-01T10:00:00Z"
+  }
+ ]
+}

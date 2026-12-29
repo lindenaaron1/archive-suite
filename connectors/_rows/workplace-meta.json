@@ -1,0 +1,19 @@
+{
+  "id": "workplace-meta",
+  "service": "Workplace from Meta",
+  "group": "chat",
+  "way": "Closed",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "An export that was made before June 2026",
+  "official": [{ "label": "Workplace from Meta", "url": "https://forwork.meta.com/meta-workplace/" }],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["facebook workplace", "facebook at work", "work chat", "workplace chat"],
+  "reason": "Meta closed Workplace. Its content could be read and exported until May 31, 2026, and was deleted after that.",
+  "instead": "If you saved an export before that, upload it. The archive keeps every file as it is, and reads tables where it can."
+}

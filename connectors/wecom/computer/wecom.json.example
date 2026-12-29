@@ -1,0 +1,9 @@
+{
+  "corpId": "your company ID",
+  "secretFile": "secret.txt",
+  "sdk": "C:/wecom/WeWorkFinanceSdk.dll",
+  "keys": { "1": "key-1.pem" },
+  "out": "out",
+  "proxy": "",
+  "proxyLogin": ""
+}

@@ -1,0 +1,20 @@
+{
+  "id": "att-message-archiving",
+  "service": "AT&T Message Archiving",
+  "group": "text",
+  "way": "AT&T sends each text",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "New SMS and MMS of the AT&T lines, sent and received, with pictures and files.",
+  "misses": "Texts from before the service was switched on, iMessage, RCS and other apps, and calls. The words and the files of an MMS come as two entries.",
+  "needs": "Business lines at AT&T with the paid service AT&T Message Archiving. Ask AT&T whether they still set up the transfer to your own server",
+  "limits": "If the archive can't take a text, AT&T tries again every hour for five days and then deletes it. If your lines can't get this service, take the texts from the phones: \"iPhone: iMessage and texts\" or \"Android phone: SMS and MMS\".",
+  "official": [
+    { "label": "Interface setup guide", "url": "https://asecare.att.com/tutorials/att-message-archiving-interface-setup-guide/?product=AT" },
+    { "label": "AT&T Message Archiving", "url": "https://asecare.att.com/product/care-support-for-att-message-archiving/" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["att", "at&t", "carrier", "sms", "mms", "text messages", "mobile"]
+}

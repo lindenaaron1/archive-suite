@@ -1,0 +1,18 @@
+{
+  "id": "telus",
+  "service": "TELUS texts",
+  "group": "text",
+  "way": "Archiving by the carrier",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "Business lines at TELUS",
+  "official": [{ "label": "Microsoft: TELUS network data, through a partner", "url": "https://learn.microsoft.com/en-us/purview/archive-telus-network-data" }],
+  "sure": "B",
+  "tested": "made-up data",
+  "search": ["koodo", "carrier", "sms", "mms", "text messages", "mobile"],
+  "reason": "Texts of TELUS lines are archived through a partner that TELUS sends them to. No way in for a customer was found.",
+  "instead": "Take the texts from the phone itself: \"iPhone: iMessage and texts\" or \"Android phone: SMS and MMS\". The carrier doesn't matter there. If your archiving partner can send a copy of each text by e-mail or as files, \"Any e-mail service: journal copy\" and \"Any service: files\" take them."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "stocktwits",
+  "service": "Stocktwits",
+  "group": "social",
+  "way": "No way in",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "For businesses: Stocktwits Enterprise, on request",
+  "official": [
+    { "label": "Stocktwits for developers", "url": "https://api.stocktwits.com/developers" },
+    { "label": "Stocktwits: plans", "url": "https://help.stocktwits.com/c/stocktwits-edge/stocktwits-edge/plans-compared" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["stock twits", "stocktwits"],
+  "reason": "Stocktwits takes no new registrations for its interface. Businesses get one only with the Enterprise plan, on request, and it isn't described in public.",
+  "instead": "Posts are public: add the address of your profile under \"Website or public page\". The archive then takes a picture of it regularly."
+}

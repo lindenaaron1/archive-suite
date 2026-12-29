@@ -1,0 +1,25 @@
+{
+  "id": "x-archive",
+  "service": "X",
+  "group": "social",
+  "way": "X's data archive",
+  "order": 2,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "readers": ["x"],
+  "quietDays": 0,
+  "copies": "All your posts since the account began, with pictures and videos, and your direct messages. It costs nothing.",
+  "misses": "Posts of others that mention you, chats that are encrypted from end to end, and everything after the day you asked for the archive.",
+  "needs": "Your own account at X",
+  "official": [{ "label": "How to download your X archive", "url": "https://help.x.com/en/managing-your-account/how-to-download-your-x-archive" }],
+  "sure": "B",
+  "limits": "X can take some days to make the archive, and makes a new one only after some time. If the archive comes in several ZIP files, put all of them in together. If you enter an account by Upload, enter the same one for all of them.",
+  "tested": "made-up data",
+  "review": true,
+  "search": ["twitter", "tweets", "data archive", "zip"],
+  "steps": [
+    { "text": "On x.com open More, Settings and privacy, Your account, Download an archive of your data. Type your password, confirm your e-mail address if X asks for it, and press Request archive.", "link": { "label": "Your account at X", "url": "https://x.com/settings/download_your_data" } },
+    { "text": "X tells you when the file is ready. Download the ZIP file and put it into the archive as it is. Do it again whenever you want newer things; what is there already isn't stored twice." }
+  ]
+}

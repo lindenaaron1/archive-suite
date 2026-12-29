@@ -1,0 +1,26 @@
+{
+  "id": "iphone-messages-windows",
+  "service": "iPhone: iMessage and texts",
+  "group": "text",
+  "way": "Computer helper on a Windows PC",
+  "order": 2,
+  "mark": "one-click",
+  "type": "feed",
+  "doors": ["computer"],
+  "copies": "iMessage, SMS, MMS and RCS with pictures, each time you back the iPhone up to the PC by cable.",
+  "misses": "Messages deleted before a backup, and everything since the last one. With Messages in iCloud a backup may hold only part of the messages.",
+  "needs": "A PC with Windows 10 or 11, and a backup of the iPhone by cable each time: the iPhone asks for its passcode",
+  "official": [
+    { "label": "Apple: back up your iPhone with a computer", "url": "https://support.apple.com/en-us/118426" },
+    { "label": "Apple: back up your iPhone with Windows", "url": "https://support.apple.com/en-us/108967" },
+    { "label": "Apple: what a backup leaves out", "url": "https://support.apple.com/en-us/108771" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["sms", "imessage", "texts", "apple", "ios", "windows"],
+  "steps": [
+    { "text": "Press Add a computer, and paste the line into the computer helper." },
+    { "text": "Connect the iPhone by cable and make a backup of all its data on this PC. The helper reads each new backup by itself." }
+  ]
+}

@@ -1,0 +1,3 @@
+"cdrRecordType","globalCallID_callManagerId","globalCallID_callId","nodeId","directoryNum","callIdentifier","dateTimeStamp","numberPacketsSent","numberPacketsLost","jitter","latency","pkid","deviceName"
+INTEGER,INTEGER,INTEGER,INTEGER,VARCHAR(50),INTEGER,INTEGER,INTEGER,INTEGER,INTEGER,INTEGER,UNIQUEIDENTIFIER,VARCHAR(129)
+2,1,104001,1,"2100",27312001,1772460437,9250,0,2,0,"22222222-aaaa-4bbb-8ccc-000000000001","SEP000000000001"

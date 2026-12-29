@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For the test file only. Nothing of this is in the app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- To find the talk that the made-up picture message of the test belongs to. -->
+    <uses-permission android:name="android.permission.READ_SMS" />
+
+    <application>
+        <!-- Called by android/emulator/run.ts through adb, while the app lives. -->
+        <receiver
+            android:name="io.github.lindenaaron1.archivesuite.Writer"
+            android:exported="true" />
+    </application>
+</manifest>

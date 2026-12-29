@@ -1,0 +1,208 @@
+{
+ "texts": [
+  {
+   "ownerPhoneNumber": "+15555550100",
+   "contactPhoneNumbers": [
+    "+15555550123"
+   ],
+   "authorPhoneNumber": "+15555550123",
+   "authorExternalUserKey": null,
+   "id": "m1",
+   "timestamp": "2026-03-02T10:30:00.000Z",
+   "direction": "IN",
+   "deliveryStatuses": [],
+   "body": "When do you come?"
+  },
+  {
+   "ownerPhoneNumber": "+15555550100",
+   "contactPhoneNumbers": [
+    "+15555550123"
+   ],
+   "authorPhoneNumber": "+15555550100",
+   "authorExternalUserKey": "user-pat",
+   "id": "m2",
+   "timestamp": "2026-03-01T09:00:00.000Z",
+   "direction": "OUT",
+   "deliveryStatuses": [],
+   "body": "Here is a picture.",
+   "media": [
+    {
+     "id": "media-1",
+     "filename": "garden.jpg",
+     "contentType": "image/jpeg",
+     "size": 17
+    }
+   ]
+  },
+  {
+   "ownerPhoneNumber": "+15555550100",
+   "contactPhoneNumbers": [
+    "+15555550124"
+   ],
+   "authorPhoneNumber": "+15555550124",
+   "authorExternalUserKey": null,
+   "id": "m3",
+   "timestamp": "2026-02-27T09:00:00.000Z",
+   "direction": "IN",
+   "deliveryStatuses": [],
+   "body": "Hello"
+  },
+  {
+   "ownerPhoneNumber": "+15555550100",
+   "contactPhoneNumbers": [
+    "+15555550124"
+   ],
+   "authorPhoneNumber": "+15555550124",
+   "authorExternalUserKey": null,
+   "id": "m4",
+   "timestamp": "2025-06-01T09:00:00.000Z",
+   "direction": "IN",
+   "deliveryStatuses": [],
+   "body": "An old one"
+  },
+  {
+   "ownerPhoneNumber": "+15555550100",
+   "contactPhoneNumbers": [
+    "+15555550124"
+   ],
+   "authorPhoneNumber": "+15555550124",
+   "authorExternalUserKey": null,
+   "id": "m5",
+   "timestamp": "2026-02-26T09:00:00.000Z",
+   "direction": "IN",
+   "deliveryStatuses": [],
+   "deletedTimestamp": "2026-02-26T10:00:00.000Z"
+  }
+ ],
+ "calls": [
+  {
+   "conversationSpaceId": "space-1",
+   "accountKey": "2930718022414574861",
+   "callCreated": "2026-03-02T09:00:00.000Z",
+   "callAnswered": "2026-03-02T09:00:10.000Z",
+   "callEnded": "2026-03-02T09:03:10.000Z",
+   "direction": "INBOUND",
+   "caller": {
+    "name": "KIM EXAMPLE",
+    "number": "+15555550123",
+    "legId": "leg-2",
+    "type": {
+     "value": "PHONE_NUMBER",
+     "phoneNumberId": "pn-1",
+     "number": "+15555550100"
+    }
+   },
+   "callerOutcome": "NORMAL",
+   "participants": [
+    {
+     "name": "Pat Example",
+     "number": "1001",
+     "legId": "leg-1",
+     "type": {
+      "value": "LINE",
+      "lineId": "line-1",
+      "userKey": "user-pat",
+      "userEmailAddress": "pat@example.com",
+      "userFirstName": "Pat",
+      "userLastName": "Example"
+     },
+     "recordingId": "rec-1",
+     "transcriptIds": [
+      "tr-1"
+     ]
+    }
+   ]
+  },
+  {
+   "conversationSpaceId": "space-2",
+   "accountKey": "2930718022414574861",
+   "callCreated": "2025-04-01T14:00:00.000Z",
+   "callEnded": "2025-04-01T14:00:20.000Z",
+   "direction": "OUTBOUND",
+   "caller": {
+    "name": "Pat Example",
+    "number": "1001",
+    "legId": "leg-1",
+    "type": {
+     "value": "LINE",
+     "lineId": "line-1",
+     "userKey": "user-pat",
+     "userEmailAddress": "pat@example.com",
+     "userFirstName": "Pat",
+     "userLastName": "Example"
+    }
+   },
+   "callerOutcome": "MISSED",
+   "participants": []
+  }
+ ],
+ "transcripts": {
+  "tr-1": {
+   "version": "1",
+   "results": [
+    {
+     "type": "utterances",
+     "transcript": "Hello, Kim here.",
+     "final": true,
+     "startTimeMs": 3000,
+     "endTimeMs": 4000,
+     "channel": 1
+    },
+    {
+     "type": "utterances",
+     "transcript": "Good morning.",
+     "final": true,
+     "startTimeMs": 100,
+     "endTimeMs": 900,
+     "channel": 0
+    }
+   ]
+  }
+ },
+ "voicemails": [
+  {
+   "voicemailId": "vm-1",
+   "voicemailboxId": "box-1",
+   "organizationId": "org-1",
+   "accountKey": "2930718022414574861",
+   "extensionName": "Pat Example",
+   "extensionNumber": "1001",
+   "calledNumber": "+15555550100",
+   "callerName": "Kim Example",
+   "callerNumber": "+15555550123",
+   "durationMs": 9000,
+   "timestamp": "2026-02-28T08:00:00.000Z",
+   "status": "NEW",
+   "transcriptionStatus": "SUCCESS",
+   "words": "Please call me back."
+  }
+ ],
+ "faxes": [
+  {
+   "way": "INCOMING",
+   "faxId": "fax-1",
+   "callerIdName": "Lee Example",
+   "callerIdNumber": "+15555550125",
+   "receivedTime": "2026-02-28T07:00:00.000Z",
+   "pageCount": 2,
+   "fileSize": 18,
+   "virtualFaxMachineId": "machine-1",
+   "read": false,
+   "type": "INCOMING"
+  },
+  {
+   "way": "OUTGOING",
+   "faxId": "fax-2",
+   "callerIdName": "Garden",
+   "callerIdNumber": "+15555550100",
+   "creationTime": "2026-02-27T07:00:00.000Z",
+   "lastUpdatedTime": "2026-02-27T07:01:00.000Z",
+   "pageCount": 1,
+   "virtualFaxMachineId": "machine-1",
+   "type": "OUTGOING",
+   "status": "SENT",
+   "userKey": "user-pat",
+   "pagesSent": 1
+  }
+ ]
+}

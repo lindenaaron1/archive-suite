@@ -1,0 +1,18 @@
+{
+  "id": "qq",
+  "service": "QQ",
+  "group": "chat",
+  "way": "No way in",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "An account at QQ",
+  "official": [{ "label": "QQ", "url": "https://im.qq.com/" }],
+  "sure": "B",
+  "tested": "made-up data",
+  "search": ["tencent qq", "tencent"],
+  "reason": "No public description of an interface for the chats of an account was found, and no official one of an export.",
+  "instead": "If the service can give you a file with the messages, such as CSV or e-mails, upload it: the archive reads single messages out of it where it can, and keeps the file as it is. If it can send a copy of each message by e-mail, use \"Any e-mail service: journal copy\". Pictures of single chats can be uploaded too."
+}

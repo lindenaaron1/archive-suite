@@ -1,0 +1,18 @@
+{
+  "id": "slack-discovery",
+  "service": "Slack Enterprise: Discovery API",
+  "group": "chat",
+  "way": "Discovery API",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "Slack Enterprise and an app that Slack has approved",
+  "official": [{ "label": "A guide to Slack's Discovery APIs", "url": "https://slack.com/help/articles/360002079527-A-guide-to-Slacks-Discovery-APIs" }],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "search": ["slack enterprise grid", "ediscovery"],
+  "reason": "Slack opens this interface only to apps of partners it has approved, and doesn't publish how it works.",
+  "instead": "Use the direct connection, which reaches all public channels and the chats of the person who installs it, and Slack's own export of all channels and conversations as a second way."
+}

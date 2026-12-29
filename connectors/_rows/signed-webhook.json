@@ -1,0 +1,26 @@
+{
+  "id": "signed-webhook",
+  "service": "Any service: webhook",
+  "group": "web",
+  "way": "Signed webhook",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["webhook"],
+  "readers": ["json", "csv", "mail"],
+  "copies": "Every message that is sent to the address of the connection.",
+  "misses": "What was sent before, and what the other side doesn't send.",
+  "needs": "A program or automation service that can send a signed request",
+  "official": [],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["zapier", "automation", "api", "hmac"],
+  "steps": [
+    { "text": "Use a program of your own, or an automation service with a step that can run code: the sender has to work out a signature for every request." },
+    { "text": "Send each message with POST and the header Content-Type: application/json. The body is one message or a list of messages, with these names: id, sentAt (date and time with the time zone, like 2026-01-01T12:00:00Z), from, to and text; if you have them, also fromName, toName, subject, conversation and direction (in or out)." },
+    { "text": "Add two headers to every request. x-archive-time is the time now, in seconds since 1970. x-archive-signature is sha256= followed by the HMAC-SHA256, in small hexadecimal letters, of the time, a dot and the body exactly as it is sent. The key of the HMAC is the key of this connection." },
+    { "text": "Check your signing before you send a real message: with the key made-up-key, the time 1767225600 and the body {\"id\":\"1\"} the header x-archive-signature is sha256=9b786f7cbc6efa9a0bcecc2d12b0b6daf8dc1c2be93f5364ac4bfd3c1f28877d" },
+    { "text": "The answer 200 says the request is kept and will be copied. 401 says the signature or the time is wrong; the time may be five minutes off at the most. After any other answer send the same request again later: a message that comes twice is kept once." }
+  ]
+}

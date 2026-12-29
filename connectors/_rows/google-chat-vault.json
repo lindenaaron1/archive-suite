@@ -1,0 +1,58 @@
+{
+  "id": "google-chat-vault",
+  "service": "Google Chat",
+  "group": "chat",
+  "way": "Google Vault export",
+  "order": 2,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": [
+    "upload",
+    "s3",
+    "sftp"
+  ],
+  "readers": [
+    "google-chat",
+    "mail"
+  ],
+  "quietDays": 0,
+  "copies": "Chats with people, times, words and files, and the name of the space.",
+  "misses": "What Vault no longer keeps. Messages written while the history of a chat was off. Messages in spaces that belong to another organization. And everything after the export: make a new one from time to time.",
+  "needs": "Google Workspace with Google Vault and an administrator",
+  "official": [
+    {
+      "label": "What is in a Vault export",
+      "url": "https://knowledge.workspace.google.com/vault/exports/vault-export-contents"
+    },
+    {
+      "label": "How to export from Vault",
+      "url": "https://knowledge.workspace.google.com/vault/exports/export-data-from-vault"
+    }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "Google deletes an export 15 days after you started it, and stops one that takes longer than 24 hours. If your organization asks for multi-party approval, a second administrator has to agree before the export starts.",
+  "tested": "made-up data",
+  "search": [
+    "google vault",
+    "google workspace"
+  ],
+  "steps": [
+    {
+      "text": "Open Google Vault, make a matter, and search for the people and the time you want. Then press Export. In some firms a second administrator has to approve it.",
+      "link": {
+        "label": "Google Vault",
+        "url": "https://vault.google.com"
+      }
+    },
+    {
+      "text": "Choose MBOX as the format. PST files are stored too, but they can't be read into single messages."
+    },
+    {
+      "text": "When the export is ready, download all of its files: the ZIP or MBOX files and the metadata CSV. Put them into the archive together. Do it within 15 days; Google deletes the export then."
+    },
+    {
+      "text": "Does it say \"Export contains partial results\"? Download what is there, then press Continue export, and download that one too. Repeat this until nothing is left."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "slack",
+  "service": "Slack",
+  "group": "chat",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Messages of all public channels, and of the private channels, group chats and direct messages of the person who installs the app, with answers in threads, files and edits. Deletions too, if the signing secret is given.",
+  "misses": "Private channels and direct messages in which this person doesn't take part. An edit older than 2 days, a new answer in a thread older than 30 days, and deletions, if the signing secret isn't given. Reactions.",
+  "needs": "A workspace in which you may install an app of your own",
+  "official": [
+    { "label": "conversations.history", "url": "https://docs.slack.dev/reference/methods/conversations.history/" },
+    { "label": "conversations.replies", "url": "https://docs.slack.dev/reference/methods/conversations.replies/" },
+    { "label": "Limits", "url": "https://docs.slack.dev/apis/web-api/rate-limits/" },
+    { "label": "Checking the signature", "url": "https://docs.slack.dev/authentication/verifying-requests-from-slack/" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "One connection holds about 3,000 channels and chats. Slack answers about 50 questions a minute, and each look asks for every channel: with 1,000 channels a look takes about 20 minutes. On the free plan Slack hides messages and files older than 90 days and deletes them after one year.",
+  "tested": "made-up data",
+  "search": ["channels", "direct messages", "workspace"]
+}

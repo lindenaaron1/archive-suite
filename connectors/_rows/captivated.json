@@ -1,0 +1,19 @@
+{
+  "id": "captivated",
+  "service": "Captivated",
+  "group": "text",
+  "way": "No way in",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "An account at Captivated",
+  "official": [{ "label": "Captivated: API connectors", "url": "https://captivated.works/features/api-connectors/" }],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["captivated texting", "webchat", "sms"],
+  "reason": "Captivated describes an interface that sends texts, and webhooks for automation events, as an add-on to the plan. An export, or a way to fetch all messages, isn't described.",
+  "instead": "If the service can give you a file with the messages, such as CSV or e-mails, upload it: the archive reads single messages out of it where it can, and keeps the file as it is. If it can send a copy of each message by e-mail, use \"Any e-mail service: journal copy\"."
+}

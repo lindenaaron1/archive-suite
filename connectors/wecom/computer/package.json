@@ -1,0 +1,10 @@
+{
+  "name": "archive-wecom",
+  "description": "Fetches the kept chats of WeCom with WeCom's own SDK and writes them into ZIP files for the archive.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.20" },
+  "scripts": { "start": "node wecom.mjs" },
+  "dependencies": { "koffi": "3.5.1" }
+}

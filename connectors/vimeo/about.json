@@ -1,0 +1,21 @@
+{
+  "id": "vimeo",
+  "service": "Vimeo",
+  "group": "social",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "All videos of the account with title, description and who may see them, the video files, all comments with their answers, and captions with their words. A note when a video is deleted.",
+  "misses": "What a title or a comment said before it was changed between two looks, live chats, preview pictures, folders and showcases, versions of a video file from before the first copy, and files of videos that Vimeo has put into cold storage.",
+  "needs": "A Vimeo account and its owner. Vimeo gives the video files only with the plans Professional, Studio or Enterprise, and of the older plans with Standard or higher. Titles, comments and captions come with every plan",
+  "official": [
+    { "label": "Videos", "url": "https://developer.vimeo.com/api/reference/videos" },
+    { "label": "Access token", "url": "https://developer.vimeo.com/api/authentication" },
+    { "label": "Limits", "url": "https://developer.vimeo.com/guidelines/rate-limiting" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Comments of a new video are read each day, those of an older one each week, and at once when their number changes.",
+  "tested": "made-up data",
+  "search": ["vimeo", "video", "videos", "captions", "comments"]
+}

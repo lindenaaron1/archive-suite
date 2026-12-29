@@ -1,0 +1,28 @@
+{
+  "users": [
+    { "id": "20", "name": "Garden Shop", "username": "gardenshop", "public_metrics": { "tweet_count": 1234, "followers_count": 5 } },
+    { "id": "31", "name": "Kim Example", "username": "kimexample" },
+    { "id": "32", "name": "Lee Guest", "username": "leeguest" }
+  ],
+  "tweets": [
+    { "id": "503", "text": "Come and see our https://t.co/abc", "author_id": "20", "created_at": "2026-02-27T09:00:00.000Z", "conversation_id": "503", "edit_history_tweet_ids": ["503"], "attachments": { "media_keys": ["3_1", "7_2"] }, "note_tweet": { "text": "Come and see our roses. This is the whole long text." } },
+    { "id": "502", "text": "@kimexample yes, from March on", "author_id": "20", "created_at": "2026-02-20T09:00:00.000Z", "conversation_id": "601", "edit_history_tweet_ids": ["502"], "referenced_tweets": [{ "type": "replied_to", "id": "601" }] },
+    { "id": "501", "text": "Hello, X", "author_id": "20", "created_at": "2019-05-01T09:00:00.000Z", "conversation_id": "501", "edit_history_tweet_ids": ["501"] }
+  ],
+  "mentions": [
+    { "id": "603", "text": "@gardenshop thanks!", "author_id": "31", "created_at": "2026-02-28T09:00:00.000Z", "conversation_id": "603", "edit_history_tweet_ids": ["603"] },
+    { "id": "602", "text": "@gardenshop open today?", "author_id": "32", "created_at": "2026-02-26T09:00:00.000Z", "conversation_id": "602", "edit_history_tweet_ids": ["602"] },
+    { "id": "601", "text": "@gardenshop do you sell tulips?", "author_id": "31", "created_at": "2026-02-20T08:00:00.000Z", "conversation_id": "601", "edit_history_tweet_ids": ["601"] }
+  ],
+  "media": [
+    { "media_key": "3_1", "type": "photo", "url": "https://pbs.twimg.com/media/rose.jpg" },
+    { "media_key": "7_2", "type": "video", "preview_image_url": "https://pbs.twimg.com/ext/pre.jpg", "variants": [{ "content_type": "application/x-mpegURL", "url": "https://video.twimg.com/v/list.m3u8" }, { "bit_rate": 632000, "content_type": "video/mp4", "url": "https://video.twimg.com/v/small.mp4?tag=12" }, { "bit_rate": 2176000, "content_type": "video/mp4", "url": "https://video.twimg.com/v/large.mp4?tag=12" }] },
+    { "media_key": "3_9", "type": "photo", "url": "https://ton.x.com/dm/list.png" }
+  ],
+  "dms": [
+    { "id": "904", "event_type": "MessageCreate", "text": "Welcome, all", "sender_id": "20", "dm_conversation_id": "7788", "created_at": "2026-03-01T12:00:00.000Z" },
+    { "id": "903", "event_type": "ParticipantsJoin", "participant_ids": ["32"], "sender_id": "20", "dm_conversation_id": "7788", "created_at": "2026-03-01T11:00:00.000Z" },
+    { "id": "902", "event_type": "MessageCreate", "text": "Here is the list", "sender_id": "20", "dm_conversation_id": "20-31", "created_at": "2026-02-28T12:01:00.000Z", "attachments": { "media_keys": ["3_9"] } },
+    { "id": "901", "event_type": "MessageCreate", "text": "Do you have a list?", "sender_id": "31", "dm_conversation_id": "20-31", "created_at": "2026-02-28T12:00:00.000Z" }
+  ]
+}

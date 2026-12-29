@@ -1,0 +1,23 @@
+{
+  "id": "miro",
+  "service": "Miro",
+  "group": "notes",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Every change of every item on all boards of the company with its words, all comments, what was deleted, and once a day each changed board, that the person who signed in can open, as a file, with a list of who viewed or changed it. The talks with Miro's own AI too, if you choose it.",
+  "misses": "Files of boards that the person who signed in can't open (their changes are copied all the same), changes from before the time for which Miro keeps its logs, talks with Miro's own AI from before its logs were switched on and those through outside AI programs, what Miro's logs of its AI leave out (pictures, files and blocked questions), and pictures and files on a board as files of their own.",
+  "needs": "Miro with the Enterprise plan, and a Company Admin. Miro's list of permissions gives the logs of changes and comments only with the add-on Enterprise Guard, so ask Miro whether your plan has them. The talks with Miro's AI need this add-on too. Whole boards need eDiscovery switched on, and private boards the permissions of a Content Admin",
+  "official": [
+    { "label": "Permissions and plans", "url": "https://developers.miro.com/reference/scopes" },
+    { "label": "Content logs", "url": "https://developers.miro.com/reference/enterprise-board-content-item-logs-fetch" },
+    { "label": "Whole boards", "url": "https://developers.miro.com/reference/enterprise-create-board-export" },
+    { "label": "Talks with Miro's AI", "url": "https://developers.miro.com/reference/enterprise-get-ai-interaction-logs" },
+    { "label": "Limits", "url": "https://developers.miro.com/reference/rate-limiting" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "Miro keeps the logs for 30 days unless a Company Admin chooses 90, 180 or 365 days. If its list of boards ends too early, the boards behind the end aren't copied as files, and the connection says so. Without Enterprise Guard Miro makes the files of one job at a time, so the first copy of many boards takes long. The changes and comments of all boards are copied.",
+  "tested": "made-up data",
+  "search": ["miro", "whiteboard", "boards", "sticky notes", "comments"]
+}

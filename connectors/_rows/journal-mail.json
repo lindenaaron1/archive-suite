@@ -1,0 +1,27 @@
+{
+  "id": "journal-mail",
+  "service": "Any e-mail service: journal copy",
+  "group": "email",
+  "way": "Copy by e-mail",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email"],
+  "readers": ["mail"],
+  "copies": "Every e-mail the service sends a copy of, with attachments, and hidden recipients where the service names them.",
+  "misses": "E-mails from before the copy was switched on.",
+  "needs": "A mail service with journaling or a rule that sends a copy of each e-mail; a domain of your own for the archive's mail address",
+  "official": [
+    { "label": "Microsoft 365: journaling", "url": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/journaling/journaling" },
+    { "label": "Google Workspace: third-party archiving", "url": "https://knowledge.workspace.google.com/admin/gmail/advanced/integrate-gmail-with-a-3rd-party-archiving-solution" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["journaling", "exchange", "imap", "outlook", "hosted mail", "domino", "groupwise"],
+  "steps": [
+    { "text": "Set up the archive's own mail address first: run the setup again with the option for a mail domain. The mail guide shows how.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "In your mail service, open the journaling or compliance settings, and add a rule that sends a copy of every e-mail to the address below." },
+    { "text": "Only for Microsoft 365 and Exchange: when the first report arrives, this page names who sent or signed it, and asks whether that is yours. Anybody who knows the address could send a false report. So until you confirm the sender, each report is kept unopened, with the e-mail as an attachment. If the page says that nothing proves who sent the reports, you can choose to open them with \"Open reports that nothing proves\" on this page. Read its warning first. The mail guide says more. This was never tried with a real report.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } }
+  ]
+}

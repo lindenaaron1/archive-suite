@@ -1,0 +1,32 @@
+{
+  "id": "whatsapp-export",
+  "service": "WhatsApp, private",
+  "group": "chat",
+  "way": "Export chat",
+  "order": 1,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "quietDays": 0,
+  "readers": ["whatsapp-export"],
+  "copies": "One chat or group for each file: the messages with names and times, and the pictures, films, voice messages and documents that WhatsApp puts beside them.",
+  "misses": "All chats you don't export, older messages and files that WhatsApp leaves out of a long chat, reactions, messages to be seen only once, and everything after the export. Words that were deleted or replaced before the export.",
+  "needs": "The WhatsApp app on your phone",
+  "official": [
+    { "label": "WhatsApp: export a chat on Android", "url": "https://faq.whatsapp.com/1180414079177245/?cms_platform=android" },
+    { "label": "WhatsApp: export a chat on iPhone", "url": "https://faq.whatsapp.com/1180414079177245/?cms_platform=iphone" },
+    { "label": "WhatsApp: restricted chat", "url": "https://faq.whatsapp.com/715385484388016/" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "limits": "WhatsApp doesn't describe the layout of the file, and it differs with the language of the phone, so the original file is always kept too. The messages have no numbers: a message that was edited, or a chat that was renamed since the last export, is stored once more. Times are those of the phone, on many phones only to the minute; the archive reads them in the time zone of its settings. If a file doesn't show which number is the day and which is the month, it isn't guessed: the page Upload asks you, and in the other ways the archive tells you what to do. A text file that was cut off can't be recognized as such, so send the ZIP file where you can: damage to a ZIP file is noticed. A chat may have up to 1,000,000 messages. If more than one person brings such exports, use one connection for each, or by Upload one account name for each. Otherwise two people's chats with the same contact become one.",
+  "tested": "made-up data",
+  "search": ["whatsapp", "whats app", "chat", "export chat", "_chat.txt", "zip"],
+  "steps": [
+    { "text": "On Android open the chat, then the three dots, More, Export chat. On an iPhone open the chat, tap its name at the top, then Export chat.", "link": { "label": "How WhatsApp describes it", "url": "https://faq.whatsapp.com/1180414079177245/" } },
+    { "text": "Choose to include media (all of it, if the phone lets you pick), and save the file or send it to yourself. Always make the same choice for the same chat, or its messages with files are stored once more." },
+    { "text": "Put the file into the archive as it is, the ZIP or the text. Don't change its name: it says with whom the chat was." },
+    { "text": "Do this for each chat, and again whenever you want newer messages. What is there already isn't stored twice." },
+    { "text": "If WhatsApp doesn't let you export a chat, Restricted chat (before: Advanced chat privacy) is switched on in it. In a chat of two either person can switch it off, in a group only an administrator.", "link": { "label": "WhatsApp: restricted chat", "url": "https://faq.whatsapp.com/715385484388016/" } }
+  ]
+}

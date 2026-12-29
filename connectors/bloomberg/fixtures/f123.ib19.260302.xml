@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FileDump>
+<Version>IB19</Version>
+<Conversation Perspective="">
+<RoomID>PCHAT-0x1000002A4B7C1</RoomID>
+<StartTime>03/01/2026 14:00:00</StartTime>
+<StartTimeUTC>1772373600</StartTimeUTC>
+<ParticipantEntered><User><LoginName>PSAMPLE1</LoginName><FirstName>PAT</FirstName><LastName>SAMPLE</LastName><CompanyName>SAMPLE ADVISERS</CompanyName><EmailAddress>PSAMPLE1@bloomberg.example</EmailAddress><CorporateEmailAddress>pat@example.com</CorporateEmailAddress></User><DateTime>03/01/2026 14:00:00</DateTime><DateTimeUTC>1772373600</DateTimeUTC><ConversationID>PCHAT-0x1000002A4B7C1</ConversationID></ParticipantEntered>
+<ParticipantEntered><User><LoginName>KMUSTER</LoginName><FirstName>KIM</FirstName><LastName>MUSTER</LastName><CompanyName>MUSTER AG</CompanyName><EmailAddress>KMUSTER@bloomberg.example</EmailAddress><CorporateEmailAddress>kim@example.net</CorporateEmailAddress></User><DateTime>03/01/2026 14:00:04</DateTime><DateTimeUTC>1772373604</DateTimeUTC><ConversationID>PCHAT-0x1000002A4B7C1</ConversationID></ParticipantEntered>
+<Message><User><LoginName>PSAMPLE1</LoginName><FirstName>PAT</FirstName><LastName>SAMPLE</LastName><CompanyName>SAMPLE ADVISERS</CompanyName><EmailAddress>PSAMPLE1@bloomberg.example</EmailAddress><CorporateEmailAddress>pat@example.com</CorporateEmailAddress></User><DateTime>03/01/2026 14:01:10</DateTime><DateTimeUTC>1772373670</DateTimeUTC><Content>Good morning Kim, where are the 5s of 31 &amp; the 4 1/2s?</Content><ConversationID>PCHAT-0x1000002A4B7C1</ConversationID></Message>
+<Message><User><LoginName>KMUSTER</LoginName><FirstName>KIM</FirstName><LastName>MUSTER</LastName><CompanyName>MUSTER AG</CompanyName><EmailAddress>KMUSTER@bloomberg.example</EmailAddress><CorporateEmailAddress>kim@example.net</CorporateEmailAddress></User><DateTime>03/01/2026 14:01:32</DateTime><DateTimeUTC>1772373692</DateTimeUTC><Content>ok</Content><ConversationID>PCHAT-0x1000002A4B7C1</ConversationID></Message>
+<Message><User><LoginName>KMUSTER</LoginName><FirstName>KIM</FirstName><LastName>MUSTER</LastName><CompanyName>MUSTER AG</CompanyName><EmailAddress>KMUSTER@bloomberg.example</EmailAddress><CorporateEmailAddress>kim@example.net</CorporateEmailAddress></User><DateTime>03/01/2026 14:01:32</DateTime><DateTimeUTC>1772373692</DateTimeUTC><Content>ok</Content><ConversationID>PCHAT-0x1000002A4B7C1</ConversationID></Message>
+<Attachment><User><LoginName>KMUSTER</LoginName><FirstName>KIM</FirstName><LastName>MUSTER</LastName><CompanyName>MUSTER AG</CompanyName><EmailAddress>KMUSTER@bloomberg.example</EmailAddress><CorporateEmailAddress>kim@example.net</CorporateEmailAddress></User><DateTime>03/01/2026 14:02:05</DateTime><DateTimeUTC>1772373725</DateTimeUTC><FileName>runs.pdf</FileName><FileID>5E3F00A1B2C3</FileID><FileSize>18</FileSize><ConversationID>PCHAT-0x1000002A4B7C1</ConversationID></Attachment>
+<ParticipantLeft><User><LoginName>KMUSTER</LoginName><FirstName>KIM</FirstName><LastName>MUSTER</LastName><CompanyName>MUSTER AG</CompanyName><EmailAddress>KMUSTER@bloomberg.example</EmailAddress><CorporateEmailAddress>kim@example.net</CorporateEmailAddress></User><DateTime>03/01/2026 14:05:00</DateTime><DateTimeUTC>1772373900</DateTimeUTC><ConversationID>PCHAT-0x1000002A4B7C1</ConversationID></ParticipantLeft>
+<Message><User><LoginName>PSAMPLE1</LoginName><FirstName>PAT</FirstName><LastName>SAMPLE</LastName><CompanyName>SAMPLE ADVISERS</CompanyName><EmailAddress>PSAMPLE1@bloomberg.example</EmailAddress><CorporateEmailAddress>pat@example.com</CorporateEmailAddress></User><DateTime>03/01/2026 14:06:00</DateTime><DateTimeUTC>1772373960</DateTimeUTC><Content>Note to self: call Kim back.</Content><ConversationID>PCHAT-0x1000002A4B7C1</ConversationID></Message>
+<EndTime>03/01/2026 23:59:59</EndTime>
+</Conversation>
+<Conversation Perspective="">
+<RoomID>CHAT-fs:5D00AA11</RoomID>
+<Message><User><LoginName>LEXAMPLE</LoginName><FirstName>LEE</FirstName><LastName>EXAMPLE</LastName><CompanyName>MUSTER AG</CompanyName><EmailAddress>LEXAMPLE@bloomberg.example</EmailAddress><CorporateEmailAddress></CorporateEmailAddress></User><DateTime>03/01/2026 16:00:00</DateTime><DateTimeUTC>1772380800</DateTimeUTC><Content>Anyone here?</Content><DisclaimerReference>77</DisclaimerReference><ConversationID>CHAT-fs:5D00AA11</ConversationID></Message>
+</Conversation>
+</FileDump>

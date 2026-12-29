@@ -1,0 +1,22 @@
+{
+  "id": "sharepoint-onedrive",
+  "service": "SharePoint and OneDrive",
+  "group": "web",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Every file in the document libraries of the sites and in the OneDrive of the people you choose, a new copy each time a file changes, and a note when a file is deleted.",
+  "misses": "Versions from before the first copy, versions that are replaced between two looks, deletions while the connection was off for a long time, comments, lists, site pages and OneNote notebooks as a whole.",
+  "needs": "Microsoft 365 for business or school and an administrator",
+  "official": [
+    { "label": "Changes in a library", "url": "https://learn.microsoft.com/en-us/graph/api/driveitem-delta?view=graph-rest-1.0" },
+    { "label": "Content of a file", "url": "https://learn.microsoft.com/en-us/graph/api/driveitem-get-content?view=graph-rest-1.0" },
+    { "label": "Find a site by its address", "url": "https://learn.microsoft.com/en-us/graph/api/site-getbypath?view=graph-rest-1.0" },
+    { "label": "Permission for chosen sites", "url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Files larger than the limit you set are only noted with their name and address.",
+  "tested": "made-up data",
+  "search": ["microsoft 365", "office 365", "files", "documents"]
+}

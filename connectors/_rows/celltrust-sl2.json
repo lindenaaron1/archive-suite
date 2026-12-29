@@ -1,0 +1,28 @@
+{
+  "id": "celltrust-sl2",
+  "service": "CellTrust SL2",
+  "group": "text",
+  "way": "Copy of each message",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email", "webhook"],
+  "readers": ["mail", "json"],
+  "copies": "The texts and chats of the SL2 numbers of your firm, as CellTrust hands them to an archive.",
+  "misses": "Everything from before it was switched on. CellTrust doesn't publish what its messages look like, so please look closely at the first ones. Its own connection to an archive signs its messages in another way than this archive asks for. It needs a small program in between.",
+  "needs": "CellTrust SL2 with the connection to an archive (\"Archiving Data Connector\"), and CellTrust's support. For copies by e-mail, a mail domain of your own.",
+  "official": [
+    { "label": "CellTrust SL2: what each plan has", "url": "https://www.celltrust.com/connect/sl2-enterprise/" },
+    { "label": "How CellTrust connects to an archive (Microsoft)", "url": "https://learn.microsoft.com/en-us/purview/archive-data-from-celltrustsl2" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["celltrust", "sl2", "secureline", "sms", "text messages", "mobile capture"],
+  "steps": [
+    { "text": "The simplest way is by e-mail. Set up the archive's own mail address: run the setup again with the option for a mail domain. The mail guide shows how. Then choose \"Copies by e-mail\" here.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" } },
+    { "text": "Ask CellTrust's support to switch on \"Email Journaling\" for all your SL2 numbers, and to send the copies to the mail address below.", "link": { "label": "CellTrust SL2: what each plan has", "url": "https://www.celltrust.com/connect/sl2-enterprise/" } },
+    { "text": "CellTrust can also hand each message over directly, to an address with a tenant, a key and a secret. This archive takes only messages that are signed with its own key. So choose \"Signed webhook\" only if a programmer of yours puts a small program in between, which takes the messages from CellTrust and sends them on, signed. How to sign stands in the steps of the entry \"Any service: webhook\".", "link": { "label": "How CellTrust connects to an archive", "url": "https://learn.microsoft.com/en-us/purview/archive-data-from-celltrustsl2" } },
+    { "text": "Send a text from an SL2 number and answer it from another phone. Look here whether both arrive, with the right numbers and times." }
+  ]
+}

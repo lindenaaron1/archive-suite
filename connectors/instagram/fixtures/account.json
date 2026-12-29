@@ -1,0 +1,32 @@
+{
+  "media": [
+    { "id": "1803", "media_type": "CAROUSEL_ALBUM", "media_product_type": "FEED", "caption": "Three roses", "permalink": "https://www.instagram.com/p/three/", "timestamp": "2026-02-28T09:00:00+0000", "username": "gardenshop", "children": { "data": [
+      { "id": "1803a", "media_type": "IMAGE", "media_url": "https://scontent.cdninstagram.com/v/a.jpg?oh=1" },
+      { "id": "1803b", "media_type": "VIDEO", "media_url": "https://scontent.cdninstagram.com/v/b.mp4?oh=1", "thumbnail_url": "https://scontent.cdninstagram.com/v/b.jpg" }
+    ] } },
+    { "id": "1802", "media_type": "VIDEO", "media_product_type": "REELS", "caption": "Dancing tulips", "thumbnail_url": "https://scontent.cdninstagram.com/v/reel.jpg", "permalink": "https://www.instagram.com/reel/tulips/", "timestamp": "2026-02-10T09:00:00+0000", "username": "gardenshop" },
+    { "id": "1801", "media_type": "IMAGE", "media_product_type": "FEED", "caption": "We are here", "media_url": "https://scontent.cdninstagram.com/v/first.jpg", "timestamp": "2024-06-01T09:00:00+0000", "username": "gardenshop" }
+  ],
+  "stories": [{ "id": "1790", "media_type": "IMAGE", "media_url": "https://scontent.cdninstagram.com/v/story.jpg", "timestamp": "2026-03-02T08:00:00+0000", "username": "gardenshop" }],
+  "comments": {
+    "1803": [
+      { "id": "c3", "text": "What do they cost?", "timestamp": "2026-02-28T12:00:00+0000", "from": { "id": "601", "username": "kim.example" }, "username": "kim.example" },
+      { "id": "c2", "text": "Lovely", "timestamp": "2026-02-28T11:00:00+0000", "from": { "id": "602", "username": "lee.guest" }, "username": "lee.guest" },
+      { "id": "c1", "text": "First!", "timestamp": "2026-02-28T10:00:00+0000", "from": { "id": "601", "username": "kim.example" }, "username": "kim.example" }
+    ]
+  },
+  "replies": {
+    "c2": [
+      { "id": "r1", "text": "Thank you", "timestamp": "2026-02-28T11:10:00+0000", "username": "gardenshop", "from": { "id": "17841", "username": "gardenshop" }, "parent_id": "c2" },
+      { "id": "r2", "text": "Mine too", "timestamp": "2026-02-28T11:20:00+0000", "from": { "id": "601", "username": "kim.example" }, "parent_id": "c2" },
+      { "id": "r3", "text": "Come by", "timestamp": "2026-02-28T11:30:00+0000", "from": { "id": "17841", "username": "gardenshop" }, "parent_id": "c2" }
+    ]
+  },
+  "chats": [
+    { "id": "aWc1", "updated_time": "2026-03-01T15:01:00+0000", "messages": [
+      { "id": "mid2", "created_time": "2026-03-01T15:01:00+0000", "from": { "username": "gardenshop", "id": "17841" }, "to": { "data": [{ "username": "kim.example", "id": "701" }] }, "message": "", "attachments": { "data": [{ "id": "p1", "image_data": { "url": "https://lookaside.fbsbx.com/ig_messaging_cdn/?asset_id=1", "width": 10, "height": 10 } }] } },
+      { "id": "mid1", "created_time": "2026-03-01T15:00:00+0000", "from": { "username": "kim.example", "id": "701" }, "to": { "data": [{ "username": "gardenshop", "id": "17841" }] }, "message": "Can I see one?" }
+    ] },
+    { "id": "aWc0", "updated_time": "2025-09-01T10:00:00+0000", "messages": [{ "id": "mid0", "created_time": "2025-09-01T10:00:00+0000", "from": { "username": "lee.guest", "id": "702" }, "to": { "data": [{ "username": "gardenshop", "id": "17841" }] }, "message": "Hi" }] }
+  ]
+}

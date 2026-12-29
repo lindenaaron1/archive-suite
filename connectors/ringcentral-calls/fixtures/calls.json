@@ -1,0 +1,32 @@
+[
+  {
+    "uri": "https://platform.ringcentral.com/restapi/v1.0/account/1/call-log/VgLcd1KWffJVzUA?view=Detailed",
+    "id": "VgLcd1KWffJVzUA", "sessionId": "1039811321016", "telephonySessionId": "s-a0d178729c49dz1876d9b9d11z19269ec0000",
+    "startTime": "2026-03-02T10:58:47.594Z", "duration": 194, "durationMs": 194060, "type": "Voice", "internalType": "TollFreeNumber",
+    "direction": "Inbound", "action": "Phone Call", "result": "Accepted",
+    "to": { "phoneNumber": "+15555550100", "name": "Front desk" },
+    "from": { "phoneNumber": "+15555550111", "name": "Kim Example", "location": "San Francisco (South), CA" },
+    "recording": { "uri": "https://platform.ringcentral.com/restapi/v1.0/account/1/recording/1662272004", "id": "1662272004", "type": "OnDemand", "contentUri": "https://media.ringcentral.com:443/restapi/v1.0/account/1/recording/1662272004/content" },
+    "transport": "PSTN", "lastModifiedTime": "2026-03-02T11:06:42.028Z", "billing": { "costIncluded": 0.137, "costPurchased": 0 },
+    "legs": [
+      { "startTime": "2026-03-02T10:58:47.594Z", "duration": 194, "type": "Voice", "direction": "Inbound", "action": "Phone Call", "result": "Accepted", "legType": "Accept", "master": true, "to": { "phoneNumber": "+15555550100", "name": "Front desk" }, "from": { "phoneNumber": "+15555550111", "name": "Kim Example" }, "recording": { "id": "1662272004", "type": "OnDemand", "contentUri": "https://media.ringcentral.com:443/restapi/v1.0/account/1/recording/1662272004/content" }, "extension": { "id": 201 } },
+      { "startTime": "2026-03-02T10:58:49.594Z", "duration": 190, "type": "Voice", "direction": "Outbound", "action": "VoIP Call", "result": "Accepted", "legType": "PstnToSip", "to": { "extensionNumber": "101", "name": "Pat Example" }, "from": { "phoneNumber": "+15555550111", "name": "Kim Example" }, "extension": { "id": 201 } }
+    ]
+  },
+  {
+    "id": "ASaoSC9FIMaOF24", "sessionId": "13914800004", "startTime": "2026-03-01T07:26:35.028Z", "duration": 0, "durationMs": 0, "type": "Voice", "direction": "Outbound", "action": "VoIP Call", "result": "No Answer",
+    "to": { "phoneNumber": "+15555550122", "location": "San Mateo, CA" }, "from": { "extensionNumber": "102", "name": "Sam Example" }, "lastModifiedTime": "2026-03-01T07:27:30.028Z", "legs": []
+  },
+  {
+    "id": "Bb1internal0001", "sessionId": "13914800005", "startTime": "2026-02-20T09:00:00.000Z", "duration": 3725, "durationMs": 3725000, "type": "Voice", "direction": "Inbound", "action": "VoIP Call", "result": "Call connected",
+    "to": { "extensionNumber": "101", "name": "Pat Example" }, "from": { "extensionNumber": "102", "name": "Sam Example" }, "lastModifiedTime": "2026-02-20T10:03:00.000Z", "legs": []
+  },
+  {
+    "id": "Cc1fax000000001", "sessionId": "13914800006", "startTime": "2026-02-10T09:00:00.000Z", "duration": 60, "durationMs": 60000, "type": "Fax", "direction": "Inbound", "action": "Incoming Fax", "result": "Received",
+    "to": { "phoneNumber": "+15555550100" }, "from": { "phoneNumber": "+15555550133" }, "lastModifiedTime": "2026-02-10T09:01:00.000Z", "legs": []
+  },
+  {
+    "id": "Dd1old000000001", "sessionId": "13914800007", "startTime": "2025-06-10T09:00:00.000Z", "duration": 61, "durationMs": 61000, "type": "Voice", "direction": "Inbound", "action": "Phone Call", "result": "Voicemail",
+    "to": { "phoneNumber": "+15555550100" }, "from": { "phoneNumber": "+15555550144" }, "lastModifiedTime": "2025-06-10T09:02:00.000Z", "legs": []
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "id": "bloomberg",
+  "service": "Bloomberg (Instant Bloomberg and Bloomberg Message)",
+  "group": "chat",
+  "way": "Its daily files, through a computer of your firm",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["bloomberg"],
+  "quietDays": 5,
+  "copies": "Each chat message of Instant Bloomberg with its room, its time and who was there, each Bloomberg Message with sender, recipients and subject, and the files sent with both. Every daily file is kept whole as well.",
+  "misses": "Everything from before Bloomberg switched the daily files on. Files that Bloomberg delivers more than a day after their message: they are kept, but as files of their own. Who came into a chat and who left it, invitations, earlier messages that are shown again, notes of the system and the words of the disclaimers stand only in the daily files that are kept whole. Bloomberg doesn't publish the inside of its files. If it has changed, the files are kept whole and this page says so.",
+  "needs": "A Bloomberg Anywhere licence, and Bloomberg has to switch the daily files on for your firm. A computer of your firm that is always on and has a fixed internet address: Bloomberg lets only such an address in.",
+  "limits": "The files stay on Bloomberg's server for about 21 to 30 days. If nothing new comes for 5 days, this archive warns you. It doesn't notice a single missing day in the middle of a week. Bloomberg takes an SSH key for two years at most: note the day, and give Bloomberg a new one before it. If Bloomberg gave you a password too, it ends after about 18 months.",
+  "official": [
+    { "label": "What to ask Bloomberg for, step by step (Comma Compliance)", "url": "https://docs.commacompliance.com/guides/bloomberg-chat-setup/" },
+    { "label": "The files Bloomberg delivers (Enterprise Vault)", "url": "https://supportenterprisevault.cloud.com/external/article/100059153/enterprise-vault-capture-bloomberg-confi.html" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["bloomberg", "instant bloomberg", "ib", "ib chat", "bloomberg message", "msg", "terminal", "bloomberg vault"],
+  "steps": [
+    { "text": "Make two pairs of keys, each with a private and a public part: an SSH key for the sign-in, and a PGP key that locks the files. Leave the passphrase of the SSH key empty, so that the program can sign in by itself. The free program GnuPG makes the PGP key, and ssh-keygen, which is part of Windows and macOS, makes the SSH key.", "link": { "label": "GnuPG", "url": "https://gnupg.org" } },
+    { "text": "Ask your contact at Bloomberg to switch on the daily files for compliance, for both Instant Bloomberg and Bloomberg Message. These are two separate files. Give Bloomberg both public keys and the fixed internet address of the computer that will fetch the files. Ask for a sign-in with the SSH key: the programs below can't use a password. Bloomberg tells you your firm code: it is the user name.", "link": { "label": "What to ask for, step by step", "url": "https://docs.commacompliance.com/guides/bloomberg-chat-setup/" } },
+    { "text": "An archive in AWS has no fixed internet address, so Bloomberg would not let it in. Let the computer of your firm fetch the files and copy them, still locked, into the folder of this connection. Two ready programs do it, fetch.ps1 for Windows and fetch.sh for macOS and Linux. They take only what is new. To save one, open it on the linked page and press the button \"Download raw file\". Save fetch.settings.example.txt in the same way. Choose \"Files in a folder of my AWS account\" here.", "link": { "label": "The two programs and their settings", "url": "https://github.com/lindenaaron1/archive-suite/tree/main/connectors/bloomberg" } },
+    { "text": "Install the AWS CLI on the same computer. It is a free program of Amazon that copies files into your AWS account. The programs above use it.", "link": { "label": "Amazon: installing the AWS CLI", "url": "https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html" } },
+    { "text": "Make an access key that can do nothing but write into this one folder. In AWS open IAM, Users, Create user, and give it no rights at first. Under Permissions add an inline policy: copy the ready one, and put in the name of the bucket and the number of this connection. Both stand in the folder below: s3://bucket/intake/number/. Then make an access key for this user, and enter it on the computer with \"aws configure --profile archive-feed\".", "link": { "label": "The ready policy", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/connectors/bloomberg/folder-only.policy.json" } },
+    { "text": "On the computer put the program and a copy of fetch.settings.example.txt, named fetch.settings.txt, into a new folder inside your own one. In Windows that is %USERPROFILE%\\Feeds. Put the private SSH key there too: in a folder that other users can open, the sign-in refuses the key. Fill in the settings, with your firm code behind user. Start the program once by hand. Then let it run every three hours. The line for the Task Scheduler of Windows, or for cron, stands at the top of the program. If the time zone of this computer changes, the program fetches the files that are still on the server once more. That does no harm: the archive knows them.", "link": { "label": "The settings", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/connectors/bloomberg/fetch.settings.example.txt" } },
+    { "text": "Here, add the private PGP key and its passphrase." },
+    { "text": "Bloomberg delivers once a day, mostly from Tuesday to Saturday. Start soon: what is older than about three weeks is gone from its server." },
+    { "text": "For files you have by hand, use the Upload page. Choose the chats, the mail and the packages of a day together in one go, or pack them into one ZIP. Unlock them first." }
+  ]
+}

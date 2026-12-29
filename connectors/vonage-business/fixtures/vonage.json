@@ -1,0 +1,25 @@
+{
+  "logs": [
+    { "id": "11111111-0000-4000-8000-000000000001", "in_network": false, "international": false, "from": "15555550123", "to": "15555550100", "direction": "Inbound", "length": 180, "start": "2026-03-02 09:00:00", "end": "2026-03-02 09:03:00", "destination_user_full_name": "Pat Example", "destination_user": "pexample", "destination_extension": 101, "result": "Answered", "recorded": true },
+    { "id": "11111111-0000-4000-8000-000000000002", "in_network": true, "from": "101", "to": "102", "direction": "Outbound", "length": 0, "start": "2026-02-20 10:00:00", "end": "2026-02-20 10:00:20", "source_user_full_name": "Pat Example", "source_user": "pexample", "source_extension": 101, "destination_user_full_name": "Kim Example", "destination_user": "kexample", "destination_extension": 102, "result": "Missed", "recorded": false },
+    { "id": "11111111-0000-4000-8000-000000000003", "in_network": false, "from": 15555550101, "to": 15555550124, "direction": "Outbound", "length": 60, "start": "2025-11-05 16:00:00", "end": "2025-11-05 16:01:00", "source_user_full_name": "Kim Example", "source_user": "kexample", "source_extension": 102, "result": "Answered", "recorded": true, "custom_tag": "Sales" }
+  ],
+  "company": [
+    { "id": 193228, "call_id": "11111111-0000-4000-8000-000000000001", "call_direction": "INBOUND", "caller_id": "15555550123", "cnam": "SAM EXAMPLE", "dnis": "15555550100", "download_url": "https://api.vonage.com/t/vbc.prod/call_recording/api/audio/recording/193228", "duration": 180000, "start": "2026-03-02T09:00:00+0000", "end": "2026-03-02T09:03:00+0000", "extensions": [101], "file_name": "730048.1182.mp3", "file_size_in_bytes": 100000 },
+    { "id": 193229, "call_id": "11111111-0000-4000-8000-000000000003", "call_direction": "OUTBOUND", "caller_id": "15555550101", "cnam": "", "dnis": "15555550124", "duration": 60000, "start": "2025-11-05T16:00:00+0000", "end": "2025-11-05T16:01:00+0000", "extensions": [102], "file_name": "730048.1183.mp3", "file_size_in_bytes": 90000 }
+  ],
+  "transcriptions": [
+    { "recording_id": 193228, "call_id": "11111111-0000-4000-8000-000000000001", "call_date": "2026-03-02T09:00:00+0000", "transcription_ready": true, "transcription_url": "https://api.vonage.com/t/vbc.prod/call_recording/v1/api/transcription/193228" }
+  ],
+  "own": {
+    "745249": [],
+    "745250": [
+      { "id": 200001, "call_id": "11111111-0000-4000-8000-000000000009", "call_direction": "OUTBOUND", "caller_id": "15555550101", "dnis": "15555550125", "duration": 30000, "start": "2026-02-25T12:00:00+0000", "end": "2026-02-25T12:00:30+0000", "extensions": [102], "file_name": "own.mp3" }
+    ]
+  },
+  "users": [
+    { "id": 745250, "first_name": "Kim", "last_name": "Example", "login_name": "kexample", "email": "kim@example.com" },
+    { "id": 745249, "first_name": "Pat", "last_name": "Example", "login_name": "pexample", "email": "pat@example.com" }
+  ],
+  "words": { "results": [{ "speaker": 0, "text": "Hello, this is Pat." }, { "speaker": 1, "text": "Hello. Where is the map?" }] }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android shows icons of notices in one color, so only the shape of the logo counts here. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="1075" android:viewportHeight="1075">
+    <group android:translateY="157.5">
+        <path android:pathData="M95,625L300,135L505,625M190,490H410M955,235C935,165 880,135 820,135C735,135 675,185 675,255C675,340 740,358 820,380C900,402 965,420 965,505C965,580 905,625 820,625C750,625 690,595 665,525" android:strokeColor="#FFFFFF" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="130" />
+    </group>
+</vector>

@@ -1,0 +1,22 @@
+{
+  "id": "truphone",
+  "service": "Truphone (now 1GLOBAL) calls and texts",
+  "group": "text",
+  "way": "Recording by the carrier",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "Lines at 1GLOBAL with its recording service",
+  "official": [
+    { "label": "1GLOBAL: recording for regulated firms", "url": "https://www.1global.com/compliance" },
+    { "label": "1GLOBAL: interfaces", "url": "https://docs.1global.com/api" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["1global", "carrier", "sms", "call recording", "text messages", "esim", "mobile"],
+  "reason": "1GLOBAL sends calls to a firm's own archive by SIPREC. That needs a recording server that runs all day and answers each call at once, and this program has none. The interface of 1GLOBAL for programmers gives out only the details of recorded calls, not the sound or the texts.",
+  "instead": "Ask 1GLOBAL to write the files to a folder in S3 or to an SFTP server. \"Any phone system: recordings\" and \"Any service: files\" take them. Texts can also come from the phone: \"iPhone: iMessage and texts\" or \"Android phone: SMS and MMS\"."
+}

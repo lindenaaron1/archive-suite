@@ -1,0 +1,39 @@
+{
+  "Activity": {
+    "Favorite Videos": { "FavoriteVideoList": [{ "Date": "2026-01-01 10:00:00", "Link": "https://www.example.com/share/video/1/" }] },
+    "Video Browsing History": { "VideoList": [{ "Date": "2026-01-01 11:00:00", "Link": "https://www.example.com/share/video/2/" }] }
+  },
+  "App Settings": { "Settings": { "SettingsMap": { "Who Can Post Comments": "Everyone" } } },
+  "Comment": {
+    "Comments": {
+      "CommentsList": [
+        { "date": "2026-02-01 09:00:00", "comment": "What a tree! \ud83c\udf33", "photo": "N/A", "url": "" },
+        { "date": "2026-02-02 09:00:00", "comment": "Thank you \"Kim\"", "photo": "N/A", "url": "https://www.example.com/share/video/3/" }
+      ]
+    }
+  },
+  "Direct Messages": {
+    "Chat History": {
+      "ChatHistory": {
+        "Chat History with kim.example:": [
+          { "Date": "2026-02-27 09:00:00", "From": "kim.example", "Content": "Do you still plant trees?" },
+          { "Date": "2026-02-27 09:05:00", "From": "Pat.example", "Content": "Yes, from {March} on [really]." },
+          { "Date": "2026-02-27 09:06:00", "From": "kim.example", "Content": "ok" },
+          { "Date": "2026-02-27 09:06:00", "From": "kim.example", "Content": "ok" }
+        ],
+        "Chat History with lee.example:": []
+      }
+    }
+  },
+  "Profile": { "Profile Information": { "ProfileMap": { "userName": "pat.example", "bioDescription": "A garden", "PlatformInfo": [] } } },
+  "Tiktok Live": { "Watch Live History": { "WatchLiveMap": { "77": { "WatchTime": "2026-01-05 10:00:00", "Link": "https://www.example.com/live/77", "Comments": [{ "CommentTime": "2026-01-05 10:01:00", "CommentContent": "Hello from Pat" }] } } } },
+  "Video": {
+    "Videos": {
+      "VideoList": [
+        { "Date": "2026-02-20 09:00:00", "Link": "https://files.example.com/a.mp4?x-expires=1", "Likes": "12", "Title": "Pruning roses", "AltText": "Hands with shears" },
+        { "Date": "2025-02-20 09:00:00", "Link": "https://files.example.com/b.mp4?x-expires=1", "Likes": "3" }
+      ]
+    },
+    "Recently Deleted Posts": { "PostList": [{ "Date": "2026-01-20 09:00:00", "DateDeleted": "2026-01-21 09:00:00", "Link": "https://files.example.com/c.mp4", "Title": "A mistake" }] }
+  }
+}

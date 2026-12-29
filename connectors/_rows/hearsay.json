@@ -1,0 +1,25 @@
+{
+  "id": "hearsay",
+  "service": "Hearsay (Yext)",
+  "group": "text",
+  "way": "Its export, as files",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["sftp", "s3", "upload"],
+  "readers": ["csv", "json", "mail"],
+  "copies": "The files that Hearsay delivers to an archive: texts, WhatsApp messages, calls and posts of your advisers. Every file is kept as it comes. E-mail files, tables and lists of records are taken apart into single messages.",
+  "misses": "Everything that Hearsay's export leaves out. Hearsay, which now belongs to Yext, doesn't publish what its files look like. So it may be that they are only kept whole.",
+  "needs": "Hearsay (now Yext Relate and Yext Social) with the delivery to an archive. Yext's support sets it up.",
+  "official": [{ "label": "Hearsay Relate, by Yext", "url": "https://www.yext.com/platform/relate" }],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["hearsay", "hearsay social", "hearsay relate", "yext", "yext relate", "yext social", "whatsapp"],
+  "steps": [
+    { "text": "Ask Yext's support to deliver the messages of your firm to your own archive, once a day, as e-mail files (.eml) or as a table (.csv). Then this archive can take them apart into single messages.", "link": { "label": "Yext Relate", "url": "https://www.yext.com/platform/relate" } },
+    { "text": "If Yext puts the files on an SFTP server, choose \"Fetch from an SFTP server\" and enter its sign-in. If Yext can write into Amazon S3, choose \"Files in a folder of my AWS account\" and give Yext the folder below." },
+    { "text": "Look at the first files here. If this page says that a column isn't clear, upload the table under Columns and say which column holds the time, the sender and the text. The table waits until then." },
+    { "text": "Your advisers' pages at Facebook, Instagram, X and YouTube can also be connected here directly." }
+  ]
+}

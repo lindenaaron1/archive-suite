@@ -1,0 +1,19 @@
+{
+  "id": "file-folder",
+  "service": "Any service: files",
+  "group": "web",
+  "way": "Files in a folder or on an SFTP server",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["s3", "sftp"],
+  "copies": "Every file. E-mails, tables and records are also read into single messages.",
+  "misses": "What the service doesn't put into its files.",
+  "needs": "A service that writes files to a folder in S3 or to an SFTP server",
+  "official": [{ "label": "Amazon S3: uploading objects", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html" }],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["sftp", "s3", "csv", "json", "export", "pgp"],
+  "steps": [{ "text": "Ask the service to write its files every day, to the folder below or to an SFTP server." }]
+}

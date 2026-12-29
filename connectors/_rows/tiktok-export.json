@@ -1,0 +1,30 @@
+{
+  "id": "tiktok-export",
+  "service": "TikTok",
+  "group": "social",
+  "way": "TikTok's export file",
+  "order": 2,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "readers": ["tiktok-export"],
+  "quietDays": 0,
+  "copies": "Your direct messages from both sides, your own comments, and the list of your posts with title and time. It costs nothing.",
+  "misses": "Pictures and videos: the export has only links to your own posts, and these run out. Comments of others, and everything after the export.",
+  "needs": "Your own TikTok account",
+  "official": [
+    { "label": "Request your data", "url": "https://www.tiktok.com/support/faq_detail?id=7543597460594285112" },
+    { "label": "What is in the export", "url": "https://developers.tiktok.com/docs/en/data-portability-data-types" }
+  ],
+  "sure": "B",
+  "limits": "TikTok can need some days to make the file, and keeps it for a short time only. It names its parts but doesn't describe the layout of the file, so the original file is always kept too. The names of the buttons can differ a little. If more than one person brings such exports, use one connection for each, or by Upload one account name for each.",
+  "tested": "made-up data",
+  "review": true,
+  "search": ["tiktok", "tik tok", "direct messages", "dm", "comments", "download your data", "json", "zip"],
+  "steps": [
+    { "text": "In the TikTok app open your profile, the menu, Settings and privacy, Account, Download your data. In a browser open the same page here.", "link": { "label": "Download your data", "url": "https://www.tiktok.com/setting/download-your-data" } },
+    { "text": "Choose All data, or at least Direct Messages, Comments and Posts. Choose the format JSON, not TXT. Press Request data." },
+    { "text": "Come back now and then to see if the file is ready. Get the ZIP file under Download data within 4 days, because TikTok deletes it then, and put it into the archive as it is. Do it again whenever you want newer things; what is there already isn't stored twice." },
+    { "text": "To keep the videos too, download them from the links in the export while they work, or from your profile, and add them by Upload." }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "zocks",
+  "service": "Zocks",
+  "group": "notes",
+  "way": "Copy by Zapier",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["email", "webhook", "upload"],
+  "readers": ["mail", "json"],
+  "copies": "The summary of each meeting, tasks and meeting preparation, as far as Zocks hands them to Zapier.",
+  "misses": "Meetings from before the start, changes made to a summary later, and the word-for-word transcript, which Zocks doesn't promise to Zapier.",
+  "needs": "Zocks Ultimate, an account owner or administrator of Zocks, and a Zapier account. The archive's own mail address needs an own domain, the signed webhook a Zapier plan with code steps",
+  "cost": "Zapier charges by the number of steps it runs.",
+  "official": [
+    { "label": "Zapier integration", "url": "https://help.zocks.io/en/articles/13428173-zapier-integration" },
+    { "label": "Own apps for Zocks", "url": "https://help.zocks.io/en/articles/15694197" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Zocks also has an interface for programmers, from the Professional plan on. Its description can only be read after signing in, so this archive has no direct connection to it yet.",
+  "tested": "made-up data",
+  "search": ["meeting notes", "notetaker", "zapier", "meeting summary", "advisor notes"],
+  "steps": [
+    { "text": "In Zapier make a new Classic Zap, not a \"Next Gen Zap\". Trigger: Zocks, \"Meeting Summary Created\". Zapier asks you to sign in to Zocks as the account owner or an administrator. Set \"User Level\" to False, as the help page of Zocks says.", "link": { "label": "Zocks: Zapier integration", "url": "https://help.zocks.io/en/articles/13428173-zapier-integration" } },
+    { "text": "There are two ways to send a summary on. The first needs the archive's own mail address, and so an own domain: run the setup again with the option for a mail domain. The mail guide shows how. Then choose \"Copies by e-mail\" here. Add the action \"Email by Zapier\", Send Outbound Email, to the address below, with the title of the meeting as the subject. Put the date, the people and the whole summary into the text.", "link": { "label": "The mail guide", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/MAIL-GUIDE.md" }, "copy": "mail-address" },
+    { "text": "The second is the signed webhook. It needs no domain, but a Zapier plan with code steps. Add the step \"Code by Zapier\" with JavaScript, and copy the whole code from this page into it.", "link": { "label": "The code for the step", "url": "https://github.com/lindenaaron1/archive-suite/blob/main/connectors/jump/zapier.js" } },
+    { "text": "With the webhook, add the names that stand at the top of the code under Input Data of this step. For address choose the address below. For kind type: meeting. For id, time, from, to, title and text choose the matching fields from Zocks.", "copy": "webhook-address" },
+    { "text": "For key choose the key below. It only lets somebody send messages to this one connection, and nobody can read the archive with it. Everybody who may edit the Zap can see it, so share the Zap only with people who may know it.", "copy": "webhook-key" },
+    { "text": "Press Test step, or \"Run Code\" in the code step, look for the meeting in the archive, and press Publish. Zapier tests with made-up data of its own, not with a meeting of yours. Look at the first real summary: if meetings of colleagues are missing, ask Zocks whose meetings it hands over." },
+    { "text": "For tasks and meeting preparation, make one more Zap each in the same way, with the triggers \"Task Created\" and \"Meeting Preparation Generated\". Zocks also has \"Meeting Finished\" and \"Client Signals\"." },
+    { "text": "For meetings from before, copy the notes out of Zocks into a file and put it into the archive with Upload." }
+  ]
+}

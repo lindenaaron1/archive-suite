@@ -1,0 +1,17 @@
+{
+  "name": "archive-suite-browser-button",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "The browser button of Archive Suite: keeps a full-length picture of the page you have open.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "cd .. && vitest run extension",
+    "build": "node build.mjs",
+    "test:browser": "node build.mjs && tsx test/browser.ts"
+  }
+}

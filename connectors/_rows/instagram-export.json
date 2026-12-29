@@ -1,0 +1,26 @@
+{
+  "id": "instagram-export",
+  "service": "Instagram",
+  "group": "social",
+  "way": "Meta's export file",
+  "order": 2,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "readers": ["meta-export"],
+  "quietDays": 0,
+  "copies": "Posts, reels, stories and your own comments with pictures and videos, and all chats since they began. It works with a personal account too.",
+  "misses": "Comments that others wrote on your posts, and everything after the export.",
+  "needs": "Your own account at Instagram",
+  "official": [{ "label": "Export your information from Instagram", "url": "https://help.instagram.com/181231772500920" }, { "label": "Export your information from Meta", "url": "https://www.facebook.com/help/212802592074644" }],
+  "sure": "B",
+  "limits": "Meta keeps a finished export for 4 days. It doesn't describe the layout of its files, so the original files are always kept too. A message whose picture is in a ZIP file you didn't put in only names it; it gets the picture when you put in all of them together. If you enter an account by Upload, enter the same one for all of them. If more than one person brings such exports, use one connection for each, or by Upload one account name for each. The posts have no numbers, so the posts of two people would be mixed. Two posts of the same second that lie in two ZIP files can stand in the archive as two versions of one post.",
+  "tested": "made-up data",
+  "review": true,
+  "search": ["instagram", "direct", "dm", "download your information", "accounts center", "zip"],
+  "steps": [
+    { "text": "In Instagram open Settings, Accounts Center (or Meta Account), Your information and permissions, Export your information. Press Create export and choose the Instagram profile.", "link": { "label": "Accounts Center", "url": "https://accountscenter.instagram.com/info_and_permissions/" } },
+    { "text": "Choose Export to device. Pick Messages, Media and Comments, the date range All time, the format JSON and the media quality High. Press Start export." },
+    { "text": "Meta writes an e-mail when it is ready. Download the ZIP files within 4 days and put all of them into the archive together." }
+  ]
+}

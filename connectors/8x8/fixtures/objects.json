@@ -1,0 +1,221 @@
+[
+ {
+  "id": "rec-1",
+  "type": "callrecording",
+  "mimeType": "audio/mpeg",
+  "objectName": "ipbx:garden:callrecording:users:117:rec-1.mp3",
+  "checksumType": "MD5",
+  "checksum": "md5-rec-1",
+  "customerId": "0012J00002EXAMPLE",
+  "userId": "user-1",
+  "createdTime": "2026-02-27T21:22:22",
+  "updatedTime": "2026-02-27T21:22:22",
+  "objectState": "AVAILABLE",
+  "bucketId": "bucket-1",
+  "tags": [
+   {
+    "key": "callId",
+    "value": "call-1"
+   },
+   {
+    "key": "address",
+    "value": "+15555550123"
+   },
+   {
+    "key": "duration",
+    "value": "63000"
+   },
+   {
+    "key": "userName",
+    "value": "Pat Example"
+   },
+   {
+    "key": "direction",
+    "value": "OUTBOUND"
+   },
+   {
+    "key": "startTime",
+    "value": "1772227200000"
+   },
+   {
+    "key": "userEmail",
+    "value": "pat@example.com"
+   },
+   {
+    "key": "extensionNumber",
+    "value": "117"
+   }
+  ],
+  "shared": false,
+  "content": "made-up sound rec-1",
+  "storedBytes": 19
+ },
+ {
+  "id": "txt-1",
+  "type": "transcription",
+  "mimeType": "application/json",
+  "objectName": "call-1-owner.json",
+  "checksumType": "MD5",
+  "checksum": "md5-txt-1",
+  "customerId": "0012J00002EXAMPLE",
+  "userId": "user-1",
+  "createdTime": "2026-02-27T21:25:00",
+  "updatedTime": "2026-02-27T21:25:00",
+  "objectState": "AVAILABLE",
+  "bucketId": "bucket-1",
+  "tags": [
+   {
+    "key": "callId",
+    "value": "call-1"
+   },
+   {
+    "key": "speaker",
+    "value": "owner"
+   },
+   {
+    "key": "userName",
+    "value": "Pat Example"
+   },
+   {
+    "key": "sourceObjectType",
+    "value": "callrecordingchannel"
+   }
+  ],
+  "shared": false,
+  "content": "{\"language\":\"en-US\",\"utterances\":[{\"start\":0,\"text\":\"Hello, this is Pat.\"},{\"start\":4,\"text\":\"We bring the plants.\"}]}",
+  "storedBytes": 118
+ },
+ {
+  "id": "vm-1",
+  "type": "voicemail",
+  "mimeType": "audio/mpeg",
+  "objectName": "ipbx:garden:voicemail:users:117:vm-1.mp3",
+  "checksumType": "MD5",
+  "checksum": "md5-vm-1",
+  "customerId": "0012J00002EXAMPLE",
+  "userId": "user-1",
+  "createdTime": "2026-02-28T08:00:00",
+  "updatedTime": "2026-02-28T08:00:00",
+  "objectState": "AVAILABLE",
+  "bucketId": "bucket-1",
+  "tags": [
+   {
+    "key": "callId",
+    "value": "call-2"
+   },
+   {
+    "key": "callerId",
+    "value": "+15555550124"
+   },
+   {
+    "key": "callerName",
+    "value": "Kim Example"
+   },
+   {
+    "key": "duration",
+    "value": "20000"
+   },
+   {
+    "key": "userName",
+    "value": "Pat Example"
+   },
+   {
+    "key": "direction",
+    "value": "INBOUND"
+   },
+   {
+    "key": "extensionNumber",
+    "value": "117"
+   }
+  ],
+  "shared": false,
+  "content": "made-up sound vm-1",
+  "storedBytes": 18
+ },
+ {
+  "id": "cc-1",
+  "type": "callcenterrecording",
+  "mimeType": "audio/mpeg",
+  "objectName": "ipbx:garden:callcenterrecording:users:117:cc-1.mp3",
+  "checksumType": "MD5",
+  "checksum": "md5-cc-1",
+  "customerId": "0012J00002EXAMPLE",
+  "userId": "user-1",
+  "createdTime": "2026-02-28T08:00:00",
+  "updatedTime": "2026-02-28T08:00:00",
+  "objectState": "AVAILABLE",
+  "bucketId": "bucket-1",
+  "tags": [
+   {
+    "key": "callId",
+    "value": "call-3"
+   },
+   {
+    "key": "calleeId",
+    "value": "+15555550100"
+   },
+   {
+    "key": "callerId",
+    "value": "+15555550125"
+   },
+   {
+    "key": "callerName",
+    "value": "Lee Example"
+   },
+   {
+    "key": "agentName",
+    "value": "Pat Example"
+   },
+   {
+    "key": "direction",
+    "value": "INBOUND"
+   },
+   {
+    "key": "queueName",
+    "value": "Garden help"
+   },
+   {
+    "key": "duration",
+    "value": "127000"
+   }
+  ],
+  "shared": false,
+  "content": "made-up sound cc-1",
+  "storedBytes": 18
+ },
+ {
+  "id": "old-1",
+  "type": "callrecording",
+  "mimeType": "audio/mpeg",
+  "objectName": "ipbx:garden:callrecording:users:117:old-1.mp3",
+  "checksumType": "MD5",
+  "checksum": "md5-old-1",
+  "customerId": "0012J00002EXAMPLE",
+  "userId": "user-1",
+  "createdTime": "2024-05-05T10:00:00",
+  "updatedTime": "2024-05-05T10:00:00",
+  "objectState": "ARCHIVED",
+  "bucketId": "bucket-1",
+  "tags": [
+   {
+    "key": "callId",
+    "value": "call-0"
+   },
+   {
+    "key": "address",
+    "value": "+15555550126"
+   },
+   {
+    "key": "userName",
+    "value": "Pat Example"
+   },
+   {
+    "key": "direction",
+    "value": "INBOUND"
+   }
+  ],
+  "shared": false,
+  "content": "made-up sound old-1",
+  "storedBytes": 19
+ }
+]

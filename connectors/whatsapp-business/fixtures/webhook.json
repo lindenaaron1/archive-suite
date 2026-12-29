@@ -1,0 +1,22 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "102290",
+      "changes": [
+        {
+          "field": "messages",
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": { "display_phone_number": "15555550100", "phone_number_id": "106540" },
+            "contacts": [{ "profile": { "name": "Kim Example" }, "wa_id": "15555550111", "user_id": "US.1349" }],
+            "messages": [
+              { "from": "15555550111", "from_user_id": "US.1349", "id": "wamid.A1=", "timestamp": "1772449200", "type": "text", "text": { "body": "Does it come in another color?" } },
+              { "from": "15555550111", "from_user_id": "US.1349", "id": "wamid.A2=", "timestamp": "1772449260", "type": "document", "document": { "caption": "my receipt", "filename": "receipt.pdf", "mime_type": "application/pdf", "sha256": "V5OP", "id": "622684", "url": "https://lookaside.fbsbx.com/whatsapp_business/attachments/?mid=1" } }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

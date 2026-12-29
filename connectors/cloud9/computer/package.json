@@ -1,0 +1,9 @@
+{
+  "name": "archive-cloud9",
+  "description": "Fetches calls, recordings and transcripts from Cloud9 and writes them into ZIP files for the archive.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.20" },
+  "scripts": { "start": "node cloud9.mjs" }
+}

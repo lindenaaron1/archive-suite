@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["src", "test", "../core/local/server.ts"],
+  "exclude": ["dist", ".cache"]
+}

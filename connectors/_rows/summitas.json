@@ -1,0 +1,19 @@
+{
+  "id": "summitas",
+  "service": "Summitas",
+  "group": "chat",
+  "way": "No way in",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "An account at Summitas",
+  "official": [{ "label": "Summitas: technology", "url": "https://www.summitas.com/technology/" }],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["client portal", "family office"],
+  "reason": "Summitas says that it has more than 400 API services, but their description isn't public. Ask Summitas for it, and for an export of the messages.",
+  "instead": "If the service can give you a file with the messages, such as CSV or e-mails, upload it: the archive reads single messages out of it where it can, and keeps the file as it is. If it can send a copy of each message by e-mail, use \"Any e-mail service: journal copy\"."
+}

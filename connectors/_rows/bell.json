@@ -1,0 +1,22 @@
+{
+  "id": "bell",
+  "service": "Bell texts",
+  "group": "text",
+  "way": "Archiving by the carrier",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "Lines at Bell Canada",
+  "official": [
+    { "label": "Bell: questions about privacy", "url": "https://www.bell.ca/Security_and_privacy/Privacy_FAQ" },
+    { "label": "Microsoft: Bell network data, through a partner", "url": "https://learn.microsoft.com/en-us/purview/archive-bell-network-data" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["bell canada", "bell mobility", "carrier", "sms", "mms", "text messages", "mobile"],
+  "reason": "Bell says that it keeps no copies of texts. Firms get them archived only through a partner that Bell sends them to, and no way in for a customer is described.",
+  "instead": "Take the texts from the phone itself: \"iPhone: iMessage and texts\" or \"Android phone: SMS and MMS\". The carrier doesn't matter there. If your archiving partner can send a copy of each text by e-mail or as files, \"Any e-mail service: journal copy\" and \"Any service: files\" take them."
+}

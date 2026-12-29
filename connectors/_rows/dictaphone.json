@@ -1,0 +1,27 @@
+{
+  "id": "dictaphone",
+  "service": "Dictaphone recorders",
+  "group": "voice",
+  "way": "Old recordings as audio files",
+  "order": 1,
+  "mark": "one-click",
+  "type": "recordings",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["recordings"],
+  "quietDays": 0,
+  "copies": "The recorded calls as audio, each with its caller, called number, start and length, when a CSV, JSON or XML file with the call details comes with them.",
+  "misses": "No reader made for the files of Dictaphone exists. You say once on this page which column is what. What the old recorder can't give out any more. Tapes have to be turned into audio files first.",
+  "needs": "A recorder that still runs, and somebody who can export its recordings",
+  "limits": "The audio and its call details have to arrive within a day of each other. After that, the archive keeps what is there.",
+  "official": [],
+  "sure": "B",
+  "tested": "made-up data",
+  "search": ["dictaphone freedom", "nuance", "voice logger", "logging recorder"],
+  "steps": [
+    { "text": "These recorders are no longer made. Ask the firm that looks after yours to export all recordings once, as WAV files, with a CSV file of the call details." },
+    { "text": "Keep the old machine until you have looked at the copy here." },
+    { "text": "Let the files go into the folder of this connection in Amazon S3, or onto an SFTP server that this archive can read. For a single export, use the Upload page: choose the audio and the call details together in one go, or pack them into one ZIP." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start, the length and the name of the audio file. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." },
+    { "text": "Look at three of the oldest and three of the newest calls here: can they be played, and do they show the right numbers and time?" }
+  ]
+}

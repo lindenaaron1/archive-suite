@@ -1,0 +1,18 @@
+{
+  "id": "workchat",
+  "service": "Workchat",
+  "group": "chat",
+  "way": "No way in",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "An account at Workchat",
+  "official": [],
+  "sure": "B",
+  "tested": "made-up data",
+  "search": ["work chat"],
+  "reason": "No public description of an export or an interface was found under this name.",
+  "instead": "If the service can give you a file with the messages, such as CSV or e-mails, upload it: the archive reads single messages out of it where it can, and keeps the file as it is. If it can send a copy of each message by e-mail, use \"Any e-mail service: journal copy\". If you mean the chat of Workplace from Meta, see that row."
+}

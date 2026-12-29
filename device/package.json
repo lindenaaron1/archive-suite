@@ -1,0 +1,19 @@
+{
+  "name": "archive-suite-helper",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "The computer helper of Archive Suite: keeps a copy of iPhone messages from a Mac or from iPhone backups on Windows.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "typecheck": "node ../scripts/generate.mjs && tsc --noEmit -p tsconfig.json",
+    "test": "cd .. && vitest run device",
+    "build": "node build.mjs",
+    "build:windows": "node build.mjs windows",
+    "test:installed": "cd .. && tsx device/test/installed.ts",
+    "test:browser": "cd .. && tsx device/test/page-browser.ts"
+  }
+}

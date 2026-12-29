@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<!--File Created By SMS Backup & Restore on 02/03/2026 09:00:00-->
+<?xml-stylesheet type="text/xsl" href="sms.xsl"?>
+<smses count="9" backup_set="made-up" backup_date="1772460000000" type="full">
+  <sms protocol="0" address="+15555550101" date="1772449300000" type="1" subject="null" body="Caf&#233; at 10? &#55357;&#56832;" toa="null" sc_toa="null" service_center="+15555550199" read="1" status="-1" locked="0" date_sent="1772449299000" sub_id="1" readable_date="Mar 2, 2026 6:01:40 AM" contact_name="Kim Example" />
+  <sms protocol="0" address="(555) 555-0102" date="1772449400000" type="2" subject="null" body="First line&#10;second &quot;line&quot;" toa="null" sc_toa="null" service_center="null" read="1" status="-1" locked="0" date_sent="0" sub_id="1" readable_date="Mar 2, 2026 6:03:20 AM" contact_name="(Unknown)" />
+  <sms protocol="0" address="+15555550101" date="1772449500000" type="1" subject="null" body="ok" read="1" status="-1" contact_name="Kim Example" />
+  <sms protocol="0" address="+15555550101" date="1772449500000" type="1" subject="null" body="ok" read="1" status="-1" contact_name="Kim Example" />
+  <sms protocol="0" address="+15555550101" date="1772449550000" type="3" subject="null" body="A draft" read="1" status="-1" contact_name="Kim Example" />
+  <sms protocol="0" address="+15555550101" date="1772449560000" type="5" subject="null" body="No signal" read="1" status="64" contact_name="Kim Example" />
+  <mms date="1772449600000" ct_t="application/vnd.wap.multipart.related" msg_box="1" address="+15555550101" sub="null" m_type="132" m_id="made-up-1" tr_id="made-up-t1" m_size="1000" text_only="0" date_sent="1772449599" contact_name="Kim Example">
+    <parts>
+      <part seq="-1" ct="application/smil" name="null" cl="smil.xml" text="&lt;smil&gt;&lt;/smil&gt;" />
+      <part seq="0" ct="image/png" name="rose.png" chset="null" cl="rose.png" text="null" data="bWFkZS11cCBwaWN0dXJl" />
+      <part seq="1" ct="text/plain" name="null" chset="106" cl="text1.txt" text="A rose" />
+    </parts>
+    <addrs>
+      <addr address="+15555550101" type="137" charset="106" />
+      <addr address="insert-address-token" type="151" charset="106" />
+    </addrs>
+  </mms>
+  <mms date="1772449700000" ct_t="application/vnd.wap.multipart.related" msg_box="1" address="+15555550101~+15555550102" sub="Garden" m_type="132" m_id="null" tr_id="null" text_only="1" contact_name="Kim Example, Lee Example">
+    <parts><part seq="0" ct="text/plain" name="null" cl="null" text="Who comes?" /></parts>
+    <addrs>
+      <addr address="+15555550102" type="137" charset="106" />
+      <addr address="+15555550101" type="151" charset="106" />
+      <addr address="insert-address-token" type="151" charset="106" />
+    </addrs>
+  </mms>
+  <mms date="1772449800000" msg_box="1" address="+15555550101" m_type="134" m_id="made-up-1"><parts /><addrs /></mms>
+  <mms date="1772449900000" msg_box="2" address="+15555550101~+15555550102" sub="null" m_type="128" m_id="made-up-2" text_only="0" contact_name="Kim Example, Lee Example">
+    <parts><part seq="0" ct="video/mp4" name="null" cl="null" text="null" /></parts>
+    <addrs>
+      <addr address="insert-address-token" type="137" charset="106" />
+      <addr address="+15555550101" type="151" charset="106" />
+      <addr address="+15555550102" type="151" charset="106" />
+    </addrs>
+  </mms>
+</smses>

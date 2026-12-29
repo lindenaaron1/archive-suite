@@ -1,0 +1,19 @@
+{
+  "id": "fin-link",
+  "service": "Fin.Link",
+  "group": "social",
+  "way": "No way in",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "An account at Fin.Link",
+  "official": [{ "label": "Fin.Link: terms, sections 19 and 27", "url": "https://fin.link/terms" }],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["finlink", "fin link"],
+  "reason": "Fin.Link's terms name exports and the archiving of messages for firms with an enterprise or white-label contract. How that works isn't described in public, so ask Fin.Link for it.",
+  "instead": "If the service can give you a file with the messages, such as CSV or e-mails, upload it: the archive reads single messages out of it where it can, and keeps the file as it is. If it can send a copy of each message by e-mail, use \"Any e-mail service: journal copy\"."
+}

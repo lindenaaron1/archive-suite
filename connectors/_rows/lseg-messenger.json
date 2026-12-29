@@ -1,0 +1,29 @@
+{
+  "id": "lseg-messenger",
+  "service": "LSEG Messenger (Refinitiv, Eikon, Workspace)",
+  "group": "chat",
+  "way": "Its compliance files",
+  "order": 1,
+  "mark": "automatic",
+  "type": "feed",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["json", "csv", "ice-chat"],
+  "copies": "The compliance files that LSEG makes of your firm's chats, whole, exactly as they come. Where a file holds plain records or a table, each message becomes an entry of its own.",
+  "misses": "LSEG doesn't publish what these files look like inside. So it may be that this archive can't take them apart into single messages and only keeps them whole. Changes and deletions, unless a file names them in a way this archive finds.",
+  "needs": "The compliance feed of LSEG Messenger for your firm, which LSEG switches on",
+  "official": [
+    { "label": "LSEG: fetching files from the Client File Store", "url": "https://developers.lseg.com/en/article-catalog/article/a-step-by-step-workflow-guide-for-rdp-client-file-store--cfs--ap" },
+    { "label": "What the export of LSEG Messenger holds (Arctera)", "url": "https://docs.arctera.com/us/en/arctera-capture/importers/lseg-messenger.html" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "limits": "Since April 28, 2024 LSEG offers the files as JSON through its Client File Store. The way before that was one XML file a day by FTP.",
+  "tested": "made-up data",
+  "search": ["refinitiv", "eikon", "reuters", "eikon messenger", "workspace messenger", "lseg", "thomson reuters"],
+  "steps": [
+    { "text": "Ask your account manager at LSEG to switch on the compliance feed of LSEG Messenger for your firm, if it isn't running yet." },
+    { "text": "LSEG puts the files into its Client File Store, in the bucket CAAS-EF-MESSAGES. A program has to fetch them from there. It needs four things: a machine account of LSEG (its name begins with GE-A-), the password of that account, an AppKey, and the permission for this bucket. Ask your account manager for the account and the permission. The AppKey is made with the App Key Generator of LSEG. Let your IT set it up, and let it copy each file into the folder of this connection, or onto an SFTP server that this archive can read.", "link": { "label": "LSEG: fetching files from the Client File Store", "url": "https://developers.lseg.com/en/article-catalog/article/a-step-by-step-workflow-guide-for-rdp-client-file-store--cfs--ap" } },
+    { "text": "Look at the first files here. If this page says that a field isn't clear, upload a file under Columns and say which field holds the time, the sender and the text. The files wait until then." },
+    { "text": "If that doesn't work with your files, use the second way: the User Message Feed. Its form is public, and this archive reads every message of it." }
+  ]
+}

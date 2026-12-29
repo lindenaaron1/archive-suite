@@ -1,0 +1,23 @@
+{
+  "id": "microsoft365-mail",
+  "service": "Microsoft 365 mail (Outlook, Exchange Online)",
+  "group": "email",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Every e-mail sent and received in the mailboxes you choose, in all folders, old and new, with its attachments, exactly as it was sent; also a note when an e-mail is deleted for ever.",
+  "misses": "Drafts, junk mail (unless you switch it on), the separate archive mailbox, and mail that is deleted for ever before the next look, about ten minutes later.",
+  "needs": "Microsoft 365 for business or school and an administrator. It doesn't work with a private outlook.com address.",
+  "official": [
+    { "label": "Changes of messages in a folder", "url": "https://learn.microsoft.com/en-us/graph/api/message-delta?view=graph-rest-1.0" },
+    { "label": "Changes of mail folders", "url": "https://learn.microsoft.com/en-us/graph/api/mailfolder-delta?view=graph-rest-1.0" },
+    { "label": "The original of a message (MIME)", "url": "https://learn.microsoft.com/en-us/graph/outlook-get-mime-message" },
+    { "label": "Numbers that stay the same", "url": "https://learn.microsoft.com/en-us/graph/outlook-immutable-id" },
+    { "label": "Limits", "url": "https://learn.microsoft.com/en-us/graph/throttling-limits" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Microsoft allows 10,000 requests in 10 minutes for each mailbox, so the first copy of a large mailbox can take hours. New mail comes first. One connection holds roughly 30 to 60 mailboxes, fewer if people have made many folders of their own. Test says when there are more. Then make several connections, each with some of the people.",
+  "tested": "made-up data",
+  "search": ["office 365", "outlook", "exchange online", "microsoft", "o365", "email"]
+}

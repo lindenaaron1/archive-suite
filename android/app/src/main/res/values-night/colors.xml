@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page">#121417</color>
+    <color name="card">#1E2228</color>
+    <color name="line">#4A505A</color>
+    <color name="title">#D8E6FE</color>
+    <color name="text">#F3F3F3</color>
+    <color name="weak">#B9BEC7</color>
+    <color name="link">#78B0FD</color>
+    <color name="brand">#0B5CAB</color>
+    <color name="on_brand">#FFFFFF</color>
+    <color name="good">#45C65A</color>
+    <color name="warn_back">#33260F</color>
+    <color name="warn_line">#FE9339</color>
+</resources>

@@ -1,0 +1,9 @@
+[
+  { "id": "folder-garden-1", "name": "Garden", "mimeType": "application/vnd.google-apps.folder", "parents": ["root-of-pat-1"] },
+  { "id": "folder-inside-1", "name": "2026", "mimeType": "application/vnd.google-apps.folder", "parents": ["folder-garden-1"] },
+  { "id": "folder-private-1", "name": "Private", "mimeType": "application/vnd.google-apps.folder", "parents": ["root-of-pat-1"] },
+  { "id": "file-plan-1", "name": "plan.txt", "mimeType": "text/plain", "size": "8", "md5Checksum": "md5-1", "createdTime": "2026-02-01T09:00:00.000Z", "modifiedTime": "2026-02-01T09:00:00.000Z", "parents": ["folder-garden-1"], "webViewLink": "https://drive.google.com/file/d/file-plan-1/view", "owners": [{ "displayName": "Pat Example", "emailAddress": "Pat@example.com" }], "capabilities": { "canDownload": true }, "content": "the plan" },
+  { "id": "file-letter-1", "name": "Letter", "mimeType": "application/vnd.google-apps.document", "createdTime": "2026-02-02T09:00:00.000Z", "modifiedTime": "2026-02-02T09:00:00.000Z", "parents": ["folder-inside-1"], "lastModifyingUser": { "displayName": "Kim Example", "emailAddress": "kim@example.com" }, "capabilities": { "canDownload": true }, "content": "a letter as docx" },
+  { "id": "file-form-1", "name": "Survey", "mimeType": "application/vnd.google-apps.form", "createdTime": "2026-02-03T09:00:00.000Z", "modifiedTime": "2026-02-03T09:00:00.000Z", "parents": ["folder-garden-1"], "capabilities": { "canDownload": true } },
+  { "id": "file-diary-1", "name": "diary.txt", "mimeType": "text/plain", "size": "5", "md5Checksum": "md5-9", "createdTime": "2026-02-03T09:00:00.000Z", "modifiedTime": "2026-02-03T09:00:00.000Z", "parents": ["folder-private-1"], "capabilities": { "canDownload": true }, "content": "diary" }
+]

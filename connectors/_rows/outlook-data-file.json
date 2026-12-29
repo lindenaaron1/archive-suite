@@ -1,0 +1,30 @@
+{
+  "id": "outlook-data-file",
+  "service": "Outlook data file (.pst)",
+  "group": "email",
+  "way": "Stored as it is",
+  "order": 1,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "quietDays": 0,
+  "copies": "The file itself, exactly as it is, as one entry. The e-mails in it aren't taken apart, so the search doesn't find them one by one.",
+  "misses": "Each e-mail as an entry of its own. The ways below bring that.",
+  "needs": "The file, and Outlook if you want its e-mails one by one",
+  "official": [
+    { "label": "Microsoft: import a .pst file into Outlook", "url": "https://support.microsoft.com/en-us/outlook/import-email-contacts-and-calendar-from-an-outlook-pst-file" },
+    { "label": "Microsoft: save a message as a file", "url": "https://support.microsoft.com/en-US/Outlook/mail/save-an-outlook-message-as-a-eml-file-a-pdf-file-or-as-a-draft" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "No free package was found that reads every such file without leaving something out, so the archive doesn't pretend to. By Upload a file may have up to 5 GB.",
+  "tested": "made-up data",
+  "search": ["pst", "ost", "outlook", "eml", "mbox", "old mail", "exchange"],
+  "steps": [
+    { "text": "Best way, for all e-mails with Microsoft 365 for business or school: import the file into a mailbox. In classic Outlook choose File, Open & Export, Import/Export, Import from another program or file, Outlook Data File (.pst), and pick the mailbox as the place. In the new Outlook choose File, Settings, Data files, Import. Then connect \"Microsoft 365 mail\": it copies old e-mails too.", "link": { "label": "How Microsoft describes it", "url": "https://support.microsoft.com/en-us/outlook/import-email-contacts-and-calendar-from-an-outlook-pst-file" } },
+    { "text": "For a few e-mails: open the message in Outlook on the web, choose More actions, Download, and the format EML. Put the .eml files into the archive." },
+    { "text": "If another mail program holds the same e-mails and can save them as .eml or .mbox, put those files into the archive. Both are taken apart, with attachments." },
+    { "text": "For all e-mails from now on, let your mail service send a copy of each one: \"Any e-mail service: journal copy\". Then no such file is needed any more." },
+    { "text": "Put the .pst itself into the archive as well if you have to keep the original. Close Outlook first, because it holds the file open." }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "contactId": 2000101,
+  "phrases": [
+    { "speaker": "Agent", "startMs": 200, "text": "Example Company, good morning.", "words": [{ "word": "Example" }, { "word": "Company" }] },
+    { "speaker": "Caller", "startMs": 3400, "text": "Hello, this is Lee." }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "verizon",
+  "service": "Verizon texts",
+  "group": "text",
+  "way": "Message Archive of the carrier",
+  "order": 9,
+  "mark": "by-hand",
+  "type": "not-possible",
+  "copies": "Nothing.",
+  "misses": "Everything.",
+  "needs": "Business lines with Verizon's Message Archive, bought through a partner of Verizon",
+  "official": [{ "label": "Verizon: business messaging, Message Archive", "url": "https://www.verizon.com/business/products/voice-collaboration/business-sms-solutions/" }],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["verizon wireless", "carrier", "sms", "mms", "text messages", "mobile"],
+  "reason": "Verizon sells its Message Archive through archiving partners. It describes no way for a customer to fetch the texts.",
+  "instead": "Take the texts from the phone itself: \"iPhone: iMessage and texts\" or \"Android phone: SMS and MMS\". The carrier doesn't matter there. If your archiving partner can send a copy of each text by e-mail or as files, \"Any e-mail service: journal copy\" and \"Any service: files\" take them."
+}

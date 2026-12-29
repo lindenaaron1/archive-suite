@@ -1,0 +1,43 @@
+{
+ "videos": [
+  {
+   "id": "7600000000000000003",
+   "create_time": 1772182800,
+   "title": "Pruning roses",
+   "video_description": "Pruning roses #garden",
+   "duration": 21,
+   "height": 1024,
+   "width": 576,
+   "cover_image_url": "https://cdn.example.com/7600000000000000003.jpg?x-expires=1",
+   "share_url": "https://www.tiktok.com/@pat.example/video/7600000000000000003?utm_campaign=x",
+   "embed_link": "https://www.tiktok.com/embed/v2/7600000000000000003",
+   "is_aigc": false
+  },
+  {
+   "id": "7600000000000000002",
+   "create_time": 1748768400,
+   "title": "A tree grows",
+   "video_description": "A tree grows #garden",
+   "duration": 21,
+   "height": 1024,
+   "width": 576,
+   "cover_image_url": "https://cdn.example.com/7600000000000000002.jpg?x-expires=1",
+   "share_url": "https://www.tiktok.com/@pat.example/video/7600000000000000002?utm_campaign=x",
+   "embed_link": "https://www.tiktok.com/embed/v2/7600000000000000002",
+   "is_aigc": true
+  },
+  {
+   "id": "7600000000000000001",
+   "create_time": 1622538000,
+   "title": "Hello",
+   "video_description": "Hello #garden",
+   "duration": 21,
+   "height": 1024,
+   "width": 576,
+   "cover_image_url": "https://cdn.example.com/7600000000000000001.jpg?x-expires=1",
+   "share_url": "https://www.tiktok.com/@pat.example/video/7600000000000000001?utm_campaign=x",
+   "embed_link": "https://www.tiktok.com/embed/v2/7600000000000000001",
+   "is_aigc": false
+  }
+ ]
+}

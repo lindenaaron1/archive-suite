@@ -1,0 +1,10 @@
+{
+  "participants": [{ "name": "Ren\u00c3\u00a9 Example" }, { "name": "Pat Example" }],
+  "messages": [
+    { "sender_name": "Pat Example", "timestamp_ms": 1772449380000, "photos": [{ "uri": "your_facebook_activity/messages/inbox/rene_1/photos/10.jpg", "creation_timestamp": 1772449380 }], "is_geoblocked_for_viewer": false },
+    { "sender_name": "Ren\u00c3\u00a9 Example", "timestamp_ms": 1772449320000, "content": "ok", "is_geoblocked_for_viewer": false },
+    { "sender_name": "Ren\u00c3\u00a9 Example", "timestamp_ms": 1772449320000, "content": "ok", "is_geoblocked_for_viewer": false },
+    { "sender_name": "Ren\u00c3\u00a9 Example", "timestamp_ms": 1772449300000, "content": "Caf\u00c3\u00a9 at 10? \u00f0\u009f\u0098\u0080", "reactions": [{ "reaction": "\u00f0\u009f\u0091\u008d", "actor": "Pat Example" }] }
+  ],
+  "title": "Ren\u00c3\u00a9 Example", "is_still_participant": true, "thread_path": "inbox/rene_1"
+}

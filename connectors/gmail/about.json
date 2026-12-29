@@ -1,0 +1,22 @@
+{
+  "id": "gmail",
+  "service": "Gmail (Google Workspace)",
+  "group": "email",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Every e-mail sent and received in the mailboxes you name, old and new, with its attachments, exactly as Google keeps it.",
+  "misses": "Spam (unless you switch it on), drafts, mailboxes that aren't on the list, and mail that is deleted for ever before the next look, a few minutes later.",
+  "needs": "Google Workspace and its super administrator. It doesn't work with a private @gmail.com address.",
+  "official": [
+    { "label": "Gmail API: keep a copy up to date", "url": "https://developers.google.com/workspace/gmail/api/guides/sync" },
+    { "label": "Gmail API: history.list", "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.history/list" },
+    { "label": "Gmail API: limits", "url": "https://developers.google.com/workspace/gmail/api/guides/quotas" },
+    { "label": "Service accounts and domain-wide delegation", "url": "https://developers.google.com/identity/protocols/oauth2/service-account" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "Google allows about 100 e-mails a minute for each mailbox, so the first copy of a large mailbox takes hours or days. New mail comes first. This is free: leave the project in Google's Standard Tier.",
+  "tested": "made-up data",
+  "search": ["google", "gmail", "google mail", "g suite", "google workspace", "email"]
+}

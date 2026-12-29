@@ -1,0 +1,34 @@
+{
+  "id": "avaya",
+  "service": "Avaya (Aura, IP Office)",
+  "group": "voice",
+  "way": "Audio files with call details",
+  "order": 1,
+  "mark": "automatic",
+  "type": "recordings",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["recordings"],
+  "copies": "The recorded calls as audio, each with its caller, called number, start and length, when a CSV, JSON or XML file with the call details comes with them.",
+  "misses": "No reader made for the files of Avaya exists. You say once on this page which column is what. What wasn't recorded, and whatever the export leaves out. The call details of Avaya Session Manager alone say who called whom, but hold no audio.",
+  "needs": "Avaya IP Office with Voicemail Pro and Media Manager, or for Avaya Aura a recording system that can export audio with a CSV, JSON or XML file",
+  "limits": "The audio and its call details have to arrive within a day of each other. After that, the archive keeps what is there. IP Office Media Manager deletes recordings after 180 days if nobody changes it, and earlier when its disk is full.",
+  "official": [
+    { "label": "Avaya Session Manager: call details as files", "url": "https://support.avaya.com/css/public/documents/101087731" },
+    { "label": "Avaya IP Office: Media Manager", "url": "https://documentation.avaya.com/en-us/home/bundle/ip-office/ipofficemediamanager/ip-office-media-manager.html" },
+    { "label": "Avaya IP Office: how long recordings are kept", "url": "https://documentation.avaya.com/en-us/home/bundle/ip-office/ipofficemediamanager/media-manager-settings/media-manager-configuration-settings.html" }
+  ],
+  "sure": "B",
+  "readOn": "2026-12-28",
+  "tested": "made-up data",
+  "search": ["avaya aura", "ip office", "session manager", "contact recorder", "nortel", "pbx"],
+  "steps": [
+    { "text": "Avaya Aura doesn't keep recordings itself. A recording system beside it does. Find out which one it is: the firm that looks after your phones knows. If your recorder is Verba or Calabrio, use the entry with that name here instead. A reader for its files exists." },
+    { "text": "Avaya IP Office can record by itself: Voicemail Pro records, and Media Manager keeps the recordings for 180 days if nobody changed that, and shorter when its disk is full. In the AWS account of this archive, make a new S3 bucket only for this copy, with a lifecycle rule that deletes files after 3 days. Make an IAM user that may only write into this bucket (s3:PutObject, s3:ListBucket). In IP Office Web Manager open Applications, Media Manager, Connectors, choose Add and Amazon S3 Bucket, and enter this bucket and the access key of this user. Media Manager copies to one place only. If yours already copies to another place, leave it, and copy from that place instead. Leave Encrypt Recording on NO: encrypted recordings play only in IP Office, and it can't be switched back.", "link": { "label": "Avaya IP Office: copy recordings to Amazon S3", "url": "https://documentation.avaya.com/en-us/home/bundle/ip-office/ipofficemediamanager/using-amazon-s3-storage/configuring-an-amazon-s3-archiving-connector.html" } },
+    { "text": "In AWS DataSync, make a task that copies this bucket into the folder of this connection once a day. Avaya doesn't say whether the call details come along. Ask the firm that looks after your phones for a daily CSV file from the database of Media Manager (table mediarecords).", "link": { "label": "AWS DataSync: transfers with Amazon S3", "url": "https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html" } },
+    { "text": "For another recorder, ask the firm that looks after it for an export, once a day: the audio as WAV or MP3, and the call details as CSV or XML, with the name of the audio file in a column of its own." },
+    { "text": "Do you need only who called whom? Avaya Session Manager writes that into files, and other computers can fetch them by SFTP. Choose the format \"Enhanced XML\", and copy the files into the folder of this connection. The server deletes them after 5 days.", "link": { "label": "Avaya Session Manager: call details as files", "url": "https://support.avaya.com/css/public/documents/101087731" } },
+    { "text": "Let the files go into the folder of this connection in Amazon S3, or onto an SFTP server that this archive can read. For a single export, use the Upload page: choose the audio and the call details together in one go, or pack them into one ZIP." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start, the length and the name of the audio file. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." },
+    { "text": "Make one call and look here whether it can be played and shows the right numbers and time." }
+  ]
+}

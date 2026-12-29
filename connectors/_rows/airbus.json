@@ -1,0 +1,27 @@
+{
+  "id": "airbus",
+  "service": "Airbus critical communications (Tactilon, Agnet)",
+  "group": "voice",
+  "way": "Audio files with call details",
+  "order": 1,
+  "mark": "automatic",
+  "type": "recordings",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["recordings"],
+  "copies": "The recorded calls as audio, each with its caller, called number, start and length, when a CSV, JSON or XML file with the call details comes with them.",
+  "misses": "No reader made for the files of Airbus exists. You say once on this page which column is what. What wasn't recorded, and whatever the export leaves out. Position reports and status messages of the radios.",
+  "needs": "A recording system beside it that can export audio with a CSV, JSON or XML file",
+  "limits": "The audio and its call details have to arrive within a day of each other. After that, the archive keeps what is there.",
+  "official": [{ "label": "Airbus: critical communications", "url": "https://www.criticalcommunications.airbus.com/en" }],
+  "sure": "B",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["tactilon", "agnet", "tetra", "tetrapol", "radio", "secure land communications"],
+  "steps": [
+    { "text": "The radio network itself doesn't keep recordings. A recording system beside it does. Find out which one it is: the firm that looks after your phones knows. If your recorder is Verba or Calabrio, use the entry with that name here instead. A reader for its files exists." },
+    { "text": "Ask the firm that looks after the recorder for an export, once a day: the audio as WAV or MP3, and the call details as CSV or XML, with the name of the audio file in a column of its own." },
+    { "text": "Let the files go into the folder of this connection in Amazon S3, or onto an SFTP server that this archive can read. For a single export, use the Upload page: choose the audio and the call details together in one go, or pack them into one ZIP." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start, the length and the name of the audio file. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." },
+    { "text": "Make one call and look here whether it can be played and shows the right numbers and time." }
+  ]
+}

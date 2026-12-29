@@ -1,0 +1,31 @@
+{
+  "id": "telegram-export",
+  "service": "Telegram",
+  "group": "chat",
+  "way": "Telegram Desktop's export",
+  "order": 1,
+  "mark": "by-hand",
+  "type": "files",
+  "doors": ["upload", "s3", "sftp"],
+  "quietDays": 0,
+  "readers": ["telegram-export"],
+  "copies": "The messages of all chats you choose, or of a single one, with answers, forwards, polls and calls as a list, and the pictures, films and files you tick.",
+  "misses": "In public groups and channels Telegram's page promises only your own messages. Secret chats, what was deleted, and everything after the export. Contacts, stories and the list of devices aren't taken apart; they stay in the original file.",
+  "needs": "Your own Telegram account and the program Telegram Desktop",
+  "official": [
+    { "label": "Telegram: fields of the export", "url": "https://core.telegram.org/import-export" },
+    { "label": "Telegram: export of chats", "url": "https://telegram.org/blog/export-and-more" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "Only the format JSON is read, not HTML. Export the whole account each time, or single chats each time: the file of a single chat doesn't say whose account it is, so the same message is stored once for each way.",
+  "tested": "made-up data",
+  "search": ["telegram", "result.json", "chat export", "json", "zip"],
+  "steps": [
+    { "text": "In Telegram Desktop open Settings, Advanced, Export Telegram data. For one chat, open it and choose Export chat history under the three dots.", "link": { "label": "Telegram Desktop", "url": "https://desktop.telegram.org" } },
+    { "text": "Tick the kinds of chats and files you want, and raise the size limit for files if yours are larger. Choose the format Machine-readable JSON." },
+    { "text": "If Telegram asks you to allow the export on your phone, or to wait, do that and start it again afterwards." },
+    { "text": "Pack the whole folder into one ZIP file and put that into the archive. Without the folders beside it, \"result.json\" gives the messages without their files." },
+    { "text": "Do it again whenever you want newer messages. What is there already isn't stored twice." }
+  ]
+}

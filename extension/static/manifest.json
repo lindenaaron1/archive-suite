@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Archive Suite",
+  "version": "1.0.0",
+  "description": "Keeps a full-length picture of the page you have open, in your own archive. Only when you click.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzyJ0h8lfLhJt8Zbu0bk7c6NK5IT/3TeN4ZbFLV7N5QX4bV8n5spmiLk6nCbBCPn+lc+oIHPZCuu5ArOpAq1SwWLC88eCtFXhuZWUIJEyavZAAjJIAtW3bETz5+cC8RMOKJbGBsrweSjNyNwX3+lJQMILwuxXhV/wEHPQT9YQjPn1+OU++YmTLOAcOUJjSxSAwUQuAeRAZbcOro+3eCHNETXSULGlvH3+VznLo+aETUFFcasSOuIOaoy4xRRBTGHnaThbuOYP2SvoDBkZNqZiR09eJ7cNmP4sWA1bA7iw/KQUcyWoIbB7QHxBUJ09dZFC1qNvDH/mB9+ctQ2tBARqwQIDAQAB",
+  "minimum_chrome_version": "121",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "Archive this page",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "options_ui": { "page": "setup.html", "open_in_tab": true },
+  "background": { "service_worker": "worker.js" },
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage", "alarms", "notifications"],
+  "optional_host_permissions": ["https://*/*", "http://127.0.0.1/*", "http://localhost/*"],
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https: http://127.0.0.1:* http://localhost:* data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

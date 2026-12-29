@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<calls count="4" backup_set="made-up" backup_date="1772460000000" type="full">
+  <call number="+15555550101" duration="62" date="1772449300000" type="1" presentation="1" subscription_id="1" post_dial_digits="" readable_date="Mar 2, 2026 6:01:40 AM" contact_name="Kim Example" />
+  <call number="+15555550102" duration="5" date="1772449400000" type="2" presentation="1" subscription_id="1" post_dial_digits=",12" readable_date="Mar 2, 2026 6:03:20 AM" contact_name="(Unknown)" />
+  <call number="" duration="0" date="1772449500000" type="3" presentation="2" subscription_id="1" post_dial_digits="" contact_name="(Unknown)" />
+  <call number="-1" duration="0" date="1772449600000" type="5" presentation="1" contact_name="(Unknown)" />
+</calls>

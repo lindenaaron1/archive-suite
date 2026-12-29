@@ -1,0 +1,22 @@
+{
+  "id": "ringcentral-texts",
+  "service": "RingCentral",
+  "group": "text",
+  "way": "Texts, faxes and voicemail",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Text messages with their pictures, messages between extensions, faxes, and voicemail with its written words, for every extension of the account.",
+  "misses": "What was deleted for good before the next look, a few minutes later. Calls, recordings and team messages are connections of their own.",
+  "needs": "An administrator of the RingCentral account and a free app in its developer console",
+  "official": [
+    { "label": "Message store export", "url": "https://developers.ringcentral.com/guide/messaging/message-store/message-exports-report" },
+    { "label": "Message sync", "url": "https://developers.ringcentral.com/guide/messaging/message-store/message-sync" },
+    { "label": "Make a JWT credential", "url": "https://developers.ringcentral.com/guide/getting-started/create-credential" },
+    { "label": "Rate limits", "url": "https://developers.ringcentral.com/guide/basics/rate-limits" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-28",
+  "limits": "RingCentral keeps up to 200 received faxes and voicemails (in accounts with HIPAA switched on for 30 days only, and never longer than your account is set to), sent faxes for 30 days, and up to 5,000 texts in each folder of a person. What is older is gone there and can't be copied.",
+  "tested": "made-up data",
+  "search": ["ringcentral", "sms", "mms", "fax", "voicemail", "text messages", "pager", "ringex"]
+}

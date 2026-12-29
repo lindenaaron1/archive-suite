@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FileDump>
+<Message>
+<MsgID>65A0F1C200019002</MsgID>
+<MsgTime>2026-03-01-08.31.26.000000</MsgTime>
+<MsgTimeUTC>1772371886</MsgTimeUTC>
+<MsgLang>English</MsgLang>
+<Sender><UserInfo><FirstName>KIM</FirstName><LastName>MUSTER</LastName><FirmNumber>9001</FirmNumber><AccountName>KMUSTER</AccountName><AccountNumber>30001</AccountNumber><BloombergUUID>7100001</BloombergUUID><BloombergEmailAddress>KMUSTER@bloomberg.example</BloombergEmailAddress><CorporateEmailAddress>kim@example.net</CorporateEmailAddress></UserInfo></Sender>
+<Recipient DeliveryType="TO"><UserInfo><FirstName>PAT</FirstName><LastName>SAMPLE</LastName><FirmNumber>9001</FirmNumber><AccountName>PSAMPLE1</AccountName><AccountNumber>30001</AccountNumber><BloombergUUID>7100002</BloombergUUID><BloombergEmailAddress>PSAMPLE1@bloomberg.example</BloombergEmailAddress><CorporateEmailAddress>pat@example.com</CorporateEmailAddress></UserInfo></Recipient>
+<Recipient DeliveryType="CC"><UserInfo><FirstName>LEE</FirstName><LastName>EXAMPLE</LastName><FirmNumber>9001</FirmNumber><AccountName>LEXAMPLE</AccountName><AccountNumber>30001</AccountNumber><BloombergUUID>7100003</BloombergUUID><BloombergEmailAddress>LEXAMPLE@bloomberg.example</BloombergEmailAddress><CorporateEmailAddress></CorporateEmailAddress></UserInfo></Recipient>
+<Subject>Offer for Thursday</Subject>
+<MsgBody>Pat,
+please find the offer &lt;draft&gt; and the terms.</MsgBody>
+<Attachment><FileName>offer.pdf</FileName><FileID>65A0F1C2.pdf</FileID><FileSize>14</FileSize></Attachment>
+<Attachment><FileName>terms.txt</FileName><FileID>65A0F1C3.txt</FileID><FileSize>12</FileSize></Attachment>
+<DisclaimerReference>77</DisclaimerReference>
+</Message>
+<Message>
+<MsgID>65A0F1C200019003</MsgID>
+<MsgTimeUTC>1772377200</MsgTimeUTC>
+<Sender><UserInfo><FirstName>PAT</FirstName><LastName>SAMPLE</LastName><FirmNumber>9001</FirmNumber><AccountName>PSAMPLE1</AccountName><AccountNumber>30001</AccountNumber><BloombergUUID>7100002</BloombergUUID><BloombergEmailAddress>PSAMPLE1@bloomberg.example</BloombergEmailAddress><CorporateEmailAddress>pat@example.com</CorporateEmailAddress></UserInfo></Sender>
+<Recipient DeliveryType="TO"><UserInfo><FirstName>KIM</FirstName><LastName>MUSTER</LastName><FirmNumber>9001</FirmNumber><AccountName>KMUSTER</AccountName><AccountNumber>30001</AccountNumber><BloombergUUID>7100001</BloombergUUID><BloombergEmailAddress>KMUSTER@bloomberg.example</BloombergEmailAddress><CorporateEmailAddress>kim@example.net</CorporateEmailAddress></UserInfo></Recipient>
+<Subject>Re: Offer for Thursday</Subject>
+<MsgBody>Thank you. We take it.</MsgBody>
+</Message>
+</FileDump>

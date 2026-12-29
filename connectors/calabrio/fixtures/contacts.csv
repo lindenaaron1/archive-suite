@@ -1,0 +1,6 @@
+Contact ID,Last Name,First Name,Group Name,Team Name,Calling Number,Called Number,Date,Time,Time Zone,Score,Reason,Recording Type,Call Duration,Agent ID,HR,Training,State,Contact Type,External Party,From Address,To Address,Subject,Associated Call ID,Text Preview,Account Number
+2000101,Example,Pat,Service,"Team ""One""",5555550101,5555550100,03/02/2026,09:15 AM,America/Denver,,Logging,Network Recording,00:03:05,pat.example,No,No,Unscored,CALL,,,,,,,A-1
+2000102,Example,Pat,Service,Team Two,5555550100,unknown,03/02/2026,12:05 AM,America/New_York,87,Marked for Quality,Network Recording,01:00:07,pat.example,No,No,Scored,CALL,,,,,2000101,,
+2000103,Muster,Kim,Service,Team Two,,,04/02/2026,03:30 PM,Europe/Berlin,,Logging,None,,kim.muster,No,No,Unscored,EMAIL,,lee@example.org,"kim@example.net;sales@example.net",Your question,,,
+2000104,Muster,Kim,Service,Team Two,,,04/02/2026,04:00 PM,Europe/Berlin,,Logging,None,,kim.muster,No,No,Unscored,CHAT,sam@example.org,,,,,,
+2000105,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######,######

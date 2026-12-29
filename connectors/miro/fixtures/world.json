@@ -1,0 +1,140 @@
+{
+ "logs": [
+  {
+   "id": "log-1",
+   "contentId": "uXjVboard1=",
+   "actionType": "create",
+   "actionTime": "2026-02-10T09:00:00Z",
+   "actor": {
+    "id": "3458764517517852417",
+    "email": "pat@example.com",
+    "name": "Pat Example"
+   },
+   "itemType": "widget",
+   "itemId": "345001",
+   "state": {
+    "type": "sticky_note",
+    "data": {
+     "content": "<p>Plant the <b>apple tree</b></p>",
+     "shape": "square"
+    },
+    "style": {
+     "fillColor": "light_yellow"
+    }
+   },
+   "relationships": [],
+   "ai": {
+    "assisted": false
+   }
+  },
+  {
+   "id": "log-3",
+   "contentId": "uXjVboard1=",
+   "actionType": "create",
+   "actionTime": "2026-02-11T09:00:00Z",
+   "actor": {
+    "id": "3458764517517852999",
+    "email": "kim@example.com",
+    "name": "Kim Example"
+   },
+   "itemType": "comment_thread",
+   "itemId": "345002",
+   "state": {},
+   "relationships": [],
+   "ai": {
+    "assisted": false
+   }
+  },
+  {
+   "id": "log-4",
+   "contentId": "uXjVboard1=",
+   "actionType": "create",
+   "actionTime": "2026-02-11T09:00:01Z",
+   "actor": {
+    "id": "3458764517517852999",
+    "email": "kim@example.com",
+    "name": "Kim Example"
+   },
+   "itemType": "comment_message",
+   "itemId": "345003",
+   "state": {
+    "text": "Which kind?"
+   },
+   "relationships": [
+    {
+     "type": "parent",
+     "itemType": "comment_thread",
+     "itemId": "345002"
+    }
+   ],
+   "ai": {
+    "assisted": false
+   }
+  },
+  {
+   "id": "log-5",
+   "contentId": "uXjVprivate=",
+   "actionType": "create",
+   "actionTime": "2026-02-28T09:00:00Z",
+   "actor": {
+    "id": "3458764517517852417",
+    "email": "pat@example.com",
+    "name": "Pat Example"
+   },
+   "itemType": "widget",
+   "itemId": "345004",
+   "state": {
+    "type": "text",
+    "text": "Made with help"
+   },
+   "relationships": [],
+   "ai": {
+    "assisted": true
+   }
+  }
+ ],
+ "boards": [
+  {
+   "id": "uXjVboard1=",
+   "name": "Garden plan",
+   "createdAt": "2026-01-10T09:00:00Z",
+   "modifiedAt": "2026-02-11T09:00:01Z",
+   "modifiedBy": {
+    "id": "1",
+    "name": "Kim Example",
+    "type": "user"
+   },
+   "owner": {
+    "id": "2",
+    "name": "Pat Example",
+    "type": "user"
+   },
+   "viewLink": "https://miro.com/app/board/uXjVboard1=",
+   "type": "board"
+  },
+  {
+   "id": "uXjVboard2=",
+   "name": "Old ideas",
+   "createdAt": "2025-01-10T09:00:00Z",
+   "modifiedAt": "2025-01-11T09:00:00Z",
+   "owner": {
+    "id": "2",
+    "name": "Pat Example",
+    "type": "user"
+   },
+   "type": "board"
+  },
+  {
+   "id": "uXjVboard3=",
+   "name": "Third",
+   "createdAt": "2025-02-10T09:00:00Z",
+   "modifiedAt": "2025-02-11T09:00:00Z",
+   "owner": {
+    "id": "2",
+    "name": "Pat Example",
+    "type": "user"
+   },
+   "type": "board"
+  }
+ ]
+}

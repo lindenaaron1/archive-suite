@@ -1,0 +1,29 @@
+{
+  "id": "asc",
+  "service": "ASC (Recording Insights, Neo)",
+  "group": "voice",
+  "way": "Audio files with call details",
+  "order": 1,
+  "mark": "automatic",
+  "type": "recordings",
+  "doors": ["s3", "sftp", "upload"],
+  "readers": ["recordings"],
+  "copies": "The recorded calls as audio, each with its caller, called number, start and length, when a CSV, JSON or XML file with the call details comes with them.",
+  "misses": "No reader made for the files of ASC exists. You say once on this page which column is what. What wasn't recorded, and whatever the export leaves out.",
+  "needs": "ASC Recording Insights with one of its packages for the export (\"Data Export Public\"), or ASC's own system in your house",
+  "cost": "ASC sells the export in packages of 500 GB a month.",
+  "limits": "The audio and its call details have to arrive within a day of each other. After that, the archive keeps what is there.",
+  "official": [{ "label": "ASC Recording Insights: service description", "url": "https://www.asctechnologies.com/fileadmin/downloads/rechtliches-partner-eu/recording_insights/10_Service_Description_Recording_Insights.pdf" }],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "tested": "made-up data",
+  "search": ["asc technologies", "recording insights", "evoipneo", "asc neo", "teams recording"],
+  "steps": [
+    { "text": "Order the package \"Data Export Public\" from ASC. With it, Recording Insights can write to Amazon S3 or to an SFTP server.", "link": { "label": "ASC Recording Insights: service description", "url": "https://www.asctechnologies.com/fileadmin/downloads/rechtliches-partner-eu/recording_insights/10_Service_Description_Recording_Insights.pdf" } },
+    { "text": "Ask ASC to set up the export as a continuous one, with the call details beside the audio as CSV, JSON or XML." },
+    { "text": "Don't rely on the storage ASC gives you for an export: ASC deletes a single export there after 30 days." },
+    { "text": "Let the files go into the folder of this connection in Amazon S3, or onto an SFTP server that this archive can read. For a single export, use the Upload page: choose the audio and the call details together in one go, or pack them into one ZIP." },
+    { "text": "Before the first files come, upload one table with call details under Columns on this page, and say which column holds the caller, the called number, the start, the length and the name of the audio file. Files that come first wait until you have done it. If calls were stored with a wrong choice, upload the table and its recordings together on the Upload page: they are read once more, and the old entries stay beside the new ones. The new ones stand under 'Uploaded by hand'." },
+    { "text": "Make one call and look here whether it can be played and shows the right numbers and time." }
+  ]
+}

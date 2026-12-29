@@ -1,0 +1,7 @@
+{
+  "region": "US",
+  "keyFile": "key.txt",
+  "secretFile": "secret.txt",
+  "out": "out",
+  "since": ""
+}

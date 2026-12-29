@@ -1,0 +1,27 @@
+{
+  "id": "x",
+  "service": "X",
+  "group": "social",
+  "way": "Direct connection",
+  "order": 1,
+  "mark": "automatic",
+  "copies": "Your own posts, replies and reposts with pictures and videos, posts that mention you, and direct messages, both sides (until January 1, 2027 for chats that X upgrades).",
+  "misses": "Chats that X encrypts from end to end: from January 1, 2027 that is every chat between two people who set up X Chat. This program can't read them: X hands them out only encrypted, and opening them needs the keys of your account. Also your likes, deleted posts, and the full words of long posts you repost.",
+  "needs": "A free developer account at X with credit on it, and an app of your own",
+  "cost": "X charges for what is read: $0.001 for each of your posts and each mention, $0.005 for each picture or video in them and in messages, $0.010 for each direct message and for each person whose name is looked up. Example for a month with 100 posts, 100 mentions by 50 people and 200 messages: about $3, and 50 cents more for every 100 pictures. The first copy of 3,200 posts costs about $3 without pictures, and about $19 if each has one. The price of $0.001 holds only if the account you copy also owns the app; otherwise a post or mention costs $0.005. Set a spending limit in X's Developer Console.",
+  "official": [
+    { "label": "Prices", "url": "https://docs.x.com/x-api/getting-started/pricing" },
+    { "label": "Your posts", "url": "https://docs.x.com/x-api/users/get-posts" },
+    { "label": "Mentions", "url": "https://docs.x.com/x-api/users/get-mentions" },
+    { "label": "Direct messages", "url": "https://docs.x.com/x-api/direct-messages/lookup/introduction" },
+    { "label": "End of unencrypted chats", "url": "https://docs.x.com/xchat/migrate-from-legacy-dms" },
+    { "label": "Sign-in", "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code" },
+    { "label": "X's rules for programs", "url": "https://docs.x.com/developer-terms/policy" }
+  ],
+  "sure": "A",
+  "readOn": "2026-12-27",
+  "limits": "If the copy of older messages is interrupted for so long that X has forgotten the place, it begins again with the newest message, and X can charge for the messages of the last 30 days once more. X gives the newest 3,200 posts, the newest 800 mentions and the direct messages of the last 30 days. For everything before, use X's data archive once. X's rules ask you to delete or change your copy when a post or message is deleted or changed at X. The archive doesn't do that by itself. X's data archive doesn't use this way.",
+  "tested": "made-up data",
+  "review": true,
+  "search": ["twitter", "tweets", "x.com", "direct messages"]
+}
