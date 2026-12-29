@@ -192,6 +192,9 @@ test('upload five files of different kinds from the phone, and find a word in th
   expect(await page.evaluate(() => { const m = document.getElementById('sf-main')!; return m.scrollWidth - m.clientWidth; })).toBe(0);
 });
 
+test.describe('the worker of the installed app', () => {
+test.use({ serviceWorkers: 'allow' });
+
 test('it can be installed, and what the Share menu sends lands in Upload', async ({ page }) => {
   await open(page, '/upload');
   const manifest = await page.evaluate(async () => (await fetch(document.querySelector<HTMLLinkElement>('link[rel=manifest]')!.href)).json());
@@ -232,4 +235,5 @@ test('without a connection the installed app says so in plain words', async ({ p
   await page.goto('/connections');
   await expect(page.getByRole('heading', { name: 'Archive Suite isn\'t running' })).toBeVisible();
   await context.setOffline(false);
+});
 });

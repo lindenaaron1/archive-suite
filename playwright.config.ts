@@ -19,7 +19,8 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   globalTeardown: './e2e/clean.ts',
-  use: { baseURL: `http://127.0.0.1:${PORT}`, channel: process.env.CI ? undefined : 'chrome', viewport: { width: 1280, height: 860 }, acceptDownloads: true, actionTimeout: 15_000, trace: 'off', permissions: ['clipboard-read', 'clipboard-write'] },
+  // A request that goes past the worker of the installed app can escape the holding back of files (page.route). The tests of the worker switch it on.
+  use: { serviceWorkers: 'block', baseURL: `http://127.0.0.1:${PORT}`, channel: process.env.CI ? undefined : 'chrome', viewport: { width: 1280, height: 860 }, acceptDownloads: true, actionTimeout: 15_000, trace: 'off', permissions: ['clipboard-read', 'clipboard-write'] },
   projects: [
     { name: 'first', testMatch: 'first.spec.ts' },
     { name: 'pages', testMatch: ['work.spec.ts', 'signin.spec.ts', 'stay.spec.ts', 'trouble.spec.ts'], dependencies: ['first'] },
