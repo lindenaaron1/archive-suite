@@ -264,7 +264,9 @@ async function through(reader: Reader, file: InFile, mapping?: Mapping): Promise
 async function all(reader: Reader, files: Iterable<readonly [what: string, name: string, data: string | Buffer, half?: string]>, mapping?: Mapping): Promise<void> {
   const slow: string[] = [];
   for (const [what, name, data, half] of files) {
-    const seconds = await through(reader, madeUpFile(name, data), mapping);
+    let seconds = await through(reader, madeUpFile(name, data), mapping);
+    // A shared computer can be slow for a moment: one over the limit is measured once more.
+    if (seconds > SECONDS && seconds > limit()) seconds = Math.min(seconds, await through(reader, madeUpFile(name, data), mapping));
     if (seconds <= SECONDS || seconds <= limit()) continue;
     const ofHalf = half !== undefined && half.length < data.length * 0.6 ? await through(reader, madeUpFile(name, half), mapping) : undefined;
     if (ofHalf === undefined || seconds > SECONDS * 4 || seconds > ofHalf * 3) slow.push(`${what}: ${seconds.toFixed(1)} seconds${ofHalf === undefined ? '' : `, and ${ofHalf.toFixed(1)} for half of it`}`);

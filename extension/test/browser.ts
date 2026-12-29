@@ -709,6 +709,7 @@ async function story(site: Site, archive: TryArchive): Promise<void> {
       const a = await b.archive(page);
       assert.equal(a.state, 'waits');
       assert.match(a.more, /doesn't take the key of this browser any more/);
+      await a.window.waitForSelector('#waiting');
       assert.match(await a.window.$eval('#waiting', (e) => e.textContent ?? ''), /1 page waits for the archive\.Needs a new line/);
       assert.equal(archive.kept('/short').length, n);
       const set = await b.browser.newPage();

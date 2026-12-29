@@ -60,7 +60,9 @@ jobs:
       - name: Type check
         run: npm --prefix device run typecheck
       - name: Tests with made-up databases and backups
-        run: npx vitest run device --maxWorkers=4
+        # They write many small files to the disk and keep to times. GitHub's Windows and Mac computers are slow at that now and
+        # then, so not too many run side by side.
+        run: npx vitest run device --maxWorkers=${{ matrix.os == 'ubuntu-latest' && 4 || 2 }} --testTimeout=90000
       - name: The page in a browser
         if: matrix.os == 'ubuntu-latest' && matrix.node == '24.24.0'
         run: |

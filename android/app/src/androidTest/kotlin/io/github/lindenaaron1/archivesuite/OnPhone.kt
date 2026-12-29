@@ -233,8 +233,9 @@ class FirstSteps {
         // Android's own questions: one for messages, and since Android 13 one for notices.
         val allow = By.res(Pattern.compile(".*:id/permission_allow_button"))
         press(allow, scrolls = false)
-        val end = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < end && device.findObject(By.textContains("Step 3")) == null) {
+        // On a slow phone the second question can come late, or lie over the next step already.
+        val end = System.currentTimeMillis() + 60_000
+        while (System.currentTimeMillis() < end && (device.findObject(allow) != null || device.findObject(By.textContains("Step 3")) == null)) {
             try { device.findObject(allow)?.click() } catch (_: StaleObjectException) { /* It is gone already. */ }
             device.waitForIdle(500)
         }

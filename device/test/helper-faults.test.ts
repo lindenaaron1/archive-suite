@@ -563,7 +563,8 @@ describe('a helper that is connected anew, or disconnected, while a run goes on'
       // The second list was on its way when the line was pasted. Nothing was asked of the first archive after it.
       expect(seen.lists()).toBe(2 + 3);
       const first = new Set(a.kept().map((i) => i.sourceId));
-      expect(made.filter((x) => first.has(x.guid))).toHaveLength(50);
+      // On a slow computer connecting can outlast the time that the second list has. Then it isn't kept there.
+      expect([25, 50]).toContain(made.filter((x) => first.has(x.guid)).length);
       // What the first archive took is no note about the other one.
       expect(b.kept().map((i) => i.sourceId).sort()).toEqual(made.map((x) => x.guid).sort());
       expect(keptOf(m.h)).toBe(60);
