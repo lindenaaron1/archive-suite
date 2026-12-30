@@ -2,6 +2,7 @@
  * Builds the Android app without anything installed but Docker and Node:
  *   node android/build.mjs                       tests and the debug file
  *   node android/build.mjs assembleRelease       the release file; signed if ANDROID_KEYSTORE names a key file
+ *   node android/build.mjs bundleRelease         the file for the Play Store, signed the same way
  * Any other Gradle task works too. What comes out lies in android/build/out.
  */
 import { spawnSync } from 'node:child_process';
@@ -47,7 +48,7 @@ find app -mindepth 1 -maxdepth 1 ! -name build -exec rm -rf {} +
 tar cf - -C /source --exclude=./build --exclude=./app/build --exclude=./.gradle . | tar xf -
 cd /cache/work && export HOME=/cache/home && sed -i 's/\\r$//' gradlew && chmod +x gradlew
 code=0; ./gradlew --no-daemon --console=plain "$@" || code=$?
-find app/build -name '*.apk' -exec cp {} /out/ \\; 2>/dev/null || true
+find app/build/outputs \\( -name '*.apk' -o -name '*.aab' \\) -exec cp {} /out/ \\; 2>/dev/null || true
 [ -d app/build/test-results ] && cp -r app/build/test-results /out/ || true
 [ -d app/build/contract ] && cp -r app/build/contract /out/ || true
 [ -d app/build/screens ] && cp -r app/build/screens /out/ || true

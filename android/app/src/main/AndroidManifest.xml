@@ -44,6 +44,9 @@
         android:supportsRtl="true"
         android:theme="@style/App">
 
+        <!-- Google Play wants this from every app with which a firm keeps the messages of its people. -->
+        <meta-data android:name="isMonitoringTool" android:value="enterprise_management" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

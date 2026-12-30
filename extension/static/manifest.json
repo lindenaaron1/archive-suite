@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Archive Suite",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Keeps a full-length picture of the page you have open, in your own archive. Only when you click.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzyJ0h8lfLhJt8Zbu0bk7c6NK5IT/3TeN4ZbFLV7N5QX4bV8n5spmiLk6nCbBCPn+lc+oIHPZCuu5ArOpAq1SwWLC88eCtFXhuZWUIJEyavZAAjJIAtW3bETz5+cC8RMOKJbGBsrweSjNyNwX3+lJQMILwuxXhV/wEHPQT9YQjPn1+OU++YmTLOAcOUJjSxSAwUQuAeRAZbcOro+3eCHNETXSULGlvH3+VznLo+aETUFFcasSOuIOaoy4xRRBTGHnaThbuOYP2SvoDBkZNqZiR09eJ7cNmP4sWA1bA7iw/KQUcyWoIbB7QHxBUJ09dZFC1qNvDH/mB9+ctQ2tBARqwQIDAQAB",
   "minimum_chrome_version": "121",

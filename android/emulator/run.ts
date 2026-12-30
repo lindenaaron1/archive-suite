@@ -329,7 +329,7 @@ try {
   check(all.filter((i) => i.kind === 'message').length === 8 + BULK, 'every message is there once');
   check(asked.filter((a) => a.device === first.device.id).length === before.length, 'the connection that was taken off the phone was never used again');
   const device = (await local.deps.table.query('DEVICES')).rows.find((r) => (r as { id?: string }).id === second.device.id) as { report?: { version?: string } } | undefined;
-  check(device?.report?.version === '1.0.0', 'the phone has sent its report');
+  check(device?.report?.version === '1.1.0', 'the phone has sent its report');
   await onPhone('Messages#allStillThere', { sms: String(7 + BULK), mms: '3' });
   const log = (await adb('logcat', '-d', '-v', 'uid')).split('\n').filter((l) => l.includes('ArchiveSuite') || l.includes(APP)).join('\n') + logs.join('\n');
   for (const words of ['Older text', 'Older picture', 'Bulk text', 'New text', 'New picture', 'Left out', 'Written without', 'After the restart', '5555550101']) check(!log.includes(words), `no "${words}" in the log`);

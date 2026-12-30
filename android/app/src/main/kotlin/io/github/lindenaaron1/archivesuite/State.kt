@@ -40,7 +40,7 @@ class State(context: Context, private val box: Box) : Reader.OwnNumbers {
      * disk when this returns.
      */
     fun unlink() {
-        prefs.edit().remove("link").remove("startedAt").commit()
+        prefs.edit().remove("link").remove("startedAt").remove("agreed").commit()
     }
 
     /** The key that locked the link is not the key of today: the connection can't be used any more. */
@@ -50,6 +50,11 @@ class State(context: Context, private val box: Box) : Reader.OwnNumbers {
     var startedAt: Long
         get() = prefs.getLong("startedAt", 0)
         set(v) = edit { putLong("startedAt", v) }
+
+    /** The person has read what the app collects for this archive, and has agreed. */
+    var agreed: Boolean
+        get() = prefs.getBoolean("agreed", false)
+        set(v) = edit { putBoolean("agreed", v) }
     var askedBattery: Boolean
         get() = prefs.getBoolean("askedBattery", false)
         set(v) = edit { putBoolean("askedBattery", v) }

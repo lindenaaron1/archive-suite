@@ -16,8 +16,8 @@ android {
         // 36 on purpose: Android 17 hides every text with a one-time code for three hours from apps that target 37.
         targetSdk = 36
         // Goes up with every release: Android then never puts an older file over a newer one.
-        versionCode = 10001
-        versionName = "1.0.0"
+        versionCode = 10100
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {

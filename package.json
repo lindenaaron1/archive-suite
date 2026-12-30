@@ -1,6 +1,6 @@
 {
   "name": "archive-suite",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "license": "MIT",
   "description": "Keeps a copy of your messages in your own AWS account.",

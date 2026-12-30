@@ -9,6 +9,7 @@ import { refusesPlain, type BucketLook, type Cloud, type Lock, type Person } fro
 import { Answers, readFlags } from '../lib/flags.js';
 import { daysOf, MAIL_REGIONS, wrongOptions, type Options } from '../lib/options.js';
 import { deleteItem, remove, setup, Stop, tlsRule, type Setting } from '../lib/steps.js';
+import { VERSION } from '../../core/version.js';
 import { withoutAws } from '../lib/without-aws.js';
 
 let folder: string;
@@ -233,7 +234,7 @@ describe('npm run setup', () => {
     expect(p.ran[2].options).toEqual({ region: 'us-west-2', email: 'me@example.com', name: 'archive', budget: 25 });
     expect(p.said.at(-1)).toContain('https://made-up.example.net');
     expect(p.said.at(-1)).toContain('Confirm subscription');
-    expect(JSON.parse(a.page.get('config.json')!.data)).toEqual({ mode: 'aws', version: '1.0.0', region: 'us-west-2', userPoolId: 'pool', clientId: 'client' });
+    expect(JSON.parse(a.page.get('config.json')!.data)).toEqual({ mode: 'aws', version: VERSION, region: 'us-west-2', userPoolId: 'pool', clientId: 'client' });
     expect([...a.page.keys()]).toEqual(['config.json', 'assets/a.js', 'logo.svg', 'index.html']);
     expect(a.page.get('index.html')).toMatchObject({ cache: 'no-cache', type: 'text/html; charset=utf-8' });
     expect(a.page.get('assets/a.js')!.cache).toContain('immutable');

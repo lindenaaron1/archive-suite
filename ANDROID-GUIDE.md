@@ -1,19 +1,19 @@
-# Archive the texts of an Android phone
+# Archive the texts of your firm's Android phones
 
-The app copies your phone's SMS and MMS, with pictures, to your own archive: older ones first, new ones within minutes while Android lets it run. It can't send, change or delete a message.
+The app is for firms that keep a record of their business texts. It copies the SMS and MMS of a phone, with pictures, to the firm's own archive: older ones first, new ones within minutes while Android lets it run. It can't send, change or delete a message.
 
-**Only on your own phone, or with its owner's written yes.** Copying another person's texts in secret is a crime in many places. At work, tell employees in writing first. Tell those you write with where the law asks for it.
+**Only on phones used for the firm's work, and never in secret.** Tell the person who uses the phone in writing first and, if the phone is their own, get their written yes. Copying somebody's texts in secret is a crime in many places. Tell those you write with where the law asks for it. What the app collects stands in its [privacy policy](ANDROID-PRIVACY.md).
 
 **Android will warn you, and that is right.** This app isn't from the Play Store and wants to read all your messages. Go on only if the file comes from this project's release page and nobody pushed you.
 
 ## Install on Android 8 or newer
 
-1. On your archive's web page open **Devices > Add a phone**, confirm that you may archive these messages, press **Go on**, enter whom to leave out, and press **Go on** again. Leave the square code open.
+1. On the web page of your firm's archive open **Devices > Add a phone**, confirm that the firm may archive these messages, press **Go on**, enter whom to leave out, such as family, and press **Go on** again. Leave the square code open.
 2. On the phone, open this project's **Releases** page in Chrome, press `archive-suite.apk`, keep the file, and press **Open**.
 3. **Samsung:** if the phone blocks the app, switch off **Settings > Security and privacy > Auto Blocker**. If Android asks about apps from this source, press **Only this time**; on older phones **Settings**, **Allow from this source**, and go back. Press **Install**.
 4. If Play Protect recommends a scan, press **Scan app**. Read every warning.
-5. Open **Archive Suite**, press **Scan the code** and hold the phone over the web page. Press **Yes, connect** if the address shown is your archive's.
-6. Press **Allow messages** and allow what Android asks. If it says **Restricted setting**: open **Settings > Apps > Archive Suite**, press the three dots at the top right and **Allow restricted settings**. Then press **Permissions > SMS > Allow** and go back to the app.
+5. Open **Archive Suite**, press **Scan the code** and hold the phone over the web page. Press **Yes, connect** if the address shown is that of your firm's archive.
+6. Read what the app collects, press **I agree, allow messages**, and allow what Android asks. If it says **Restricted setting**: open **Settings > Apps > Archive Suite**, press the three dots at the top right and **Allow restricted settings**. Then press **Permissions > SMS > Allow** and go back to the app.
 7. Leave out numbers if you want, press **Start copying**, then **Let it run in the background** and **Allow**. Samsung: also add it under **Settings > Battery > Background usage limits > Never sleeping apps**.
 8. If the app shows **Open that setting**, press it and switch off what the app names (Android 15 and newer may call it **Manage app if unused**). Otherwise an app nobody opens for months is stopped.
 9. Under **Please look at this** press **Check it now**: the test says whether RCS chats are copied. Do it in a chat with a small lock on the send button. If no chat uses RCS yet, say so there: the app asks again in a month.

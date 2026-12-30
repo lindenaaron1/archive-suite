@@ -7,7 +7,7 @@
 
     <!-- Connect -->
     <string name="welcome_title">Keep a copy of this phone\'s texts</string>
-    <string name="welcome_text">This app copies the text messages on this phone to your own archive. It only reads them. It never sends, changes or deletes a message.</string>
+    <string name="welcome_text">This app is for firms that keep their business texts. It copies the text messages on this phone to your firm\'s archive. It only reads them. It never sends, changes or deletes a message.</string>
     <string name="welcome_how">On your archive\'s web page, open Devices and press Add a phone. A square code appears there.</string>
     <string name="scan">Scan the code</string>
     <string name="paste_instead">Paste the line instead</string>
@@ -22,7 +22,7 @@
     <string name="line_not_https">The address in this code is not a secure one (https). The app only sends messages to a secure address.</string>
     <string name="connect_offline">The archive can\'t be reached. Check the internet connection of this phone and try again.</string>
     <string name="connect_question">Connect to this archive?</string>
-    <string name="connect_place">The code leads to:\n\n%1$s\n\nSay yes only if this is the address of your own archive. The app sends the messages of this phone there.</string>
+    <string name="connect_place">The code leads to:\n\n%1$s\n\nSay yes only if this is the address of your firm\'s archive. The app sends the messages of this phone there.</string>
     <string name="connect_yes">Yes, connect</string>
     <string name="connect_failed">That did not work. Try again, or make a new code on the web page.</string>
     <string name="connect_refused">The archive doesn\'t know this code. It may have been replaced by a newer one. Make a new code on the web page.</string>
@@ -41,7 +41,12 @@
     <string name="messages_text">Android asks you twice now: whether the app may read text messages, and whether it may show notices. Press Allow both times. The notice shows you that archiving is on.</string>
     <string name="messages_text_one">Android asks you now whether the app may read text messages. Press Allow. A notice then shows you that archiving is on.</string>
     <string name="messages_word">Android\'s question speaks of sending messages too, because it has only one right for all of it. This app can\'t send: it doesn\'t ask Android for that right.</string>
-    <string name="allow_messages">Allow messages</string>
+    <string name="collects_title">What this app collects</string>
+    <string name="collects_text">Archive Suite collects the text and picture messages on this phone (SMS and MMS): words, pictures and other files, phone numbers and times. It sends them to your firm\'s archive at %1$s, so that the firm keeps a record of its business messages. It does this all the time, even when the app is closed or not in use.</string>
+    <string name="collects_who">Older messages are copied too, and also private ones, unless you leave out their numbers in the next step. The people who run the archive can read what is copied.</string>
+    <string name="agree">I agree, allow messages</string>
+    <string name="disagree">I don\'t agree</string>
+    <string name="privacy_policy">Privacy policy</string>
     <string name="blocked_title">Did Android block it?</string>
     <string name="blocked_text">Android is careful with apps that don\'t come from a store. If no question came, or if it said \"Restricted setting\":\n\n1. Press the button below.\n2. Press the three dots at the top right, then Allow restricted settings. If there are no dots, go on with 4.\n3. Confirm with your fingerprint or PIN.\n4. Press Permissions, then SMS, then Allow.\n5. Come back to this app.</string>
     <string name="open_app_info">Open the app\'s settings</string>
@@ -167,7 +172,7 @@
 
     <!-- Names and number -->
     <string name="names_switch">Send names from my contacts</string>
-    <string name="names_text">The archive then shows a name beside each number. Without this, it shows numbers only.</string>
+    <string name="names_text">If you switch this on, Archive Suite collects names from the contacts on this phone and sends the names of the people in your messages to your firm\'s archive, even when the app is closed or not in use. The archive then shows a name beside each number. Without this, it shows numbers only.</string>
     <string name="names_blocked">Android has not allowed contacts, so names stay off. You can allow Contacts in the app\'s settings.</string>
     <string name="own_number_label">My phone number (optional)</string>
     <string name="own_number_text">Android doesn\'t tell apps the number of this phone. If you type it here, the archive shows it on your messages.</string>
@@ -184,7 +189,7 @@
     <string name="cancel">Cancel</string>
 
     <!-- About -->
-    <string name="about_text">Version %1$s. An open-source program with the MIT licence. It reads the message store of this phone and sends copies to your own archive, and to nobody else. It has no advertising and counts nothing.</string>
+    <string name="about_text">Version %1$s. An open-source program with the MIT licence. It reads the message store of this phone and sends copies to your firm\'s archive, and to nobody else. It has no advertising and counts nothing.</string>
     <string name="about_limits">It can\'t copy: chats of other apps, RCS chats while they are switched on, and messages that were deleted before the app saw them. A text with a login code that names one app is shown to other apps three hours later, and from Android 17 on also a text with a code for one website. It is copied then.</string>
     <string name="licences">Licences</string>
 

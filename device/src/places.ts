@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { clearWork } from './snapshot.js';
 
 declare const HELPER_VERSION: string | undefined;
-export const VERSION: string = typeof HELPER_VERSION === 'string' ? HELPER_VERSION : '1.0.0';
+export const VERSION: string = typeof HELPER_VERSION === 'string' ? HELPER_VERSION : '1.1.0';
 export const NAME = 'Archive Suite Helper';
 /** The name of the background job, for the scheduled task on Windows and for launchd on a Mac. */
 export const JOB = 'archive-suite-helper';

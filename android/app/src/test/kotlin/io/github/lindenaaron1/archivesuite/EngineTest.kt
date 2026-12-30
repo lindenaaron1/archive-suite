@@ -424,7 +424,7 @@ class EngineTest : BaseTest() {
         run()
         assertEquals(1, archive.reports.size)
         val r = archive.reports[0]
-        assertEquals("1.0.0", r.getString("version"))
+        assertEquals(BuildConfig.VERSION_NAME, r.getString("version"))
         assertTrue(r.getString("os").startsWith("Android 16"))
         assertEquals(0, r.getInt("waiting"))
         repeat(24 * 4) {

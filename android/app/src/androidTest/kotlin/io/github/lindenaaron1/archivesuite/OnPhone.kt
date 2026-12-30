@@ -229,7 +229,7 @@ class FirstSteps {
     @Test
     fun setUp() {
         connect()
-        press("Allow messages")
+        press("I agree, allow messages")
         // Android's own questions: one for messages, and since Android 13 one for notices.
         val allow = By.res(Pattern.compile(".*:id/permission_allow_button"))
         press(allow, scrolls = false)
@@ -266,6 +266,8 @@ class FirstSteps {
     @Test
     fun connectAgain() {
         connect()
+        // Android still allows the messages, but a new connection asks for a new yes.
+        press("I agree, allow messages")
         find(By.textContains("Step 3"))
         // The archive gives a new phone the numbers that are left out on the owner's other phones.
         val known = try { find(By.textContains("5555550103"), 10) } catch (_: AssertionError) { null }

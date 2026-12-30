@@ -40,6 +40,7 @@ abstract class BaseTest {
     /** Brings the phone into the state in which the app shows this screen, and gives the way to the screen. */
     protected fun stateFor(s: MainActivity.Screen): ArrayList<String> {
         if (s == MainActivity.Screen.MESSAGES) phone.forbid(Manifest.permission.READ_SMS) else phone.allow(Manifest.permission.READ_SMS)
+        app.parts.state.agreed = s != MainActivity.Screen.MESSAGES
         app.parts.state.askedBattery = s != MainActivity.Screen.BATTERY
         app.parts.state.startedAt = if (s == MainActivity.Screen.MESSAGES || s == MainActivity.Screen.FIRST_OUT) 0 else phone.time
         app.lost = s == MainActivity.Screen.WELCOME

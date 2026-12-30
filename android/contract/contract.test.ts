@@ -88,7 +88,7 @@ describe('the contract with the Android app', () => {
     expect(everything).not.toContain('This must not leave the phone');
 
     const view = await viewDevice(deps, (await getDevice(deps, DEVICE)) as Device);
-    expect(view).toMatchObject({ state: 'on', leftOut: [], report: { version: '1.0.0', waiting: 0 } });
+    expect(view).toMatchObject({ state: 'on', leftOut: [], report: { version: '1.1.0', waiting: 0 } });
     expect(view.report?.os).toMatch(/^Android 16/);
   });
 

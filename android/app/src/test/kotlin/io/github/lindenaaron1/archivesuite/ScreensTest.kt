@@ -93,7 +93,8 @@ class ScreensTest : BaseTest() {
         until { words().contains("Step 2 of 4") }
 
         assertTrue(words().contains("Android asks you twice now"))
-        press("Allow messages")
+        assertTrue(words(), words().contains("sends them to your firm's archive at 127.0.0.1") && words().contains("even when the app is closed or not in use"))
+        press("I agree, allow messages")
         val rights = shadowOf(a.get()).lastRequestedPermission.requestedPermissions.toSet()
         assertEquals(setOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS, Manifest.permission.RECEIVE_MMS, Manifest.permission.POST_NOTIFICATIONS), rights)
         assertTrue(words().contains("Allow restricted settings"))
@@ -175,8 +176,45 @@ class ScreensTest : BaseTest() {
         assertTrue(words().contains("Step 2 of 4"))
         assertTrue(words().contains("Android asks you now whether the app may read text messages"))
         assertFalse(words().contains("twice"))
-        press("Allow messages")
+        press("I agree, allow messages")
         assertEquals(setOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS, Manifest.permission.RECEIVE_MMS), shadowOf(a.get()).lastRequestedPermission.requestedPermissions.toSet())
+    }
+
+    /** Android may have given the right long ago. A new connection still starts only after the person has agreed to it. */
+    @Test
+    fun everyNewConnectionAsksForAYes() {
+        phone.sms(ANNA, "work", ago = 60)
+        phone.connect(archive, started = false)
+        open()
+        assertTrue(words().contains("Step 2 of 4") && words().contains("What this app collects"))
+        press("I don't agree")
+        assertTrue(answer(false).contains("Disconnect this phone?"))
+        a.pause().resume()
+        assertTrue("no answer is not a yes", words().contains("Step 2 of 4"))
+        assertFalse(app.parts.state.agreed)
+        press("I agree, allow messages")
+        assertNull("the right is there already", shadowOf(a.get()).lastRequestedPermission)
+        assertTrue(words().contains("Step 3 of 4"))
+        assertFalse(archive.requests.any { it.path.endsWith("/items") })
+        app.parts.state.unlink()
+        assertFalse("the yes belongs to one connection", app.parts.state.agreed)
+    }
+
+    @Test
+    fun aPhoneThatHasTheAppFromThePlayStoreIsNotToldOfABlock() {
+        phone.forbid(Manifest.permission.READ_SMS)
+        phone.connect(archive, started = false)
+        shadowOf(app.packageManager).setInstallSourceInfo(app.packageName, "com.android.vending", "com.android.vending")
+        open()
+        assertTrue(words().contains("Step 2 of 4"))
+        assertFalse(words().contains("Did Android block it?"))
+    }
+
+    @Test
+    fun thePrivacyPolicyOpens() {
+        open()
+        press("Privacy policy")
+        assertEquals("https://github.com/lindenaaron1/archive-suite/blob/main/ANDROID-PRIVACY.md", shadowOf(a.get()).nextStartedActivity.dataString)
     }
 
     @Test
@@ -267,7 +305,7 @@ class ScreensTest : BaseTest() {
         all().filterIsInstance<EditText>().single().setText(line)
         press("Connect")
         answer(true)
-        until { words().contains("Step 3 of 4") }
+        until { words().contains("Step 2 of 4") }
         assertFalse(app.lost)
     }
 
@@ -432,7 +470,7 @@ class ScreensTest : BaseTest() {
         all().filterIsInstance<EditText>().single().setText(line)
         press("Connect")
         answer(true)
-        until { words().contains("Step 3 of 4") }
+        until { words().contains("Step 2 of 4") }
         assertTrue("connected again while the test still looks", System.currentTimeMillis() - began < 15_000)
     }
 
@@ -467,7 +505,7 @@ class ScreensTest : BaseTest() {
         assertTrue(words(), words().contains("Paste the line") && words().contains("Connecting…"))
         assertTrue("not a second time", noButton("Connect"))
         go.countDown()
-        until { words().contains("Step 3 of 4") }
+        until { words().contains("Step 2 of 4") }
     }
 
     @Test
@@ -600,7 +638,7 @@ class ScreensTest : BaseTest() {
         assertTrue(words(), words().contains("Connecting…"))
         go.countDown()
         until { !words().contains("Connecting…") }
-        until { words().contains("Step 3 of 4") }
+        until { words().contains("Step 2 of 4") }
     }
 
     @Test

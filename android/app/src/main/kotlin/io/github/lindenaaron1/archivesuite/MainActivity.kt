@@ -6,6 +6,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -120,7 +121,7 @@ class MainActivity : Activity() {
     private fun first(): Screen = when {
         app.parts.closed -> Screen.KEYS
         !state.connected -> Screen.WELCOME
-        state.startedAt == 0L && !app.may(Manifest.permission.READ_SMS) -> Screen.MESSAGES
+        state.startedAt == 0L && !(state.agreed && app.may(Manifest.permission.READ_SMS)) -> Screen.MESSAGES
         state.startedAt == 0L -> Screen.FIRST_OUT
         !state.askedBattery && (!runsFreely() || Unused.threatens) -> Screen.BATTERY
         else -> Screen.HOME
@@ -247,6 +248,7 @@ class MainActivity : Activity() {
             if (app.may(Manifest.permission.CAMERA)) scan() else requestPermissions(arrayOf(Manifest.permission.CAMERA), CAMERA)
         }
         button(getString(R.string.paste_instead)) { open(Screen.PASTE) }
+        button(getString(R.string.privacy_policy)) { openPrivacyPolicy() }
     }
 
     /** It can take a while, and the person must see that something is going on. No button to connect stands beside it. */
@@ -370,16 +372,43 @@ class MainActivity : Activity() {
     private fun LinearLayout.messages(): Unit = with(ui) {
         if (state.startedAt == 0L) weak(getString(R.string.step, 2))
         title(getString(R.string.messages_title))
+        // What the app collects stands here, before Android asks, and only a press on the button says yes to it.
+        card {
+            section(getString(R.string.collects_title)).apply { (layoutParams as LinearLayout.LayoutParams).topMargin = 0 }
+            text(getString(R.string.collects_text, state.link?.let(Line::place) ?: ""))
+            text(getString(R.string.collects_who))
+            button(getString(R.string.privacy_policy)) { openPrivacyPolicy() }
+        }
         // Older versions of Android show notices without asking.
         text(getString(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) R.string.messages_text else R.string.messages_text_one))
         text(getString(R.string.messages_word))
-        button(getString(R.string.allow_messages), strong = true) { askForMessages() }
-        card {
+        button(getString(R.string.agree), strong = true) { agree() }
+        button(getString(R.string.disagree)) { askToDisconnect() }
+        // Android doesn't block an app that comes from the Play Store.
+        if (!fromPlayStore()) card {
             section(getString(R.string.blocked_title))
             text(getString(R.string.blocked_text))
             button(getString(R.string.open_app_info)) { openAppInfo() }
         }
     }
+
+    private fun agree() {
+        state.agreed = true
+        // The right can be there already, for example from an earlier connection.
+        if (!app.may(Manifest.permission.READ_SMS)) return askForMessages()
+        next()
+        lookNow()
+    }
+
+    private fun fromPlayStore(): Boolean = try {
+        val by = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) packageManager.getInstallSourceInfo(packageName).installingPackageName
+        else @Suppress("DEPRECATION") packageManager.getInstallerPackageName(packageName)
+        by == "com.android.vending"
+    } catch (_: PackageManager.NameNotFoundException) {
+        false
+    }
+
+    private fun openPrivacyPolicy() = start(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY)))
 
     private fun askForMessages() {
         val rights = mutableListOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS, Manifest.permission.RECEIVE_MMS)
@@ -598,8 +627,9 @@ class MainActivity : Activity() {
                 if (on && !app.may(Manifest.permission.READ_CONTACTS)) requestPermissions(arrayOf(Manifest.permission.READ_CONTACTS), CONTACTS) else state.names = on
             }
         }
+        // Before the switch: the person reads what goes to the archive before they say yes to it.
+        text(getString(R.string.names_text))
         addView(names)
-        weak(getString(R.string.names_text))
         val number = field(getString(R.string.own_number_label), InputType.TYPE_CLASS_PHONE)
         number.setText(state.number)
         weak(getString(R.string.own_number_text))
@@ -682,6 +712,7 @@ class MainActivity : Activity() {
         title(getString(R.string.about))
         text(getString(R.string.about_text, BuildConfig.VERSION_NAME))
         text(getString(R.string.about_limits))
+        button(getString(R.string.privacy_policy)) { openPrivacyPolicy() }
         section(getString(R.string.licences))
         text(resources.openRawResource(R.raw.licences).use { String(it.readBytes(), Charsets.UTF_8) }, 13f, R.color.weak)
     }
@@ -692,6 +723,7 @@ class MainActivity : Activity() {
         private const val CONTACTS = 3
         private const val SCAN = 4
         private const val UNUSED = 5
+        private const val PRIVACY_POLICY = "https://github.com/lindenaaron1/archive-suite/blob/main/ANDROID-PRIVACY.md"
     }
 }
 
